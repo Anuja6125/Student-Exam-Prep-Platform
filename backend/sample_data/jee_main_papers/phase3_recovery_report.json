@@ -1,0 +1,3594 @@
+{
+  "report_version": "1.0.0",
+  "generated_at": "2026-11-25T11:29:06.070303+00:00",
+  "dry_run_only": true,
+  "live_supabase_verified_unchanged": {
+    "exam_papers": 1,
+    "questions": 7
+  },
+  "aggregate_summary": {
+    "total_papers_evaluated": 15,
+    "recovered_new_papers_count": 1,
+    "preserved_sufficient_papers_count": 3,
+    "preserved_partial_or_failed_papers_count": 11,
+    "distinct_schema_valid_questions": 81,
+    "distinct_critic_verified_questions": 18,
+    "distinct_taxonomy_classified_questions": 63,
+    "distinct_safe_verified_and_classified_questions": 13,
+    "total_unclassified_questions": 18,
+    "total_schema_rejected_items": 34,
+    "critic_status_totals": {
+      "incomplete": 46,
+      "answer_mismatch": 6,
+      "verified": 18,
+      "ambiguous": 3,
+      "requires_human_review": 7,
+      "error": 1
+    },
+    "duplicate_questions_within_batch": 0,
+    "duplicate_questions_vs_supabase": 0,
+    "pending_ocr_pdfs_untouched": 83,
+    "year_wise_and_subject_wise_breakdown": {
+      "2021": {
+        "Physics": {
+          "recovery_status": "preserved_sufficient_from_task_919",
+          "questions_detected": 30,
+          "schema_valid": 18,
+          "schema_rejected": 12,
+          "critic_verified": 3,
+          "incomplete": 7,
+          "requires_human_review": 16,
+          "taxonomy_classified": 16,
+          "taxonomy_unclassified": 2,
+          "verified_and_classified_safe": 2,
+          "suitable_strict_verified": true,
+          "suitable_classified_partial": true
+        },
+        "Chemistry": {
+          "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline",
+          "questions_detected": 2,
+          "schema_valid": 2,
+          "schema_rejected": 0,
+          "critic_verified": 0,
+          "incomplete": 2,
+          "requires_human_review": 2,
+          "taxonomy_classified": 1,
+          "taxonomy_unclassified": 1,
+          "verified_and_classified_safe": 0,
+          "suitable_strict_verified": false,
+          "suitable_classified_partial": true
+        },
+        "Mathematics": {
+          "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline",
+          "questions_detected": 5,
+          "schema_valid": 3,
+          "schema_rejected": 2,
+          "critic_verified": 1,
+          "incomplete": 2,
+          "requires_human_review": 2,
+          "taxonomy_classified": 3,
+          "taxonomy_unclassified": 0,
+          "verified_and_classified_safe": 1,
+          "suitable_strict_verified": true,
+          "suitable_classified_partial": true
+        }
+      },
+      "2022": {
+        "Physics": {
+          "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline",
+          "questions_detected": 2,
+          "schema_valid": 2,
+          "schema_rejected": 0,
+          "critic_verified": 1,
+          "incomplete": 1,
+          "requires_human_review": 1,
+          "taxonomy_classified": 2,
+          "taxonomy_unclassified": 0,
+          "verified_and_classified_safe": 1,
+          "suitable_strict_verified": true,
+          "suitable_classified_partial": true
+        },
+        "Chemistry": {
+          "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline",
+          "questions_detected": 2,
+          "schema_valid": 2,
+          "schema_rejected": 0,
+          "critic_verified": 1,
+          "incomplete": 1,
+          "requires_human_review": 2,
+          "taxonomy_classified": 1,
+          "taxonomy_unclassified": 1,
+          "verified_and_classified_safe": 0,
+          "suitable_strict_verified": false,
+          "suitable_classified_partial": true
+        },
+        "Mathematics": {
+          "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline",
+          "questions_detected": 2,
+          "schema_valid": 2,
+          "schema_rejected": 0,
+          "critic_verified": 0,
+          "incomplete": 2,
+          "requires_human_review": 2,
+          "taxonomy_classified": 1,
+          "taxonomy_unclassified": 1,
+          "verified_and_classified_safe": 0,
+          "suitable_strict_verified": false,
+          "suitable_classified_partial": true
+        }
+      },
+      "2023": {
+        "Physics": {
+          "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline",
+          "questions_detected": 3,
+          "schema_valid": 1,
+          "schema_rejected": 2,
+          "critic_verified": 1,
+          "incomplete": 0,
+          "requires_human_review": 0,
+          "taxonomy_classified": 1,
+          "taxonomy_unclassified": 0,
+          "verified_and_classified_safe": 1,
+          "suitable_strict_verified": true,
+          "suitable_classified_partial": true
+        },
+        "Chemistry": {
+          "recovery_status": "preserved_sufficient_from_task_919",
+          "questions_detected": 30,
+          "schema_valid": 15,
+          "schema_rejected": 15,
+          "critic_verified": 3,
+          "incomplete": 10,
+          "requires_human_review": 13,
+          "taxonomy_classified": 11,
+          "taxonomy_unclassified": 4,
+          "verified_and_classified_safe": 2,
+          "suitable_strict_verified": true,
+          "suitable_classified_partial": true
+        },
+        "Mathematics": {
+          "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline",
+          "questions_detected": 2,
+          "schema_valid": 1,
+          "schema_rejected": 1,
+          "critic_verified": 1,
+          "incomplete": 0,
+          "requires_human_review": 0,
+          "taxonomy_classified": 1,
+          "taxonomy_unclassified": 0,
+          "verified_and_classified_safe": 1,
+          "suitable_strict_verified": true,
+          "suitable_classified_partial": true
+        }
+      },
+      "2024": {
+        "Physics": {
+          "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline",
+          "questions_detected": 3,
+          "schema_valid": 3,
+          "schema_rejected": 0,
+          "critic_verified": 1,
+          "incomplete": 1,
+          "requires_human_review": 2,
+          "taxonomy_classified": 3,
+          "taxonomy_unclassified": 0,
+          "verified_and_classified_safe": 1,
+          "suitable_strict_verified": true,
+          "suitable_classified_partial": true
+        },
+        "Chemistry": {
+          "recovery_status": "recovered_in_phase3_recovery",
+          "questions_detected": 6,
+          "schema_valid": 6,
+          "schema_rejected": 0,
+          "critic_verified": 6,
+          "incomplete": 0,
+          "requires_human_review": 2,
+          "taxonomy_classified": 4,
+          "taxonomy_unclassified": 2,
+          "verified_and_classified_safe": 4,
+          "suitable_strict_verified": true,
+          "suitable_classified_partial": true
+        },
+        "Mathematics": {
+          "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline",
+          "questions_detected": 3,
+          "schema_valid": 2,
+          "schema_rejected": 1,
+          "critic_verified": 0,
+          "incomplete": 1,
+          "requires_human_review": 2,
+          "taxonomy_classified": 2,
+          "taxonomy_unclassified": 0,
+          "verified_and_classified_safe": 0,
+          "suitable_strict_verified": false,
+          "suitable_classified_partial": true
+        }
+      },
+      "2025": {
+        "Physics": {
+          "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline",
+          "questions_detected": 0,
+          "schema_valid": 0,
+          "schema_rejected": 0,
+          "critic_verified": 0,
+          "incomplete": 0,
+          "requires_human_review": 0,
+          "taxonomy_classified": 0,
+          "taxonomy_unclassified": 0,
+          "verified_and_classified_safe": 0,
+          "suitable_strict_verified": false,
+          "suitable_classified_partial": false
+        },
+        "Chemistry": {
+          "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline",
+          "questions_detected": 0,
+          "schema_valid": 0,
+          "schema_rejected": 0,
+          "critic_verified": 0,
+          "incomplete": 0,
+          "requires_human_review": 0,
+          "taxonomy_classified": 0,
+          "taxonomy_unclassified": 0,
+          "verified_and_classified_safe": 0,
+          "suitable_strict_verified": false,
+          "suitable_classified_partial": false
+        },
+        "Mathematics": {
+          "recovery_status": "preserved_sufficient_from_task_919",
+          "questions_detected": 25,
+          "schema_valid": 24,
+          "schema_rejected": 1,
+          "critic_verified": 0,
+          "incomplete": 19,
+          "requires_human_review": 24,
+          "taxonomy_classified": 17,
+          "taxonomy_unclassified": 7,
+          "verified_and_classified_safe": 0,
+          "suitable_strict_verified": false,
+          "suitable_classified_partial": true
+        }
+      }
+    }
+  },
+  "per_paper_reports": [
+    {
+      "paper_key": "2021_physics",
+      "metadata": {
+        "year": 2021,
+        "exam_date": "2021-02-25",
+        "shift": "shift-1",
+        "subject": "Physics",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2021_25_Feb_1st_shift_Physics_slice.pdf",
+        "local_path": "sample_data/jee_main_papers/2021/2021-02-25_shift-1_slices/JEE_Main_2021_25_Feb_1st_shift_Physics_slice.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2022/May/27/JEE-Main-February-2021-Official-Question-Papers_cp1xZN2.pdf",
+        "source_note": "Extracted pages 156-180 (25 Feb Shift 1 Physics) from verified 2021 Feb Official Question Papers PDF",
+        "sha256": "dc2167e0d55043659d6cd649dba8a9587aa95acdb0862f7cfe9bcb4ae92065ee",
+        "file_size_bytes": 1438429,
+        "extracted_metadata_year": 2021,
+        "extracted_metadata_subject": "Physics"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "partial",
+        "elapsed_seconds": 337.6,
+        "warnings": [
+          "12 item(s) failed JSON Schema validation and were quarantined."
+        ],
+        "errors": [],
+        "uncertainty_flags": [
+          "Questions 5, 6, 7, 8, 9, 15, 16, 17 lack extracted options and/or correct answers in the raw text source.",
+          "Several math expressions and diagrams contain formatting gaps or missing formula decoding.",
+          "Q2: Diagram referenced in question text but not fully decoded.",
+          "Q4: Cavity radius value not explicitly mentioned in the text.",
+          "Q7: Options are blank/unlabelled, correct answer missing.",
+          "Q8: Options are blank/unlabelled, correct answer missing.",
+          "Q9: Options are blank/unlabelled, correct answer missing.",
+          "Q16: Options are blank/unlabelled, correct answer missing.",
+          "Q17: Options are blank/unlabelled, correct answer missing.",
+          "Q28: Some text truncation in source extraction."
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 18,
+        "schema_validation_failures": 12,
+        "answer_option_valid_count": 13,
+        "answer_option_issue_count": 5,
+        "critic_statuses": {
+          "incomplete": 7,
+          "answer_mismatch": 2,
+          "verified": 3,
+          "ambiguous": 2,
+          "requires_human_review": 4
+        },
+        "taxonomy_statuses": {
+          "proposed": 16,
+          "requires_human_review": 2
+        },
+        "classified_questions": 16,
+        "unclassified_questions": 2,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Electromagnetic Induction and Alternating Currents": 4,
+          "Gravitation": 3,
+          "Electronic Devices": 1,
+          "Magnetic Effects of Current and Magnetism": 2,
+          "Properties of Solids and Liquids": 1,
+          "Kinematics": 1,
+          "Laws of Motion": 1,
+          "Electrostatics": 1,
+          "Optics": 1,
+          "Current Electricity": 1
+        },
+        "micro_concepts": {
+          "AC Circuits, Impedance and Phasor Diagrams": 1,
+          "Universal Law of Gravitation and Acceleration Due to Gravity": 2,
+          "Self and Mutual Inductance": 2,
+          "Faraday's Law and Lenz's Law": 1,
+          "Semiconductor Diodes and I-V Characteristics": 1,
+          "Force on a Moving Charge and Current-Carrying Conductor": 1,
+          "Elasticity and Hooke's Law": 1,
+          "Kepler's Laws and Satellite Motion": 1,
+          "Motion in a Straight Line": 1,
+          "Biot-Savart Law and Ampere's Law": 1,
+          "Circular Motion Dynamics": 1,
+          "Electric Potential and Capacitance": 1,
+          "Reflection and Refraction of Light": 1,
+          "Electrical Resistance and Resistivity": 1,
+          "Resonance in LCR Circuits and Power Factor": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 7 Critic-incomplete (undecoded PDF formulas/diagrams), 12 schema-rejected, and 2 unclassified items."
+      },
+      "schema_validation_failure_details": [
+        {
+          "item_kind": "question",
+          "item_index": 0,
+          "question_number": "1",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 2,
+          "question_number": "3",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 4,
+          "question_number": "5",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 5,
+          "question_number": "6",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 13,
+          "question_number": "14",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 14,
+          "question_number": "15",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 18,
+          "question_number": "19",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty",
+            "format_data: Additional properties are not allowed ('list_1', 'list_1_title', 'list_2', 'list_2_title' were unexpected)",
+            "format_data: 'match_columns' is a required property"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 19,
+          "question_number": "20",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 21,
+          "question_number": "22",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 22,
+          "question_number": "23",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 23,
+          "question_number": "24",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 29,
+          "question_number": "30",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        }
+      ],
+      "question_details": [
+        {
+          "question_number": "2",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "4d152da3264fd33419b092f74c08f62665785d21d7a712f6cb138a4d9e2a81c6",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing figure/diagram containing circuit parameters."
+          ],
+          "proposed_chapter": "Electromagnetic Induction and Alternating Currents",
+          "proposed_micro_concepts": [
+            "AC Circuits, Impedance and Phasor Diagrams"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "4",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "a84bc2320eb5842370b5be1d36d70f01738ff74a9211a6acc56a2b446fbcd44f",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing image or diagram detailing the radius and position of the spherical cavity."
+          ],
+          "proposed_chapter": "Gravitation",
+          "proposed_micro_concepts": [
+            "Universal Law of Gravitation and Acceleration Due to Gravity"
+          ],
+          "taxonomy_confidence": 0.85,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "7",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "ab5ce2472143d3a8ca1f4368f88334314e25a370899df868bc214f275c5a1cde",
+          "option_count": 4,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Missing correct_option_labels in answer."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing circuit diagram",
+            "Missing time value in the stem",
+            "Generic/placeholder MCQ options"
+          ],
+          "proposed_chapter": "Electromagnetic Induction and Alternating Currents",
+          "proposed_micro_concepts": [
+            "Self and Mutual Inductance",
+            "Faraday's Law and Lenz's Law"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "8",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "a425a71355f13d13d866028cb228d7b97434808c7cd3879b9f9634576bc5bf7d",
+          "option_count": 4,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Missing correct_option_labels in answer."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Incomplete question stem",
+            "Placeholder options"
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "9",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "51d1f9cbee13c6e236d0cb2d152ef59b567ed47836c8290bb3f8fa0ded1ccf06",
+          "option_count": 4,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Missing correct_option_labels in answer."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing circuit diagram",
+            "Options are placeholders (Option 1, Option 2, etc.)"
+          ],
+          "proposed_chapter": "Electronic Devices",
+          "proposed_micro_concepts": [
+            "Semiconductor Diodes and I-V Characteristics"
+          ],
+          "taxonomy_confidence": 0.85,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "10",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "193eef42ec1ebc3a05c9b5d2c8dc5986a27adc050f65e131b6e7df65d605166c",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "answer_mismatch",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Independent answer (D) != extracted answer (B)."
+          ],
+          "proposed_chapter": "Magnetic Effects of Current and Magnetism",
+          "proposed_micro_concepts": [
+            "Force on a Moving Charge and Current-Carrying Conductor"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "11",
+          "question_type": "assertion_reason",
+          "subject": "Physics",
+          "content_hash": "ea9deea97c8fdd65cc82c09abf8dd1f5fa4ee17cee47e159f832ba5c8bc8f073",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Properties of Solids and Liquids",
+          "proposed_micro_concepts": [
+            "Elasticity and Hooke's Law"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "12",
+          "question_type": "multi_statement",
+          "subject": "Physics",
+          "content_hash": "7895653d9556dd9881d85385d40187a79d7a8ea8cd1afdb7e340bfa3f77ae5e6",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "13",
+          "question_type": "assertion_reason",
+          "subject": "Physics",
+          "content_hash": "e52f2d56a8e38e9d92a5ddc21e0fb69e78852360f7ea2812a8fe0e202a8aac8b",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "answer_mismatch",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Independent answer (D) != extracted answer (B)."
+          ],
+          "proposed_chapter": "Gravitation",
+          "proposed_micro_concepts": [
+            "Universal Law of Gravitation and Acceleration Due to Gravity"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "16",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "77f78107951704342e12e856c7d84a596642809f5a9db61977c2798073df1e34",
+          "option_count": 4,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Missing correct_option_labels in answer."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Options are placeholder strings ('Option 1', 'Option 2', etc.) and lack actual numerical values."
+          ],
+          "proposed_chapter": "Gravitation",
+          "proposed_micro_concepts": [
+            "Kepler's Laws and Satellite Motion"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "17",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "6ccc1fcdcda4d37b914f144c2c34c79d530e6381409f4ef318bbace3e6218094",
+          "option_count": 4,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Missing correct_option_labels in answer."
+          ],
+          "critic_status": "ambiguous",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Options are generically labeled as Option 1, Option 2, etc. instead of proper mathematical formulas.",
+            "Could not deterministically evaluate expression: (u**2 + v**2) / 2"
+          ],
+          "proposed_chapter": "Kinematics",
+          "proposed_micro_concepts": [
+            "Motion in a Straight Line"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "18",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "2b42e08a7be7179a4ae4ba598be123a7981e0d987dd9786b32527decb62f58f1",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "requires_human_review",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Deterministic Python math check (0.2) disagrees with AI calculation (0.1)."
+          ],
+          "proposed_chapter": "Magnetic Effects of Current and Magnetism",
+          "proposed_micro_concepts": [
+            "Biot-Savart Law and Ampere's Law"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "21",
+          "question_type": "numerical",
+          "subject": "Physics",
+          "content_hash": "9c3d966aa432b780c76472d49ef83d7fd844ab042eeaa41326110873b7bb1cdc",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "requires_human_review",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Deterministic Python math check (2.23606797749979) disagrees with AI calculation (5.0)."
+          ],
+          "proposed_chapter": "Laws of Motion",
+          "proposed_micro_concepts": [
+            "Circular Motion Dynamics"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "25",
+          "question_type": "numerical",
+          "subject": "Physics",
+          "content_hash": "835666779513a1db9db5920a1ace777c20ac2fd652c1785f6190a5f28939d48f",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Electrostatics",
+          "proposed_micro_concepts": [
+            "Electric Potential and Capacitance"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "26",
+          "question_type": "numerical",
+          "subject": "Physics",
+          "content_hash": "a57a8297a801e5c3159dbd65e710a06a54af5fef209981ca5ecb90b6b6152ad6",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "ambiguous",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "The question text contains a minor grammatical error: 'focal length convex lens' should be 'focal length of the convex lens'."
+          ],
+          "proposed_chapter": "Optics",
+          "proposed_micro_concepts": [
+            "Reflection and Refraction of Light"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "27",
+          "question_type": "numerical",
+          "subject": "Physics",
+          "content_hash": "b1ec12dd2dd02b1846bd000fb78c19cb7622dfda8368e169eb56097f9e81d055",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "requires_human_review",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Deterministic Python math check (36.0) disagrees with AI calculation (48.0)."
+          ],
+          "proposed_chapter": "Electromagnetic Induction and Alternating Currents",
+          "proposed_micro_concepts": [
+            "Self and Mutual Inductance"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "28",
+          "question_type": "numerical",
+          "subject": "Physics",
+          "content_hash": "5605da67c44f355e4bef4b78ae680437c2a9bb6cccb1b4c54bfa50fa4a64aa56",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing circuit diagram",
+            "Missing numerical data for balance lengths J1 and J2"
+          ],
+          "proposed_chapter": "Current Electricity",
+          "proposed_micro_concepts": [
+            "Electrical Resistance and Resistivity"
+          ],
+          "taxonomy_confidence": 0.85,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "29",
+          "question_type": "numerical",
+          "subject": "Physics",
+          "content_hash": "f899ff9284ef45558c28a3a91815ee98ba0acdea99de1621f9fe37facf639042",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "requires_human_review",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Deterministic Python math check (1013.2118364233779) disagrees with AI calculation (1013.2)."
+          ],
+          "proposed_chapter": "Electromagnetic Induction and Alternating Currents",
+          "proposed_micro_concepts": [
+            "Resonance in LCR Circuits and Power Factor"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_sufficient_from_task_919"
+    },
+    {
+      "paper_key": "2021_chemistry",
+      "metadata": {
+        "year": 2021,
+        "exam_date": "2021-02-25",
+        "shift": "shift-1",
+        "subject": "Chemistry",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2021_25_Feb_1st_shift_Chemistry_slice.pdf",
+        "local_path": "sample_data/jee_main_papers/2021/2021-02-25_shift-1_slices/JEE_Main_2021_25_Feb_1st_shift_Chemistry_slice.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2022/May/27/JEE-Main-February-2021-Official-Question-Papers_cp1xZN2.pdf",
+        "source_note": "Extracted pages 181-204 (25 Feb Shift 1 Chemistry) from verified 2021 Feb Official Question Papers PDF",
+        "sha256": "8cae71b348d10edf3650c4d9f1f54cdbf18ca6a7a9214653d1ada5623c9b51a3",
+        "file_size_bytes": 1394988,
+        "extracted_metadata_year": 2021,
+        "extracted_metadata_subject": "Chemistry"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "success",
+        "elapsed_seconds": 117.1,
+        "warnings": [],
+        "errors": [],
+        "uncertainty_flags": [
+          "Q.1 missing chemical formulas in statements",
+          "Q.2 compound identifiers A, B, C not defined in stem",
+          "Q.3 options for reaction labels A, B, C are ambiguous",
+          "Q.5 missing stem and options content",
+          "Q.6 missing stem and options content",
+          "Q.10 missing options",
+          "Q.11 missing chemical formulas",
+          "Q.12 missing formulas",
+          "Q.13 missing stem",
+          "Q.14 missing stem",
+          "Q.15 missing stem",
+          "Q.16 missing stem",
+          "Q.17 missing stem",
+          "Q.18 missing stem",
+          "Q.19 missing stem",
+          "Q.20 missing formula",
+          "Q.21 missing stem/image",
+          "Q.22 missing numerical data",
+          "Q.23 missing numerical data",
+          "Q.24 missing chemical data",
+          "Q.25 missing numerical data",
+          "Q.26 missing numerical data",
+          "Q.29 missing numerical data",
+          "Q.30 missing chemical data",
+          "Q1: Chemical formulas missing in stem due to OCR limitations",
+          "Q2: Compound labels A, B, C are missing from stem text"
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 2,
+        "schema_validation_failures": 0,
+        "answer_option_valid_count": 2,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {
+          "incomplete": 2
+        },
+        "taxonomy_statuses": {
+          "requires_human_review": 1,
+          "proposed": 1
+        },
+        "classified_questions": 1,
+        "unclassified_questions": 1,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Organic Compounds Containing Oxygen": 1
+        },
+        "micro_concepts": {
+          "Aldehydes, Ketones and Carboxylic Acids": 1,
+          "Alcohols, Phenols and Ethers": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 2 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 1 unclassified items."
+      },
+      "schema_validation_failure_details": [],
+      "question_details": [
+        {
+          "question_number": "1",
+          "question_type": "multi_statement",
+          "subject": "Chemistry",
+          "content_hash": "852fe8802b3830a8edecb88af34f53556dcbe5babac8dae5398eb9462c9729ae",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing chemical reagent name in statements I and II."
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "2",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "4975da8b3cd85ebb2f1e7bdc7eae34f617e0c5c6845b80acf755a388b5be8a7a",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing context defining compounds A, B, and C"
+          ],
+          "proposed_chapter": "Organic Compounds Containing Oxygen",
+          "proposed_micro_concepts": [
+            "Aldehydes, Ketones and Carboxylic Acids",
+            "Alcohols, Phenols and Ethers"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline"
+    },
+    {
+      "paper_key": "2021_mathematics",
+      "metadata": {
+        "year": 2021,
+        "exam_date": "2021-02-25",
+        "shift": "shift-1",
+        "subject": "Mathematics",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+        "local_path": "sample_data/jee_main_papers/2021/2021-02-25_shift-1_slices/JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2022/May/27/JEE-Main-February-2021-Official-Question-Papers_cp1xZN2.pdf",
+        "source_note": "Extracted pages 205-228 (25 Feb Shift 1 Mathematics) from verified 2021 Feb Official Question Papers PDF",
+        "sha256": "2b21d8095e2b2f243ec57a73c7b471e55737988ee164ad10069b9307bb5c5d3d",
+        "file_size_bytes": 1494588,
+        "extracted_metadata_year": 2021,
+        "extracted_metadata_subject": "Mathematics"
+      },
+      "pipeline_execution": {
+        "route_taken": "hybrid_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "partial",
+        "elapsed_seconds": 61.8,
+        "warnings": [
+          "Pages [12, 15, 17] require OCR (Phase 8); digital pages were extracted.",
+          "2 item(s) failed JSON Schema validation and were quarantined."
+        ],
+        "errors": [],
+        "uncertainty_flags": [
+          "Q.1 missing formula/options",
+          "Q.2 missing formula/options",
+          "Q.10 missing equation",
+          "Q.11 missing equation",
+          "Q10: Missing parabola equation",
+          "Q10: Missing line equation",
+          "Q11: Missing inequality equation"
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 3,
+        "schema_validation_failures": 2,
+        "answer_option_valid_count": 3,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {
+          "incomplete": 2,
+          "verified": 1
+        },
+        "taxonomy_statuses": {
+          "proposed": 3
+        },
+        "classified_questions": 3,
+        "unclassified_questions": 0,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Coordinate Geometry": 1,
+          "Complex Numbers and Quadratic Equations": 2
+        },
+        "micro_concepts": {
+          "Conic Sections: Parabola, Ellipse and Hyperbola": 1,
+          "Roots of Quadratic Equations": 1,
+          "Algebra of Complex Numbers and Argand Plane": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 2 Critic-incomplete (undecoded PDF formulas/diagrams), 2 schema-rejected, and 0 unclassified items."
+      },
+      "schema_validation_failure_details": [
+        {
+          "item_kind": "question",
+          "item_index": 0,
+          "question_number": "1",
+          "errors": [
+            "answer.correct_option_labels: [] should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 1,
+          "question_number": "2",
+          "errors": [
+            "options: [] is too short"
+          ]
+        }
+      ],
+      "question_details": [
+        {
+          "question_number": "10",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "eec6aaddee180cbdd64f1588eec238d470f1a1f5d273210539b38ae5df2bcb60",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing parabola equation",
+            "Missing line equation"
+          ],
+          "proposed_chapter": "Coordinate Geometry",
+          "proposed_micro_concepts": [
+            "Conic Sections: Parabola, Ellipse and Hyperbola"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "11",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "93afdd46f0d6f9dac7ed45cd397a6d52d5466d1d572494a03762f153f0bf6e71",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing inequality expression in the stem."
+          ],
+          "proposed_chapter": "Complex Numbers and Quadratic Equations",
+          "proposed_micro_concepts": [
+            "Roots of Quadratic Equations"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "14",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "c6259f571be558ffc3c844410e10d824860ae10182fd89ef9f3bb9d590ab48fe",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [
+            "The equation for the normal line seems to contain a typo or redundant syntax in the source.",
+            "The problem provides only one unique normal line for a circle, which normally requires two to define the center uniquely."
+          ],
+          "proposed_chapter": "Complex Numbers and Quadratic Equations",
+          "proposed_micro_concepts": [
+            "Algebra of Complex Numbers and Argand Plane"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline"
+    },
+    {
+      "paper_key": "2022_physics",
+      "metadata": {
+        "year": 2022,
+        "exam_date": "2022-06-24",
+        "shift": "shift-1",
+        "subject": "Physics",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2022_24_June_1st_shift_Physics_Question_Paper.pdf",
+        "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Physics_Question_Paper.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2022_24_June_1st_shift_Physics_Question_Paper.pdf",
+        "source_note": "Verified standalone 2022-06-24 Shift 1 Physics PDF",
+        "sha256": "aa40f2bc0fdde44741bb811bf4fd58618000bd9d9a7691ff16033fd3cd676f8a",
+        "file_size_bytes": 2325905,
+        "extracted_metadata_year": 2022,
+        "extracted_metadata_subject": "Physics"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "success",
+        "elapsed_seconds": 35.4,
+        "warnings": [],
+        "errors": [],
+        "uncertainty_flags": [
+          "Conflicting 'shift': caller has 'shift-1' but first_page has 'morning-shift' (using caller).",
+          "Question 1: Missing values for Bulk Modulus, volume change, and options.",
+          "Question 3: Missing full text and numerical values.",
+          "Question 5-30: Various missing text fragments and incomplete options per page context.",
+          "Q1: Missing numerical values in question stem and options"
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 2,
+        "schema_validation_failures": 0,
+        "answer_option_valid_count": 2,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {
+          "incomplete": 1,
+          "verified": 1
+        },
+        "taxonomy_statuses": {
+          "proposed": 2
+        },
+        "classified_questions": 2,
+        "unclassified_questions": 0,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Properties of Solids and Liquids": 1,
+          "Magnetic Effects of Current and Magnetism": 1
+        },
+        "micro_concepts": {
+          "Elasticity and Hooke's Law": 1,
+          "Force on a Moving Charge and Current-Carrying Conductor": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 1 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 0 unclassified items."
+      },
+      "schema_validation_failure_details": [],
+      "question_details": [
+        {
+          "question_number": "1",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "630dbfcff5f1b56323c72d151803b7771ff7819fa9c806150c1863ec851e7624",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing numerical values in the question stem",
+            "Options are generic placeholders ('Option 1', 'Option 2', etc.)"
+          ],
+          "proposed_chapter": "Properties of Solids and Liquids",
+          "proposed_micro_concepts": [
+            "Elasticity and Hooke's Law"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "2",
+          "question_type": "assertion_reason",
+          "subject": "Physics",
+          "content_hash": "3e4b7c5b4cd0499704d2f19717faccd091048204d7d9fe8c7a7f55ffd9f4b371",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Magnetic Effects of Current and Magnetism",
+          "proposed_micro_concepts": [
+            "Force on a Moving Charge and Current-Carrying Conductor"
+          ],
+          "taxonomy_confidence": 0.85,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline"
+    },
+    {
+      "paper_key": "2022_chemistry",
+      "metadata": {
+        "year": 2022,
+        "exam_date": "2022-06-24",
+        "shift": "shift-1",
+        "subject": "Chemistry",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2022_24_June_1st_shift_Chemistry_Question_Paper.pdf",
+        "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Chemistry_Question_Paper.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2022_24_June_1st_shift_Chemistry_Question_Paper.pdf",
+        "source_note": "Verified standalone 2022-06-24 Shift 1 Chemistry PDF",
+        "sha256": "9a516ff2b421f85418914d8e07eb3b93795d79991f7981a5771840d12d0351b9",
+        "file_size_bytes": 2074239,
+        "extracted_metadata_year": 2022,
+        "extracted_metadata_subject": "Chemistry"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "success",
+        "elapsed_seconds": 51.2,
+        "warnings": [],
+        "errors": [],
+        "uncertainty_flags": [
+          "Missing text/content in Q1",
+          "Q3, Q4, Q7 options missing or incomplete",
+          "Q1: Incomplete text in stem and options"
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 2,
+        "schema_validation_failures": 0,
+        "answer_option_valid_count": 2,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {
+          "incomplete": 1,
+          "verified": 1
+        },
+        "taxonomy_statuses": {
+          "proposed": 1,
+          "requires_human_review": 1
+        },
+        "classified_questions": 1,
+        "unclassified_questions": 1,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Some Basic Concepts in Chemistry": 1
+        },
+        "micro_concepts": {
+          "Mole Concept and Stoichiometry": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 1 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 1 unclassified items."
+      },
+      "schema_validation_failure_details": [],
+      "question_details": [
+        {
+          "question_number": "1",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "3fc6879d2aa5caba0b83905b27ea66b02092f1291123058f4a83095abaad419e",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing density value for the fuel",
+            "Missing chemical stoichiometry / fuel composition",
+            "Options are generic placeholders ('Option 1', 'Option 2', etc.)"
+          ],
+          "proposed_chapter": "Some Basic Concepts in Chemistry",
+          "proposed_micro_concepts": [
+            "Mole Concept and Stoichiometry"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "5",
+          "question_type": "multi_statement",
+          "subject": "Chemistry",
+          "content_hash": "16548240a7f965d5609281737b846c4a7f688f82a707436d064e98926d15c1e2",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline"
+    },
+    {
+      "paper_key": "2022_mathematics",
+      "metadata": {
+        "year": 2022,
+        "exam_date": "2022-06-24",
+        "shift": "shift-1",
+        "subject": "Mathematics",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2022_24_June_1st_shift_Maths_Question_Paper.pdf",
+        "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Maths_Question_Paper.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2022_24_June_1st_shift_Maths_Question_Paper.pdf",
+        "source_note": "Verified standalone 2022-06-24 Shift 1 Mathematics PDF",
+        "sha256": "fe8caa443afcc8e553f7a5a0177f71ff737cb9182a6650a481326c6f219ee4b3",
+        "file_size_bytes": 2315204,
+        "extracted_metadata_year": 2022,
+        "extracted_metadata_subject": "Mathematics"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "success",
+        "elapsed_seconds": 36.7,
+        "warnings": [],
+        "errors": [],
+        "uncertainty_flags": [
+          "Q.1 missing complete stem content",
+          "Q.2 missing mathematical expression in stem",
+          "Q.3 stem text incomplete",
+          "Q.4 missing value for n probability",
+          "Q.5 missing stem equation",
+          "Q.6 missing stem equation",
+          "Q.7 missing quadratic equation",
+          "Q.8 missing stem equation",
+          "Q.10 missing function definition",
+          "Q.11 missing curve definition",
+          "Q1: Incomplete stem text in source",
+          "Q2: Missing mathematical expression for dividend"
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 2,
+        "schema_validation_failures": 0,
+        "answer_option_valid_count": 2,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {
+          "incomplete": 2
+        },
+        "taxonomy_statuses": {
+          "proposed": 1,
+          "requires_human_review": 1
+        },
+        "classified_questions": 1,
+        "unclassified_questions": 1,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Sets, Relations and Functions": 1
+        },
+        "micro_concepts": {
+          "Types of Relations and Functions": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 2 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 1 unclassified items."
+      },
+      "schema_validation_failure_details": [],
+      "question_details": [
+        {
+          "question_number": "1",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "0eaccbda5e2d53b64c2183655391063d5f98196b41ce698b0a95f1a73c50f29b",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing context / passage preceding the question"
+          ],
+          "proposed_chapter": "Sets, Relations and Functions",
+          "proposed_micro_concepts": [
+            "Types of Relations and Functions"
+          ],
+          "taxonomy_confidence": 0.85,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "2",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "b999ab72c180d547c0719cfdba486a7de4517140a151d3884d17434bbaa7ab7f",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing expression in the question stem"
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline"
+    },
+    {
+      "paper_key": "2023_physics",
+      "metadata": {
+        "year": 2023,
+        "exam_date": "2023-04-10",
+        "shift": "shift-1",
+        "subject": "Physics",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2023_10_April_1st_shift_Physics_Question_Paper.pdf",
+        "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Physics_Question_Paper.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2023_10_April_1st_shift_Physics_Question_Paper.pdf",
+        "source_note": "Verified standalone 2023-04-10 Shift 1 Physics PDF",
+        "sha256": "51da1f17d8f940924c46b5eaca300e5f7d3103bb42e825134bae80ad8d954d39",
+        "file_size_bytes": 1339952,
+        "extracted_metadata_year": 2023,
+        "extracted_metadata_subject": "Physics"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "partial",
+        "elapsed_seconds": 68.0,
+        "warnings": [
+          "2 item(s) failed JSON Schema validation and were quarantined."
+        ],
+        "errors": [],
+        "uncertainty_flags": [
+          "Conflicting 'shift': caller has 'shift-1' but first_page has 'morning-shift' (using caller).",
+          "Conflicting 'shift': caller has 'shift-1' but document_headers has 'morning-shift' (using caller).",
+          "Q.1 missing diagram and option details.",
+          "Q.2 matching table content is missing.",
+          "Q.5 through Q.30 have incomplete option/question data in extracted text."
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 1,
+        "schema_validation_failures": 2,
+        "answer_option_valid_count": 1,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {
+          "verified": 1
+        },
+        "taxonomy_statuses": {
+          "proposed": 1
+        },
+        "classified_questions": 1,
+        "unclassified_questions": 0,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Current Electricity": 1
+        },
+        "micro_concepts": {
+          "Electrical Resistance and Resistivity": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 0 Critic-incomplete (undecoded PDF formulas/diagrams), 2 schema-rejected, and 0 unclassified items."
+      },
+      "schema_validation_failure_details": [
+        {
+          "item_kind": "question",
+          "item_index": 0,
+          "question_number": "1",
+          "errors": [
+            "answer.correct_option_labels: [] should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 1,
+          "question_number": "2",
+          "errors": [
+            "format_data: Additional properties are not allowed ('list_1', 'list_1_title', 'list_2', 'list_2_title' were unexpected)",
+            "format_data: 'match_columns' is a required property"
+          ]
+        }
+      ],
+      "question_details": [
+        {
+          "question_number": "3",
+          "question_type": "multi_statement",
+          "subject": "Physics",
+          "content_hash": "1cc12553819d215158993e816018067189fb04d8bf2f5930040be8c459237145",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Current Electricity",
+          "proposed_micro_concepts": [
+            "Electrical Resistance and Resistivity"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline"
+    },
+    {
+      "paper_key": "2023_chemistry",
+      "metadata": {
+        "year": 2023,
+        "exam_date": "2023-04-10",
+        "shift": "shift-1",
+        "subject": "Chemistry",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2023_10_April_1st_shift_Chemistry_Question_Paper.pdf",
+        "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Chemistry_Question_Paper.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2023_10_April_1st_shift_Chemistry_Question_Paper.pdf",
+        "source_note": "Verified standalone 2023-04-10 Shift 1 Chemistry PDF",
+        "sha256": "0d791a13f877c35214133d5f3ddebc5fe3a01edf8a47da550c050d5e6a3d97d0",
+        "file_size_bytes": 1431834,
+        "extracted_metadata_year": 2023,
+        "extracted_metadata_subject": "Chemistry"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "partial",
+        "elapsed_seconds": 226.6,
+        "warnings": [
+          "15 item(s) failed JSON Schema validation and were quarantined."
+        ],
+        "errors": [],
+        "uncertainty_flags": [
+          "Several questions on pages 1-23 contained missing chemical structures, formulas, and symbols due to extraction constraints.",
+          "Question 4 and Question 27 had minimal or incomplete extracted text.",
+          "Q3: Sub-parts (A), (B), (C), (D) text/structures partially missing or incomplete in source",
+          "Q5: Minor OCR artifacts like 'R ' instead of 'Rf'",
+          "Q8: Options are missing complete reagent text due to extraction limitations",
+          "Q10: Options lack chemical formulas due to image/symbol omission.",
+          "Q12: Options symbols missing from extraction.",
+          "Q13: Option 3 text missing.",
+          "Q15: Some chemical formulas missing in statements C and D.",
+          "Q16: Chemical formulas missing inside statements due to extraction omissions.",
+          "Q17: Complex formulas missing from options.",
+          "Q18: Molecular formula and options structures missing from extracted text.",
+          "Q30: Orbital set name omitted in source stem."
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 15,
+        "schema_validation_failures": 15,
+        "answer_option_valid_count": 10,
+        "answer_option_issue_count": 5,
+        "critic_statuses": {
+          "verified": 3,
+          "incomplete": 10,
+          "ambiguous": 1,
+          "answer_mismatch": 1
+        },
+        "taxonomy_statuses": {
+          "requires_human_review": 4,
+          "proposed": 11
+        },
+        "classified_questions": 11,
+        "unclassified_questions": 4,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Some Basic Principles of Organic Chemistry": 2,
+          "Organic Compounds Containing Oxygen": 1,
+          "Some Basic Concepts in Chemistry": 2,
+          "Chemical Thermodynamics": 1,
+          "Chemical Bonding and Molecular Structure": 1,
+          "Coordination Compounds": 2,
+          "Organic Compounds Containing Nitrogen": 1,
+          "Equilibrium": 1
+        },
+        "micro_concepts": {
+          "Electronic Effects and Reaction Intermediates": 2,
+          "Alcohols, Phenols and Ethers": 1,
+          "Mole Concept and Stoichiometry": 1,
+          "Enthalpy, Entropy and Gibbs Free Energy": 1,
+          "VSEPR Theory and Hybridization": 1,
+          "Concentration Terms": 1,
+          "Crystal Field Theory and Isomerism": 2,
+          "Amines and Diazonium Salts": 1,
+          "Chemical Equilibrium and Le Chatelier's Principle": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 10 Critic-incomplete (undecoded PDF formulas/diagrams), 15 schema-rejected, and 4 unclassified items."
+      },
+      "schema_validation_failure_details": [
+        {
+          "item_kind": "question",
+          "item_index": 0,
+          "question_number": "1",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 3,
+          "question_number": "4",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 5,
+          "question_number": "6",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 6,
+          "question_number": "7",
+          "errors": [
+            "format_data: Additional properties are not allowed ('list_1', 'list_1_title', 'list_2', 'list_2_title' were unexpected)",
+            "format_data: 'match_columns' is a required property"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 10,
+          "question_number": "11",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 18,
+          "question_number": "19",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 19,
+          "question_number": "20",
+          "errors": [
+            "format_data: Additional properties are not allowed ('list_1', 'list_1_title', 'list_2', 'list_2_title' were unexpected)",
+            "format_data: 'match_columns' is a required property"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 20,
+          "question_number": "21",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 21,
+          "question_number": "22",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 22,
+          "question_number": "23",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 23,
+          "question_number": "24",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 25,
+          "question_number": "26",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 26,
+          "question_number": "27",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 27,
+          "question_number": "28",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        },
+        {
+          "item_kind": "question",
+          "item_index": 28,
+          "question_number": "29",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        }
+      ],
+      "question_details": [
+        {
+          "question_number": "2",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "eb97cc4bfb53d5ee42883d12e38691a1fdc230b2691ee4cbf811a548c81e9b4c",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "3",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "da633767adef51f3f55d6ac6fa62820e7f710e6b970fa8e8330c1d448d22458d",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing context / statements (A), (B), (C), and (D)."
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "5",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "dbdcddb36cccdeb548be4d9d064657ed8d5a15fd1ef4d90019dae14dde81bac8",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Some Basic Principles of Organic Chemistry",
+          "proposed_micro_concepts": [
+            "Electronic Effects and Reaction Intermediates"
+          ],
+          "taxonomy_confidence": 0.85,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "8",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "8a492f71c9fda315f819f5b85bbc501b9a52c52aa3e200d552d3d605d726441b",
+          "option_count": 4,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Missing correct_option_labels in answer."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Incomplete option text",
+            "Missing context in choices"
+          ],
+          "proposed_chapter": "Organic Compounds Containing Oxygen",
+          "proposed_micro_concepts": [
+            "Alcohols, Phenols and Ethers"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "9",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "9fdf7cbd512075f27e8297a27c6bd157035c77ee4d8ea6a5994d3ba5c0247e9e",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Some Basic Principles of Organic Chemistry",
+          "proposed_micro_concepts": [
+            "Electronic Effects and Reaction Intermediates"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "10",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "062f56690a60754dda42289ba1f6b312dd497b7dee2c91e539ed069cb65f916d",
+          "option_count": 4,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Missing correct_option_labels in answer."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing option text/substance choices."
+          ],
+          "proposed_chapter": "Some Basic Concepts in Chemistry",
+          "proposed_micro_concepts": [
+            "Mole Concept and Stoichiometry"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "12",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "45d3d8dc32d0248267145dad2df955169ae25e6aae7248893f785294c4cbee20",
+          "option_count": 4,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Missing correct_option_labels in answer."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Placeholder options are used instead of actual choices",
+            "Options lack specific scientific statements"
+          ],
+          "proposed_chapter": "Chemical Thermodynamics",
+          "proposed_micro_concepts": [
+            "Enthalpy, Entropy and Gibbs Free Energy"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "13",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "9189b4b991fd51d503b9a04d28f9485284deac237ec3661eb8b17f7ad60bfab2",
+          "option_count": 4,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Missing correct_option_labels in answer."
+          ],
+          "critic_status": "ambiguous",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Option C is a placeholder ('Option 3')",
+            "Typo in Option D ('Dichlorohenzene')"
+          ],
+          "proposed_chapter": "Chemical Bonding and Molecular Structure",
+          "proposed_micro_concepts": [
+            "VSEPR Theory and Hybridization"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "14",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "b97b46c88bdc4685d6e98bb7b4073c4a6090866d9fa38325cfd317db0a3d8c1b",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "answer_mismatch",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Independent answer (C) != extracted answer (D)."
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "15",
+          "question_type": "multi_statement",
+          "subject": "Chemistry",
+          "content_hash": "d452dab558efccfa9efecfb4d83a7fe9c63ddb5ad772c939eab18fa0e1686f9b",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing chemical formulas/substances in statements C and D."
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "16",
+          "question_type": "assertion_reason",
+          "subject": "Chemistry",
+          "content_hash": "9927375d2a3d69d45472801b4cd0942c28a5a7b1ebb74e1a0482a904084ccf94",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing chemical substances/formulas in both assertion and reason due to rendering or omission error."
+          ],
+          "proposed_chapter": "Some Basic Concepts in Chemistry",
+          "proposed_micro_concepts": [
+            "Concentration Terms"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "17",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "491b36d982c76ca1e60df0c975d304ad700f2dc317920250c2179e3ea116ed2e",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing options text (generic placeholder labels used)",
+            "Missing chemical complexes to choose from"
+          ],
+          "proposed_chapter": "Coordination Compounds",
+          "proposed_micro_concepts": [
+            "Crystal Field Theory and Isomerism"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "18",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "2a50b358de6b9af1a9cc1993b6e9a0b8d8db594433f69b03425d172b610c241c",
+          "option_count": 4,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Missing correct_option_labels in answer."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing molecular formula details in the text",
+            "Generic and uninformative MCQ option labels"
+          ],
+          "proposed_chapter": "Organic Compounds Containing Nitrogen",
+          "proposed_micro_concepts": [
+            "Amines and Diazonium Salts"
+          ],
+          "taxonomy_confidence": 0.85,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "25",
+          "question_type": "numerical",
+          "subject": "Chemistry",
+          "content_hash": "f5abf2007f641c876da8ae2d29f64a658df975f432b89b74102486ef772ec885",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Incomplete statement in the question stem"
+          ],
+          "proposed_chapter": "Equilibrium",
+          "proposed_micro_concepts": [
+            "Chemical Equilibrium and Le Chatelier's Principle"
+          ],
+          "taxonomy_confidence": 0.85,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "30",
+          "question_type": "numerical",
+          "subject": "Chemistry",
+          "content_hash": "ad102c0dfc2a70742a0f3344b344f7cba2c8775997f96b156e4ee0fbdc98ccf9",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Incomplete question text missing the specific set of orbitals."
+          ],
+          "proposed_chapter": "Coordination Compounds",
+          "proposed_micro_concepts": [
+            "Crystal Field Theory and Isomerism"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_sufficient_from_task_919"
+    },
+    {
+      "paper_key": "2023_mathematics",
+      "metadata": {
+        "year": 2023,
+        "exam_date": "2023-04-10",
+        "shift": "shift-1",
+        "subject": "Mathematics",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+        "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+        "source_note": "Verified standalone 2023-04-10 Shift 1 Mathematics PDF",
+        "sha256": "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa",
+        "file_size_bytes": 1682605,
+        "extracted_metadata_year": 2023,
+        "extracted_metadata_subject": "Mathematics"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "partial",
+        "elapsed_seconds": 8.2,
+        "warnings": [
+          "1 item(s) failed JSON Schema validation and were quarantined."
+        ],
+        "errors": [],
+        "uncertainty_flags": [
+          "Some questions in the source lack full text, options or clear numbering due to extraction limitations."
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 1,
+        "schema_validation_failures": 1,
+        "answer_option_valid_count": 1,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {
+          "verified": 1
+        },
+        "taxonomy_statuses": {
+          "proposed": 1
+        },
+        "classified_questions": 1,
+        "unclassified_questions": 0,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Limit, Continuity and Differentiability": 1
+        },
+        "micro_concepts": {
+          "Differentiation and Applications of Derivatives": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 0 Critic-incomplete (undecoded PDF formulas/diagrams), 1 schema-rejected, and 0 unclassified items."
+      },
+      "schema_validation_failure_details": [
+        {
+          "item_kind": "question",
+          "item_index": 0,
+          "question_number": "1",
+          "errors": [
+            "answer.correct_option_labels: [] should be non-empty"
+          ]
+        }
+      ],
+      "question_details": [
+        {
+          "question_number": "2",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "d3060d0d65528b5912f40fada201b87d94ae371ccae65267bc5a6e1a635b2399",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Limit, Continuity and Differentiability",
+          "proposed_micro_concepts": [
+            "Differentiation and Applications of Derivatives"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline"
+    },
+    {
+      "paper_key": "2024_physics",
+      "metadata": {
+        "year": 2024,
+        "exam_date": "2024-02-01",
+        "shift": "shift-1",
+        "subject": "Physics",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+        "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+        "source_note": "Verified standalone 2024-02-01 Shift 1 Physics PDF",
+        "sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+        "file_size_bytes": 1557683,
+        "extracted_metadata_year": 2024,
+        "extracted_metadata_subject": "Physics"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "success",
+        "elapsed_seconds": 42.8,
+        "warnings": [],
+        "errors": [],
+        "uncertainty_flags": [
+          "Conflicting 'shift': caller has 'shift-1' but first_page has 'morning-shift' (using caller).",
+          "Conflicting 'shift': caller has 'shift-1' but document_headers has 'morning-shift' (using caller).",
+          "Missing circuit diagrams for Q3, Q4, Q18",
+          "Options missing for Q5, Q9, Q10 (some), Q17",
+          "LaTeX formula corruption for Q2, Q6, Q8, Q9, Q11, Q20, Q21, Q22",
+          "Q1: Incomplete formula representation",
+          "Q2: Options text missing, relying on structural placeholder",
+          "Q3: Ambiguity in circuit diagram reference"
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 3,
+        "schema_validation_failures": 0,
+        "answer_option_valid_count": 3,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {
+          "verified": 1,
+          "answer_mismatch": 1,
+          "incomplete": 1
+        },
+        "taxonomy_statuses": {
+          "proposed": 3
+        },
+        "classified_questions": 3,
+        "unclassified_questions": 0,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Properties of Solids and Liquids": 1,
+          "Gravitation": 1,
+          "Electronic Devices": 1
+        },
+        "micro_concepts": {
+          "Elasticity and Hooke's Law": 1,
+          "Universal Law of Gravitation and Acceleration Due to Gravity": 1,
+          "Semiconductor Diodes and I-V Characteristics": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 1 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 0 unclassified items."
+      },
+      "schema_validation_failure_details": [],
+      "question_details": [
+        {
+          "question_number": "1",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "f5404e0c207fdf7dc577bfa41bd45207ee73809e3ff5f9c68b53a228d3613043",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Properties of Solids and Liquids",
+          "proposed_micro_concepts": [
+            "Elasticity and Hooke's Law"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "2",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "f5e055a301dea764e0685d56c0599ff51a3d62027bb734e57ebc881c215e8239",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "answer_mismatch",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Independent answer (1) != extracted answer (2)."
+          ],
+          "proposed_chapter": "Gravitation",
+          "proposed_micro_concepts": [
+            "Universal Law of Gravitation and Acceleration Due to Gravity"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "3",
+          "question_type": "mcq_single",
+          "subject": "Physics",
+          "content_hash": "4dd2aa859a5067256fe46bc5b7fa89021aa3ac56a0096726a1042c3dba2cfac8",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing circuit diagram",
+            "Missing numerical parameters (e.g., input voltage, Zener voltage)"
+          ],
+          "proposed_chapter": "Electronic Devices",
+          "proposed_micro_concepts": [
+            "Semiconductor Diodes and I-V Characteristics"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline"
+    },
+    {
+      "paper_key": "2024_chemistry",
+      "recovery_source": "chunked_stage2_recovery",
+      "metadata": {
+        "year": 2024,
+        "exam_date": "2024-02-01",
+        "shift": "shift-1",
+        "subject": "Chemistry",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+        "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+        "source_note": "Verified standalone 2024-02-01 Shift 1 Chemistry PDF",
+        "sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+        "file_size_bytes": 1713077
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "chunked_gemini_transformer",
+        "extraction_status": "success",
+        "chunks_processed": 3,
+        "elapsed_seconds": 193.3,
+        "warnings": [],
+        "errors": [
+          "Malformed or failed Gemini transformation output: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        ],
+        "uncertainty_flags": [
+          "Conflicting 'subject': caller has 'Chemistry' but document_headers has 'Mathematics' (using caller).",
+          "Q.4 text extraction is incomplete/missing options and correct answer.",
+          "Q.6 text extraction is missing the graph options and question stem is incomplete.",
+          "Q.9 text extraction is missing the chemical reaction schema, options, and solution.",
+          "Q2: The solution description indicates option (3) but the content description for option (3) in the prompt is '(A) is not correct but (R) is correct', which contradicts the textual explanation provided.",
+          "Q3: Formula formatting in stem is fragmented due to PDF extraction.",
+          "Q7: Option 2 text refers to Statement I and Statement I, which is likely a typo for Statement I and Statement II in the source."
+        ]
+      },
+      "counts": {
+        "total_questions_detected": 6,
+        "extracted_valid_schema_questions": 6,
+        "schema_validation_failures": 0,
+        "answer_option_valid_count": 6,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {
+          "verified": 6
+        },
+        "critic_verified_count": 6,
+        "incomplete_count": 0,
+        "requires_human_review_count": 2,
+        "taxonomy_statuses": {
+          "requires_human_review": 2,
+          "proposed": 4
+        },
+        "classified_questions": 4,
+        "unclassified_questions": 2,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_questions_in_supabase": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Some Basic Principles of Organic Chemistry": 1,
+          "Redox Reactions and Electrochemistry": 1,
+          "Atomic Structure": 1,
+          "Coordination Compounds": 1
+        },
+        "micro_concepts": {
+          "Electronic Effects and Reaction Intermediates": 1,
+          "Nernst Equation and EMF of Galvanic Cells": 1,
+          "Bohr Model and Quantum Numbers": 1,
+          "Crystal Field Theory and Isomerism": 1
+        }
+      },
+      "readiness": {
+        "suitable_for_trend_analysis_strict_verified_only": true,
+        "suitable_for_trend_analysis_classified_questions": true,
+        "ready_for_whole_paper_clean_ingestion": false
+      },
+      "schema_validation_failure_details": [],
+      "question_details": [
+        {
+          "question_number": "1",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "4f430d45a8613d62e82dac3930630bb1868b6b3af802aa43da611b462dd2a48b",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false,
+          "source_page_number": 1
+        },
+        {
+          "question_number": "2",
+          "question_type": "assertion_reason",
+          "subject": "Chemistry",
+          "content_hash": "eba2dbe2ca7b4493ee919aff3a5e181fee8ffc3cbb515a54640c362347beabc1",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Some Basic Principles of Organic Chemistry",
+          "proposed_micro_concepts": [
+            "Electronic Effects and Reaction Intermediates"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false,
+          "source_page_number": 1
+        },
+        {
+          "question_number": "3",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "5998d9f11f1519063b68307a917592c9a8981866eb4cd609256add2f2dff4ca4",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Redox Reactions and Electrochemistry",
+          "proposed_micro_concepts": [
+            "Nernst Equation and EMF of Galvanic Cells"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false,
+          "source_page_number": 2
+        },
+        {
+          "question_number": "5",
+          "question_type": "mcq_single",
+          "subject": "Chemistry",
+          "content_hash": "7700f179a5bfcfaafab8890f5f61957d18a59aa16f6b0b97fd3dcab8f4539093",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Atomic Structure",
+          "proposed_micro_concepts": [
+            "Bohr Model and Quantum Numbers"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false,
+          "source_page_number": 4
+        },
+        {
+          "question_number": "7",
+          "question_type": "multi_statement",
+          "subject": "Chemistry",
+          "content_hash": "a978d2a3eedd03c4de0a9f5fd36cc41c163da2960b18ac2c4a9bbcf93c82442d",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": "Coordination Compounds",
+          "proposed_micro_concepts": [
+            "Crystal Field Theory and Isomerism"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false,
+          "source_page_number": 6
+        },
+        {
+          "question_number": "8",
+          "question_type": "assertion_reason",
+          "subject": "Chemistry",
+          "content_hash": "e472dbcb0a9732f3a6a42b0453a93da18909ed22335d91a3fd002690e2605061",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "verified",
+          "critic_requires_human_review": false,
+          "critic_issues": [],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false,
+          "source_page_number": 7
+        }
+      ],
+      "recovery_status": "recovered_in_phase3_recovery"
+    },
+    {
+      "paper_key": "2024_mathematics",
+      "metadata": {
+        "year": 2024,
+        "exam_date": "2024-02-01",
+        "shift": "shift-1",
+        "subject": "Mathematics",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2024_1_Feb_1st_shift_Maths_Question_Paper.pdf",
+        "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Maths_Question_Paper.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Maths_Question_Paper.pdf",
+        "source_note": "Verified standalone 2024-02-01 Shift 1 Mathematics PDF",
+        "sha256": "e919a612c5cdf25c4711ee8db33ff9fa224e2c4ac4a47172458678ca9e584d85",
+        "file_size_bytes": 1718484,
+        "extracted_metadata_year": 2024,
+        "extracted_metadata_subject": "Mathematics"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "partial",
+        "elapsed_seconds": 36.9,
+        "warnings": [
+          "1 item(s) failed JSON Schema validation and were quarantined."
+        ],
+        "errors": [],
+        "uncertainty_flags": [
+          "Incomplete stem in Question 7",
+          "Missing options for Question 1",
+          "Ambiguous layout for multiple questions throughout document",
+          "Q7: Incomplete stem text (missing median value)"
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 2,
+        "schema_validation_failures": 1,
+        "answer_option_valid_count": 2,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {
+          "requires_human_review": 1,
+          "incomplete": 1
+        },
+        "taxonomy_statuses": {
+          "proposed": 2
+        },
+        "classified_questions": 2,
+        "unclassified_questions": 0,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Permutations and Combinations": 1,
+          "Statistics and Probability": 1
+        },
+        "micro_concepts": {
+          "Permutations and Combinations": 1,
+          "Measures of Dispersion: Mean, Variance and Standard Deviation": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 1 Critic-incomplete (undecoded PDF formulas/diagrams), 1 schema-rejected, and 0 unclassified items."
+      },
+      "schema_validation_failure_details": [
+        {
+          "item_kind": "question",
+          "item_index": 0,
+          "question_number": "1",
+          "errors": [
+            "answer.correct_option_labels: [] should be non-empty",
+            "options: [{'label': '1', 'text': '25/622'}] is too short"
+          ]
+        }
+      ],
+      "question_details": [
+        {
+          "question_number": "5",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "91959cd7f153704ecf97cc1f38911ba19dc2db463d257eeeff625e549a9b2319",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "requires_human_review",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Could not deterministically evaluate expression: sum([1 * 1, 15 * 1, 10 * 1, 25 * 1])"
+          ],
+          "proposed_chapter": "Permutations and Combinations",
+          "proposed_micro_concepts": [
+            "Permutations and Combinations"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "7",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "622fdf951dcb7d3803495079ad9c84bc0bf1fa3dca76159cfd49eadb42dfa5fb",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing numerical value for the mean deviation about the median"
+          ],
+          "proposed_chapter": "Statistics and Probability",
+          "proposed_micro_concepts": [
+            "Measures of Dispersion: Mean, Variance and Standard Deviation"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline"
+    },
+    {
+      "paper_key": "2025_physics",
+      "metadata": {
+        "year": 2025,
+        "exam_date": "2025-04-03",
+        "shift": "shift-1",
+        "subject": "Physics",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2025_3_April_1st_shift_Physics_slice.pdf",
+        "local_path": "sample_data/jee_main_papers/2025/2025-04-03_shift-1_slices/JEE_Main_2025_3_April_1st_shift_Physics_slice.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2025/May/9/JEE_Main_2025_-_April_Session_Question_Paper_with_Solution.pdf",
+        "source_note": "Extracted pages 129-151 (3rd April Shift 1 Physics) from verified 2025 April Session Bundle",
+        "sha256": "6ba31c49fdc7299515ca447b2214836afe51f6f14d42632bfb9eb3c1ae7618ba",
+        "file_size_bytes": 537216,
+        "extracted_metadata_year": 2025,
+        "extracted_metadata_subject": "Physics"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "error",
+        "elapsed_seconds": 237.3,
+        "warnings": [],
+        "errors": [
+          "Malformed or failed Gemini transformation output: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        ],
+        "uncertainty_flags": [
+          "Conflicting 'exam_name': caller has 'jee-main' but document_headers has 'gate' (using caller)."
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 0,
+        "schema_validation_failures": 0,
+        "answer_option_valid_count": 0,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {},
+        "taxonomy_statuses": {},
+        "classified_questions": 0,
+        "unclassified_questions": 0,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {},
+        "micro_concepts": {}
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 0 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 0 unclassified items."
+      },
+      "schema_validation_failure_details": [],
+      "question_details": [],
+      "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline"
+    },
+    {
+      "paper_key": "2025_chemistry",
+      "metadata": {
+        "year": 2025,
+        "exam_date": "2025-04-03",
+        "shift": "shift-1",
+        "subject": "Chemistry",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+        "local_path": "sample_data/jee_main_papers/2025/2025-04-03_shift-1_slices/JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2025/May/9/JEE_Main_2025_-_April_Session_Question_Paper_with_Solution.pdf",
+        "source_note": "Extracted pages 152-172 (3rd April Shift 1 Chemistry) from verified 2025 April Session Bundle",
+        "sha256": "6aba89e6727102bb4e84a5b96e533fd1ae5d4398450f02a323ab4049dce83ac7",
+        "file_size_bytes": 634709,
+        "extracted_metadata_year": 2025,
+        "extracted_metadata_subject": "Chemistry"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "error",
+        "elapsed_seconds": 117.6,
+        "warnings": [],
+        "errors": [
+          "Malformed or failed Gemini transformation output: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        ],
+        "uncertainty_flags": []
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 0,
+        "schema_validation_failures": 0,
+        "answer_option_valid_count": 0,
+        "answer_option_issue_count": 0,
+        "critic_statuses": {},
+        "taxonomy_statuses": {},
+        "classified_questions": 0,
+        "unclassified_questions": 0,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {},
+        "micro_concepts": {}
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 0 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 0 unclassified items."
+      },
+      "schema_validation_failure_details": [],
+      "question_details": [],
+      "recovery_status": "preserved_from_task_919_halted_due_to_api_503_and_5pm_deadline"
+    },
+    {
+      "paper_key": "2025_mathematics",
+      "metadata": {
+        "year": 2025,
+        "exam_date": "2025-04-03",
+        "shift": "shift-1",
+        "subject": "Mathematics",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "filename": "JEE_Main_2025_3_April_1st_shift_Maths_slice.pdf",
+        "local_path": "sample_data/jee_main_papers/2025/2025-04-03_shift-1_slices/JEE_Main_2025_3_April_1st_shift_Maths_slice.pdf",
+        "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2025/May/9/JEE_Main_2025_-_April_Session_Question_Paper_with_Solution.pdf",
+        "source_note": "Extracted pages 173-196 (3rd April Shift 1 Mathematics) from verified 2025 April Session Bundle",
+        "sha256": "2337356e521c9ba709ec8ce7f0bc4140bd8a620942853b95217e5459ae88992e",
+        "file_size_bytes": 532425,
+        "extracted_metadata_year": 2025,
+        "extracted_metadata_subject": "Mathematics"
+      },
+      "pipeline_execution": {
+        "route_taken": "docling_pdf",
+        "extraction_mode": "gemini_transformer",
+        "extraction_status": "partial",
+        "elapsed_seconds": 415.6,
+        "warnings": [
+          "1 item(s) failed JSON Schema validation and were quarantined."
+        ],
+        "errors": [],
+        "uncertainty_flags": [
+          "Some questions (e.g. Q.2, Q.3, Q.7, Q.9, Q.11, Q.15, Q.16, Q.17) have missing or incomplete stem text or options in the extracted raw text.",
+          "Q3: Question stem missing in extracted text.",
+          "Q7: Question stem missing in extracted text.",
+          "Q9: Question stem missing in extracted text.",
+          "Q11: Question stem missing in extracted text.",
+          "Q12: Options are missing or incomplete in source text.",
+          "Q14: Options missing in extraction.",
+          "Q15: Question stem and options missing in extracted text.",
+          "Q16: Question stem missing.",
+          "Q17: Question stem missing.",
+          "Q18: Options missing in extracted text."
+        ]
+      },
+      "counts": {
+        "extracted_valid_schema_questions": 24,
+        "schema_validation_failures": 1,
+        "answer_option_valid_count": 17,
+        "answer_option_issue_count": 7,
+        "critic_statuses": {
+          "answer_mismatch": 2,
+          "incomplete": 19,
+          "requires_human_review": 2,
+          "error": 1
+        },
+        "taxonomy_statuses": {
+          "proposed": 17,
+          "requires_human_review": 7
+        },
+        "classified_questions": 17,
+        "unclassified_questions": 7,
+        "duplicate_files_in_supabase": 0,
+        "duplicate_files_in_batch": 0,
+        "duplicate_questions_in_supabase": 0,
+        "duplicate_questions_in_batch": 0
+      },
+      "taxonomy_distribution": {
+        "chapters": {
+          "Matrices and Determinants": 1,
+          "Binomial Theorem and Its Simple Applications": 1,
+          "Sets, Relations and Functions": 1,
+          "Coordinate Geometry": 3,
+          "Limit, Continuity and Differentiability": 2,
+          "Trigonometry": 1,
+          "Three Dimensional Geometry": 2,
+          "Complex Numbers and Quadratic Equations": 1,
+          "Sequence and Series": 1,
+          "Permutations and Combinations": 2,
+          "Vector Algebra": 1,
+          "Integral Calculus": 1
+        },
+        "micro_concepts": {
+          "Matrix Operations and Inverse of a Matrix": 1,
+          "Properties of Determinants and System of Linear Equations": 1,
+          "General and Middle Terms in Binomial Expansion": 1,
+          "Types of Relations and Functions": 1,
+          "Conic Sections: Parabola, Ellipse and Hyperbola": 3,
+          "Limits and Continuity of Functions": 2,
+          "Trigonometric Identities and Inverse Trigonometric Functions": 1,
+          "Direction Cosines, Lines and Planes in 3D": 2,
+          "Algebra of Complex Numbers and Argand Plane": 1,
+          "Roots of Quadratic Equations": 1,
+          "Arithmetic and Geometric Progressions": 1,
+          "Straight Lines and Circles": 1,
+          "Permutations and Combinations": 1,
+          "Scalar and Vector Products": 1,
+          "Fundamental Principle of Counting": 1,
+          "Area Under Curves": 1
+        }
+      },
+      "readiness": {
+        "ready_for_clean_ingestion": false,
+        "requires_ocr_or_manual_review": true,
+        "readiness_reason": "Contains 19 Critic-incomplete (undecoded PDF formulas/diagrams), 1 schema-rejected, and 7 unclassified items."
+      },
+      "schema_validation_failure_details": [
+        {
+          "item_kind": "question",
+          "item_index": 1,
+          "question_number": "2",
+          "errors": [
+            "explanation.solution_markdown: '' should be non-empty"
+          ]
+        }
+      ],
+      "question_details": [
+        {
+          "question_number": "1",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "8c11c426ddba530f02e2b35a3402e374e2d24e65af27d94efb7300314fc3ffe6",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "answer_mismatch",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Independent answer (B) != extracted answer (C)."
+          ],
+          "proposed_chapter": "Matrices and Determinants",
+          "proposed_micro_concepts": [
+            "Matrix Operations and Inverse of a Matrix",
+            "Properties of Determinants and System of Linear Equations"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "3",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "481ec4e60655687d427c7ebd2911e92b17cd828ce61ce18d53321d1d1175adf6",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing text in question stem"
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "4",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "37a8d39651744c27b3fc2fd8444f5ea48b6cd37091b5cbfd216a5b1498130da0",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "requires_human_review",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Could not deterministically evaluate expression: sum([math.comb(8, k) * (2**(8-k)) * (3**(k/2)) for k in [0, 2, 4, 6, 8]])"
+          ],
+          "proposed_chapter": "Binomial Theorem and Its Simple Applications",
+          "proposed_micro_concepts": [
+            "General and Middle Terms in Binomial Expansion"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "5",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "03f0032830ba6c60fd8dff685f401ade26fad863a2d4ad0fab0fe7cb29df441b",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Garbled text and OCR errors in the stem",
+            "Incomplete relation definition"
+          ],
+          "proposed_chapter": "Sets, Relations and Functions",
+          "proposed_micro_concepts": [
+            "Types of Relations and Functions"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "6",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "8ba9215b9ab77339d35ba5bc3f8e14d776e1b2d8c86e10b7e7d279483682f5b8",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Garbled OCR text for the ellipse equation and points.",
+            "Missing clear relation for what is required to be evaluated."
+          ],
+          "proposed_chapter": "Coordinate Geometry",
+          "proposed_micro_concepts": [
+            "Conic Sections: Parabola, Ellipse and Hyperbola"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "7",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "526f73d06695de5f7a92e0889f2b4a88247eca86491d79b560e592642e7df653",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing stem text"
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "8",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "4527010117693a5cdae7fd047f4c3e4204c80523f3d106fd0a7ecb655e99aeb5",
+          "option_count": 3,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Expected 4 options, got 3."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Garbled question text",
+            "Missing clear domain interval definition"
+          ],
+          "proposed_chapter": "Limit, Continuity and Differentiability",
+          "proposed_micro_concepts": [
+            "Limits and Continuity of Functions"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "9",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "fb501b92be8b016042c65eb4ab032a1597c3440a70bf3adc6ae5dd98adb1b318",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Stem text is missing"
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "10",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "caa19d242b204bac43248d513ffc79a3ce4cde65686cae1c7529fb06ffb86f69",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "error",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Failed after 2 attempt(s): ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+          ],
+          "proposed_chapter": "Trigonometry",
+          "proposed_micro_concepts": [
+            "Trigonometric Identities and Inverse Trigonometric Functions"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "11",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "c26e226a650d53893ff9e7cbca3a9ba3f823b1c1c5c53eef93ab9c5e3c8d6b1c",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing question stem text"
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "12",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "dd7093c96eac0fbd621858ada872082f499ad0cb6d344a32b56cfe8086971a02",
+          "option_count": 2,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Expected 4 options, got 2."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Corrupted OCR text and mathematical expressions",
+            "Missing option texts"
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "13",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "fbb459915e5b539c1cbe9a60a607213a8a0177a282798954f9f24af2e597094b",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Garbled text and missing context",
+            "Incomplete question statement"
+          ],
+          "proposed_chapter": "Three Dimensional Geometry",
+          "proposed_micro_concepts": [
+            "Direction Cosines, Lines and Planes in 3D"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "14",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "b4682b09ba0b4c9b20b211ce012d8a3ca712199083e58910d3de42f1a862ffa1",
+          "option_count": 2,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Expected 4 options, got 2."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Garbled or incomplete question stem",
+            "Missing proper MCQ option texts"
+          ],
+          "proposed_chapter": "Complex Numbers and Quadratic Equations",
+          "proposed_micro_concepts": [
+            "Algebra of Complex Numbers and Argand Plane",
+            "Roots of Quadratic Equations"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "15",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "ab1f72ee6bd62d60b4c1218706f86581a1662d7a190136ff6e522b3b50a0a0de",
+          "option_count": 2,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Expected 4 options, got 2."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Stem text is missing",
+            "Options are placeholder text"
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "16",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "c064cb77f51a7d6ebd015c1d518134d52d05f6386b845c7b469472166e779beb",
+          "option_count": 2,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Expected 4 options, got 2."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Stem text missing from extraction"
+          ],
+          "proposed_chapter": "Sequence and Series",
+          "proposed_micro_concepts": [
+            "Arithmetic and Geometric Progressions"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "17",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "89c31f400f5a5ce93c0f386822b48b1688ea0777800ec740c44e0432865aeb58",
+          "option_count": 2,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Expected 4 options, got 2."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Missing stem text."
+          ],
+          "proposed_chapter": null,
+          "proposed_micro_concepts": [],
+          "taxonomy_confidence": 0.0,
+          "taxonomy_method": "unclassified",
+          "taxonomy_status": "requires_human_review",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "18",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "4d3526bb6891db4adbb6af8b297f5c432641726abab5ce378c796375b6f30159",
+          "option_count": 2,
+          "answer_option_valid": false,
+          "answer_option_issues": [
+            "Expected 4 options, got 2."
+          ],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Corrupted or missing options",
+            "Typo/malformed stem"
+          ],
+          "proposed_chapter": "Coordinate Geometry",
+          "proposed_micro_concepts": [
+            "Straight Lines and Circles",
+            "Conic Sections: Parabola, Ellipse and Hyperbola"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "19",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "5298023ae84ef5b500cc85db14046a99ced3e01f5d2394af9c2b83ca72cf3d11",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "requires_human_review",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "The question text is garbled/malformed ('eabc' is unclear, function definition is fragmented).",
+            "Assuming the final value to be 72 based on standard limit evaluation parameters.",
+            "Could not deterministically evaluate expression: a = -1; b = 1/e; c = 4; (1/a) * (1/b) * c"
+          ],
+          "proposed_chapter": "Limit, Continuity and Differentiability",
+          "proposed_micro_concepts": [
+            "Limits and Continuity of Functions"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "20",
+          "question_type": "mcq_single",
+          "subject": "Mathematics",
+          "content_hash": "63dba47b56dd9ab474f7364874ea1cb991c4c95a7ac497404fc8161cb552c7cc",
+          "option_count": 4,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Corrupted text formatting in the question stem",
+            "Missing clear definition of the points and lines due to scrambling"
+          ],
+          "proposed_chapter": "Three Dimensional Geometry",
+          "proposed_micro_concepts": [
+            "Direction Cosines, Lines and Planes in 3D"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "21",
+          "question_type": "numerical",
+          "subject": "Mathematics",
+          "content_hash": "9d561dd195876f887408d6684e2c6da331edfe6d175c431b93824a0f48cf623e",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Incomplete question stem",
+            "Missing mathematical relation and specific question being asked"
+          ],
+          "proposed_chapter": "Permutations and Combinations",
+          "proposed_micro_concepts": [
+            "Permutations and Combinations"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "22",
+          "question_type": "numerical",
+          "subject": "Mathematics",
+          "content_hash": "071ddfa4811fd8a1cf33a945394665c54521e62b25d3fccb95d6e560f10d5084",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "answer_mismatch",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Independent answer (44) != extracted answer (120)."
+          ],
+          "proposed_chapter": "Coordinate Geometry",
+          "proposed_micro_concepts": [
+            "Conic Sections: Parabola, Ellipse and Hyperbola"
+          ],
+          "taxonomy_confidence": 0.85,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "23",
+          "question_type": "numerical",
+          "subject": "Mathematics",
+          "content_hash": "c19417bb417d416ddb7e6dbda794639cdeec4cad690f8bf86cd7a6ffba2c84a4",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Text is garbled and contains placeholders or missing mathematical operators",
+            "Missing definitions for variables",
+            "Formatting errors make the question non-parseable"
+          ],
+          "proposed_chapter": "Vector Algebra",
+          "proposed_micro_concepts": [
+            "Scalar and Vector Products"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "24",
+          "question_type": "numerical",
+          "subject": "Mathematics",
+          "content_hash": "81668dcc46ec7d8c033f75e88134eab5cb636b1b6c60eb814d6d84e9cc3ee8d8",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Corrupted text and missing mathematical expression",
+            "Incomplete question statement"
+          ],
+          "proposed_chapter": "Permutations and Combinations",
+          "proposed_micro_concepts": [
+            "Fundamental Principle of Counting"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        },
+        {
+          "question_number": "25",
+          "question_type": "numerical",
+          "subject": "Mathematics",
+          "content_hash": "aeaa9878ebee1083748bdf7faeccc5b9de221039b78f7119ca587d15170e4079",
+          "option_count": 0,
+          "answer_option_valid": true,
+          "answer_option_issues": [],
+          "critic_status": "incomplete",
+          "critic_requires_human_review": true,
+          "critic_issues": [
+            "Corrupted text and missing symbols in the stem",
+            "Incomplete description of the curve and boundaries"
+          ],
+          "proposed_chapter": "Integral Calculus",
+          "proposed_micro_concepts": [
+            "Area Under Curves"
+          ],
+          "taxonomy_confidence": 0.8,
+          "taxonomy_method": "gemini",
+          "taxonomy_status": "proposed",
+          "duplicate_in_live_supabase": false,
+          "duplicate_in_dryrun_batch": false
+        }
+      ],
+      "recovery_status": "preserved_sufficient_from_task_919"
+    }
+  ]
+}

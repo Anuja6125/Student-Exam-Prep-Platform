@@ -1,0 +1,55 @@
+{
+  "paper_key": "2025_chemistry",
+  "metadata": {
+    "year": 2025,
+    "exam_date": "2025-04-03",
+    "shift": "shift-1",
+    "subject": "Chemistry",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+    "local_path": "sample_data/jee_main_papers/2025/2025-04-03_shift-1_slices/JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2025/May/9/JEE_Main_2025_-_April_Session_Question_Paper_with_Solution.pdf",
+    "source_note": "Extracted pages 152-172 (3rd April Shift 1 Chemistry) from verified 2025 April Session Bundle",
+    "sha256": "6aba89e6727102bb4e84a5b96e533fd1ae5d4398450f02a323ab4049dce83ac7",
+    "file_size_bytes": 634709,
+    "extracted_metadata_year": 2025,
+    "extracted_metadata_subject": "Chemistry"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "error",
+    "elapsed_seconds": 117.6,
+    "warnings": [],
+    "errors": [
+      "Malformed or failed Gemini transformation output: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    ],
+    "uncertainty_flags": []
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 0,
+    "schema_validation_failures": 0,
+    "answer_option_valid_count": 0,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {},
+    "taxonomy_statuses": {},
+    "classified_questions": 0,
+    "unclassified_questions": 0,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {},
+    "micro_concepts": {}
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 0 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 0 unclassified items."
+  },
+  "schema_validation_failure_details": [],
+  "question_details": []
+}

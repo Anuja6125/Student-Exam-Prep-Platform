@@ -1,0 +1,165 @@
+{
+  "paper_key": "2021_mathematics",
+  "metadata": {
+    "year": 2021,
+    "exam_date": "2021-02-25",
+    "shift": "shift-1",
+    "subject": "Mathematics",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+    "local_path": "sample_data/jee_main_papers/2021/2021-02-25_shift-1_slices/JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2022/May/27/JEE-Main-February-2021-Official-Question-Papers_cp1xZN2.pdf",
+    "source_note": "Extracted pages 205-228 (25 Feb Shift 1 Mathematics) from verified 2021 Feb Official Question Papers PDF",
+    "sha256": "2b21d8095e2b2f243ec57a73c7b471e55737988ee164ad10069b9307bb5c5d3d",
+    "file_size_bytes": 1494588,
+    "extracted_metadata_year": 2021,
+    "extracted_metadata_subject": "Mathematics"
+  },
+  "pipeline_execution": {
+    "route_taken": "hybrid_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "partial",
+    "elapsed_seconds": 61.8,
+    "warnings": [
+      "Pages [12, 15, 17] require OCR (Phase 8); digital pages were extracted.",
+      "2 item(s) failed JSON Schema validation and were quarantined."
+    ],
+    "errors": [],
+    "uncertainty_flags": [
+      "Q.1 missing formula/options",
+      "Q.2 missing formula/options",
+      "Q.10 missing equation",
+      "Q.11 missing equation",
+      "Q10: Missing parabola equation",
+      "Q10: Missing line equation",
+      "Q11: Missing inequality equation"
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 3,
+    "schema_validation_failures": 2,
+    "answer_option_valid_count": 3,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {
+      "incomplete": 2,
+      "verified": 1
+    },
+    "taxonomy_statuses": {
+      "proposed": 3
+    },
+    "classified_questions": 3,
+    "unclassified_questions": 0,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Coordinate Geometry": 1,
+      "Complex Numbers and Quadratic Equations": 2
+    },
+    "micro_concepts": {
+      "Conic Sections: Parabola, Ellipse and Hyperbola": 1,
+      "Roots of Quadratic Equations": 1,
+      "Algebra of Complex Numbers and Argand Plane": 1
+    }
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 2 Critic-incomplete (undecoded PDF formulas/diagrams), 2 schema-rejected, and 0 unclassified items."
+  },
+  "schema_validation_failure_details": [
+    {
+      "item_kind": "question",
+      "item_index": 0,
+      "question_number": "1",
+      "errors": [
+        "answer.correct_option_labels: [] should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 1,
+      "question_number": "2",
+      "errors": [
+        "options: [] is too short"
+      ]
+    }
+  ],
+  "question_details": [
+    {
+      "question_number": "10",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "eec6aaddee180cbdd64f1588eec238d470f1a1f5d273210539b38ae5df2bcb60",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing parabola equation",
+        "Missing line equation"
+      ],
+      "proposed_chapter": "Coordinate Geometry",
+      "proposed_micro_concepts": [
+        "Conic Sections: Parabola, Ellipse and Hyperbola"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "11",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "93afdd46f0d6f9dac7ed45cd397a6d52d5466d1d572494a03762f153f0bf6e71",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing inequality expression in the stem."
+      ],
+      "proposed_chapter": "Complex Numbers and Quadratic Equations",
+      "proposed_micro_concepts": [
+        "Roots of Quadratic Equations"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "14",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "c6259f571be558ffc3c844410e10d824860ae10182fd89ef9f3bb9d590ab48fe",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [
+        "The equation for the normal line seems to contain a typo or redundant syntax in the source.",
+        "The problem provides only one unique normal line for a circle, which normally requires two to define the center uniquely."
+      ],
+      "proposed_chapter": "Complex Numbers and Quadratic Equations",
+      "proposed_micro_concepts": [
+        "Algebra of Complex Numbers and Argand Plane"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "paper_key": "2024_chemistry",
+  "generated_at_utc": "2026-11-25T16:03:06.310027+00:00",
+  "run_dir": "C:\\SEPP\\backend\\sample_data\\jee_main_papers\\phase3_full_bundles\\runs\\run_20261125T160220Z_2024_chemistry",
+  "chunks_completed": 0,
+  "total_chunks": 3,
+  "budget_halted": true,
+  "bundle_status": "error",
+  "metrics": {
+    "total_questions_extracted": 0,
+    "schema_valid_questions": 0,
+    "schema_rejected_questions": 0,
+    "complete_stems": 0,
+    "mcq_questions": 0,
+    "numerical_questions": 0,
+    "complete_options_mcq": 0,
+    "with_correct_answer": 0,
+    "with_explanation": 0,
+    "critic_verified_questions": 0,
+    "critic_unverified_or_deferred": 0,
+    "critic_status_breakdown": {},
+    "taxonomy_classified_questions": 0,
+    "taxonomy_unclassified_questions": 0,
+    "rejected_or_incomplete_questions": 0,
+    "mapper_compatible_questions": 0,
+    "mapper_warnings": []
+  },
+  "gemini_usage": {
+    "requests_consumed": 5,
+    "request_budget": 5,
+    "configured_model": "gemini-3.5-flash-lite",
+    "candidate_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "requests": [
+      {
+        "request_index": 1,
+        "timestamp_utc": "2026-11-25T16:02:57.690275+00:00",
+        "stage": "transformation",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "status": "error",
+        "duration_ms": 35976.5,
+        "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "request_index": 2,
+        "timestamp_utc": "2026-11-25T16:03:01.646167+00:00",
+        "stage": "transformation",
+        "model": "gemini-3.1-flash-lite",
+        "attempt": 1,
+        "status": "error",
+        "duration_ms": 3955.8,
+        "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "request_index": 3,
+        "timestamp_utc": "2026-11-25T16:03:02.790201+00:00",
+        "stage": "transformation",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "status": "error",
+        "duration_ms": 1143.0,
+        "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "request_index": 4,
+        "timestamp_utc": "2026-11-25T16:03:03.643950+00:00",
+        "stage": "transformation",
+        "model": "gemini-3.1-flash-lite",
+        "attempt": 1,
+        "status": "error",
+        "duration_ms": 853.7,
+        "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "request_index": 5,
+        "timestamp_utc": "2026-11-25T16:03:06.305712+00:00",
+        "stage": "transformation",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "status": "error",
+        "duration_ms": 2660.7,
+        "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ]
+  },
+  "rejected_item_details": []
+}

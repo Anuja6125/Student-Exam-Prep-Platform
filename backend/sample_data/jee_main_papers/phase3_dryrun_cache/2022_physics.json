@@ -1,0 +1,116 @@
+{
+  "paper_key": "2022_physics",
+  "metadata": {
+    "year": 2022,
+    "exam_date": "2022-06-24",
+    "shift": "shift-1",
+    "subject": "Physics",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2022_24_June_1st_shift_Physics_Question_Paper.pdf",
+    "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Physics_Question_Paper.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2022_24_June_1st_shift_Physics_Question_Paper.pdf",
+    "source_note": "Verified standalone 2022-06-24 Shift 1 Physics PDF",
+    "sha256": "aa40f2bc0fdde44741bb811bf4fd58618000bd9d9a7691ff16033fd3cd676f8a",
+    "file_size_bytes": 2325905,
+    "extracted_metadata_year": 2022,
+    "extracted_metadata_subject": "Physics"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "success",
+    "elapsed_seconds": 35.4,
+    "warnings": [],
+    "errors": [],
+    "uncertainty_flags": [
+      "Conflicting 'shift': caller has 'shift-1' but first_page has 'morning-shift' (using caller).",
+      "Question 1: Missing values for Bulk Modulus, volume change, and options.",
+      "Question 3: Missing full text and numerical values.",
+      "Question 5-30: Various missing text fragments and incomplete options per page context.",
+      "Q1: Missing numerical values in question stem and options"
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 2,
+    "schema_validation_failures": 0,
+    "answer_option_valid_count": 2,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {
+      "incomplete": 1,
+      "verified": 1
+    },
+    "taxonomy_statuses": {
+      "proposed": 2
+    },
+    "classified_questions": 2,
+    "unclassified_questions": 0,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Properties of Solids and Liquids": 1,
+      "Magnetic Effects of Current and Magnetism": 1
+    },
+    "micro_concepts": {
+      "Elasticity and Hooke's Law": 1,
+      "Force on a Moving Charge and Current-Carrying Conductor": 1
+    }
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 1 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 0 unclassified items."
+  },
+  "schema_validation_failure_details": [],
+  "question_details": [
+    {
+      "question_number": "1",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "630dbfcff5f1b56323c72d151803b7771ff7819fa9c806150c1863ec851e7624",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing numerical values in the question stem",
+        "Options are generic placeholders ('Option 1', 'Option 2', etc.)"
+      ],
+      "proposed_chapter": "Properties of Solids and Liquids",
+      "proposed_micro_concepts": [
+        "Elasticity and Hooke's Law"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "2",
+      "question_type": "assertion_reason",
+      "subject": "Physics",
+      "content_hash": "3e4b7c5b4cd0499704d2f19717faccd091048204d7d9fe8c7a7f55ffd9f4b371",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": "Magnetic Effects of Current and Magnetism",
+      "proposed_micro_concepts": [
+        "Force on a Moving Charge and Current-Carrying Conductor"
+      ],
+      "taxonomy_confidence": 0.85,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    }
+  ]
+}

@@ -1,0 +1,686 @@
+{
+  "paper_key": "2025_mathematics",
+  "metadata": {
+    "year": 2025,
+    "exam_date": "2025-04-03",
+    "shift": "shift-1",
+    "subject": "Mathematics",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2025_3_April_1st_shift_Maths_slice.pdf",
+    "local_path": "sample_data/jee_main_papers/2025/2025-04-03_shift-1_slices/JEE_Main_2025_3_April_1st_shift_Maths_slice.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2025/May/9/JEE_Main_2025_-_April_Session_Question_Paper_with_Solution.pdf",
+    "source_note": "Extracted pages 173-196 (3rd April Shift 1 Mathematics) from verified 2025 April Session Bundle",
+    "sha256": "2337356e521c9ba709ec8ce7f0bc4140bd8a620942853b95217e5459ae88992e",
+    "file_size_bytes": 532425,
+    "extracted_metadata_year": 2025,
+    "extracted_metadata_subject": "Mathematics"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "partial",
+    "elapsed_seconds": 415.6,
+    "warnings": [
+      "1 item(s) failed JSON Schema validation and were quarantined."
+    ],
+    "errors": [],
+    "uncertainty_flags": [
+      "Some questions (e.g. Q.2, Q.3, Q.7, Q.9, Q.11, Q.15, Q.16, Q.17) have missing or incomplete stem text or options in the extracted raw text.",
+      "Q3: Question stem missing in extracted text.",
+      "Q7: Question stem missing in extracted text.",
+      "Q9: Question stem missing in extracted text.",
+      "Q11: Question stem missing in extracted text.",
+      "Q12: Options are missing or incomplete in source text.",
+      "Q14: Options missing in extraction.",
+      "Q15: Question stem and options missing in extracted text.",
+      "Q16: Question stem missing.",
+      "Q17: Question stem missing.",
+      "Q18: Options missing in extracted text."
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 24,
+    "schema_validation_failures": 1,
+    "answer_option_valid_count": 17,
+    "answer_option_issue_count": 7,
+    "critic_statuses": {
+      "answer_mismatch": 2,
+      "incomplete": 19,
+      "requires_human_review": 2,
+      "error": 1
+    },
+    "taxonomy_statuses": {
+      "proposed": 17,
+      "requires_human_review": 7
+    },
+    "classified_questions": 17,
+    "unclassified_questions": 7,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Matrices and Determinants": 1,
+      "Binomial Theorem and Its Simple Applications": 1,
+      "Sets, Relations and Functions": 1,
+      "Coordinate Geometry": 3,
+      "Limit, Continuity and Differentiability": 2,
+      "Trigonometry": 1,
+      "Three Dimensional Geometry": 2,
+      "Complex Numbers and Quadratic Equations": 1,
+      "Sequence and Series": 1,
+      "Permutations and Combinations": 2,
+      "Vector Algebra": 1,
+      "Integral Calculus": 1
+    },
+    "micro_concepts": {
+      "Matrix Operations and Inverse of a Matrix": 1,
+      "Properties of Determinants and System of Linear Equations": 1,
+      "General and Middle Terms in Binomial Expansion": 1,
+      "Types of Relations and Functions": 1,
+      "Conic Sections: Parabola, Ellipse and Hyperbola": 3,
+      "Limits and Continuity of Functions": 2,
+      "Trigonometric Identities and Inverse Trigonometric Functions": 1,
+      "Direction Cosines, Lines and Planes in 3D": 2,
+      "Algebra of Complex Numbers and Argand Plane": 1,
+      "Roots of Quadratic Equations": 1,
+      "Arithmetic and Geometric Progressions": 1,
+      "Straight Lines and Circles": 1,
+      "Permutations and Combinations": 1,
+      "Scalar and Vector Products": 1,
+      "Fundamental Principle of Counting": 1,
+      "Area Under Curves": 1
+    }
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 19 Critic-incomplete (undecoded PDF formulas/diagrams), 1 schema-rejected, and 7 unclassified items."
+  },
+  "schema_validation_failure_details": [
+    {
+      "item_kind": "question",
+      "item_index": 1,
+      "question_number": "2",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    }
+  ],
+  "question_details": [
+    {
+      "question_number": "1",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "8c11c426ddba530f02e2b35a3402e374e2d24e65af27d94efb7300314fc3ffe6",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "answer_mismatch",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Independent answer (B) != extracted answer (C)."
+      ],
+      "proposed_chapter": "Matrices and Determinants",
+      "proposed_micro_concepts": [
+        "Matrix Operations and Inverse of a Matrix",
+        "Properties of Determinants and System of Linear Equations"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "3",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "481ec4e60655687d427c7ebd2911e92b17cd828ce61ce18d53321d1d1175adf6",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing text in question stem"
+      ],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "4",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "37a8d39651744c27b3fc2fd8444f5ea48b6cd37091b5cbfd216a5b1498130da0",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "requires_human_review",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Could not deterministically evaluate expression: sum([math.comb(8, k) * (2**(8-k)) * (3**(k/2)) for k in [0, 2, 4, 6, 8]])"
+      ],
+      "proposed_chapter": "Binomial Theorem and Its Simple Applications",
+      "proposed_micro_concepts": [
+        "General and Middle Terms in Binomial Expansion"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "5",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "03f0032830ba6c60fd8dff685f401ade26fad863a2d4ad0fab0fe7cb29df441b",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Garbled text and OCR errors in the stem",
+        "Incomplete relation definition"
+      ],
+      "proposed_chapter": "Sets, Relations and Functions",
+      "proposed_micro_concepts": [
+        "Types of Relations and Functions"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "6",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "8ba9215b9ab77339d35ba5bc3f8e14d776e1b2d8c86e10b7e7d279483682f5b8",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Garbled OCR text for the ellipse equation and points.",
+        "Missing clear relation for what is required to be evaluated."
+      ],
+      "proposed_chapter": "Coordinate Geometry",
+      "proposed_micro_concepts": [
+        "Conic Sections: Parabola, Ellipse and Hyperbola"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "7",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "526f73d06695de5f7a92e0889f2b4a88247eca86491d79b560e592642e7df653",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing stem text"
+      ],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "8",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "4527010117693a5cdae7fd047f4c3e4204c80523f3d106fd0a7ecb655e99aeb5",
+      "option_count": 3,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Expected 4 options, got 3."
+      ],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Garbled question text",
+        "Missing clear domain interval definition"
+      ],
+      "proposed_chapter": "Limit, Continuity and Differentiability",
+      "proposed_micro_concepts": [
+        "Limits and Continuity of Functions"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "9",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "fb501b92be8b016042c65eb4ab032a1597c3440a70bf3adc6ae5dd98adb1b318",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Stem text is missing"
+      ],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "10",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "caa19d242b204bac43248d513ffc79a3ce4cde65686cae1c7529fb06ffb86f69",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "error",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Failed after 2 attempt(s): ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      ],
+      "proposed_chapter": "Trigonometry",
+      "proposed_micro_concepts": [
+        "Trigonometric Identities and Inverse Trigonometric Functions"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "11",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "c26e226a650d53893ff9e7cbca3a9ba3f823b1c1c5c53eef93ab9c5e3c8d6b1c",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing question stem text"
+      ],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "12",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "dd7093c96eac0fbd621858ada872082f499ad0cb6d344a32b56cfe8086971a02",
+      "option_count": 2,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Expected 4 options, got 2."
+      ],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Corrupted OCR text and mathematical expressions",
+        "Missing option texts"
+      ],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "13",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "fbb459915e5b539c1cbe9a60a607213a8a0177a282798954f9f24af2e597094b",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Garbled text and missing context",
+        "Incomplete question statement"
+      ],
+      "proposed_chapter": "Three Dimensional Geometry",
+      "proposed_micro_concepts": [
+        "Direction Cosines, Lines and Planes in 3D"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "14",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "b4682b09ba0b4c9b20b211ce012d8a3ca712199083e58910d3de42f1a862ffa1",
+      "option_count": 2,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Expected 4 options, got 2."
+      ],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Garbled or incomplete question stem",
+        "Missing proper MCQ option texts"
+      ],
+      "proposed_chapter": "Complex Numbers and Quadratic Equations",
+      "proposed_micro_concepts": [
+        "Algebra of Complex Numbers and Argand Plane",
+        "Roots of Quadratic Equations"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "15",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "ab1f72ee6bd62d60b4c1218706f86581a1662d7a190136ff6e522b3b50a0a0de",
+      "option_count": 2,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Expected 4 options, got 2."
+      ],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Stem text is missing",
+        "Options are placeholder text"
+      ],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "16",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "c064cb77f51a7d6ebd015c1d518134d52d05f6386b845c7b469472166e779beb",
+      "option_count": 2,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Expected 4 options, got 2."
+      ],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Stem text missing from extraction"
+      ],
+      "proposed_chapter": "Sequence and Series",
+      "proposed_micro_concepts": [
+        "Arithmetic and Geometric Progressions"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "17",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "89c31f400f5a5ce93c0f386822b48b1688ea0777800ec740c44e0432865aeb58",
+      "option_count": 2,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Expected 4 options, got 2."
+      ],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing stem text."
+      ],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "18",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "4d3526bb6891db4adbb6af8b297f5c432641726abab5ce378c796375b6f30159",
+      "option_count": 2,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Expected 4 options, got 2."
+      ],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Corrupted or missing options",
+        "Typo/malformed stem"
+      ],
+      "proposed_chapter": "Coordinate Geometry",
+      "proposed_micro_concepts": [
+        "Straight Lines and Circles",
+        "Conic Sections: Parabola, Ellipse and Hyperbola"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "19",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "5298023ae84ef5b500cc85db14046a99ced3e01f5d2394af9c2b83ca72cf3d11",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "requires_human_review",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "The question text is garbled/malformed ('eabc' is unclear, function definition is fragmented).",
+        "Assuming the final value to be 72 based on standard limit evaluation parameters.",
+        "Could not deterministically evaluate expression: a = -1; b = 1/e; c = 4; (1/a) * (1/b) * c"
+      ],
+      "proposed_chapter": "Limit, Continuity and Differentiability",
+      "proposed_micro_concepts": [
+        "Limits and Continuity of Functions"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "20",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "63dba47b56dd9ab474f7364874ea1cb991c4c95a7ac497404fc8161cb552c7cc",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Corrupted text formatting in the question stem",
+        "Missing clear definition of the points and lines due to scrambling"
+      ],
+      "proposed_chapter": "Three Dimensional Geometry",
+      "proposed_micro_concepts": [
+        "Direction Cosines, Lines and Planes in 3D"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "21",
+      "question_type": "numerical",
+      "subject": "Mathematics",
+      "content_hash": "9d561dd195876f887408d6684e2c6da331edfe6d175c431b93824a0f48cf623e",
+      "option_count": 0,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Incomplete question stem",
+        "Missing mathematical relation and specific question being asked"
+      ],
+      "proposed_chapter": "Permutations and Combinations",
+      "proposed_micro_concepts": [
+        "Permutations and Combinations"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "22",
+      "question_type": "numerical",
+      "subject": "Mathematics",
+      "content_hash": "071ddfa4811fd8a1cf33a945394665c54521e62b25d3fccb95d6e560f10d5084",
+      "option_count": 0,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "answer_mismatch",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Independent answer (44) != extracted answer (120)."
+      ],
+      "proposed_chapter": "Coordinate Geometry",
+      "proposed_micro_concepts": [
+        "Conic Sections: Parabola, Ellipse and Hyperbola"
+      ],
+      "taxonomy_confidence": 0.85,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "23",
+      "question_type": "numerical",
+      "subject": "Mathematics",
+      "content_hash": "c19417bb417d416ddb7e6dbda794639cdeec4cad690f8bf86cd7a6ffba2c84a4",
+      "option_count": 0,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Text is garbled and contains placeholders or missing mathematical operators",
+        "Missing definitions for variables",
+        "Formatting errors make the question non-parseable"
+      ],
+      "proposed_chapter": "Vector Algebra",
+      "proposed_micro_concepts": [
+        "Scalar and Vector Products"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "24",
+      "question_type": "numerical",
+      "subject": "Mathematics",
+      "content_hash": "81668dcc46ec7d8c033f75e88134eab5cb636b1b6c60eb814d6d84e9cc3ee8d8",
+      "option_count": 0,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Corrupted text and missing mathematical expression",
+        "Incomplete question statement"
+      ],
+      "proposed_chapter": "Permutations and Combinations",
+      "proposed_micro_concepts": [
+        "Fundamental Principle of Counting"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "25",
+      "question_type": "numerical",
+      "subject": "Mathematics",
+      "content_hash": "aeaa9878ebee1083748bdf7faeccc5b9de221039b78f7119ca587d15170e4079",
+      "option_count": 0,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Corrupted text and missing symbols in the stem",
+        "Incomplete description of the curve and boundaries"
+      ],
+      "proposed_chapter": "Integral Calculus",
+      "proposed_micro_concepts": [
+        "Area Under Curves"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    }
+  ]
+}

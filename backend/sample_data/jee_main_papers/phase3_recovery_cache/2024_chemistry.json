@@ -1,0 +1,209 @@
+{
+  "paper_key": "2024_chemistry",
+  "recovery_source": "chunked_stage2_recovery",
+  "metadata": {
+    "year": 2024,
+    "exam_date": "2024-02-01",
+    "shift": "shift-1",
+    "subject": "Chemistry",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+    "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+    "source_note": "Verified standalone 2024-02-01 Shift 1 Chemistry PDF",
+    "sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+    "file_size_bytes": 1713077
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "chunked_gemini_transformer",
+    "extraction_status": "success",
+    "chunks_processed": 3,
+    "elapsed_seconds": 193.3,
+    "warnings": [],
+    "errors": [
+      "Malformed or failed Gemini transformation output: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    ],
+    "uncertainty_flags": [
+      "Conflicting 'subject': caller has 'Chemistry' but document_headers has 'Mathematics' (using caller).",
+      "Q.4 text extraction is incomplete/missing options and correct answer.",
+      "Q.6 text extraction is missing the graph options and question stem is incomplete.",
+      "Q.9 text extraction is missing the chemical reaction schema, options, and solution.",
+      "Q2: The solution description indicates option (3) but the content description for option (3) in the prompt is '(A) is not correct but (R) is correct', which contradicts the textual explanation provided.",
+      "Q3: Formula formatting in stem is fragmented due to PDF extraction.",
+      "Q7: Option 2 text refers to Statement I and Statement I, which is likely a typo for Statement I and Statement II in the source."
+    ]
+  },
+  "counts": {
+    "total_questions_detected": 6,
+    "extracted_valid_schema_questions": 6,
+    "schema_validation_failures": 0,
+    "answer_option_valid_count": 6,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {
+      "verified": 6
+    },
+    "critic_verified_count": 6,
+    "incomplete_count": 0,
+    "requires_human_review_count": 2,
+    "taxonomy_statuses": {
+      "requires_human_review": 2,
+      "proposed": 4
+    },
+    "classified_questions": 4,
+    "unclassified_questions": 2,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_questions_in_supabase": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Some Basic Principles of Organic Chemistry": 1,
+      "Redox Reactions and Electrochemistry": 1,
+      "Atomic Structure": 1,
+      "Coordination Compounds": 1
+    },
+    "micro_concepts": {
+      "Electronic Effects and Reaction Intermediates": 1,
+      "Nernst Equation and EMF of Galvanic Cells": 1,
+      "Bohr Model and Quantum Numbers": 1,
+      "Crystal Field Theory and Isomerism": 1
+    }
+  },
+  "readiness": {
+    "suitable_for_trend_analysis_strict_verified_only": true,
+    "suitable_for_trend_analysis_classified_questions": true,
+    "ready_for_whole_paper_clean_ingestion": false
+  },
+  "schema_validation_failure_details": [],
+  "question_details": [
+    {
+      "question_number": "1",
+      "question_type": "mcq_single",
+      "subject": "Chemistry",
+      "content_hash": "4f430d45a8613d62e82dac3930630bb1868b6b3af802aa43da611b462dd2a48b",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false,
+      "source_page_number": 1
+    },
+    {
+      "question_number": "2",
+      "question_type": "assertion_reason",
+      "subject": "Chemistry",
+      "content_hash": "eba2dbe2ca7b4493ee919aff3a5e181fee8ffc3cbb515a54640c362347beabc1",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": "Some Basic Principles of Organic Chemistry",
+      "proposed_micro_concepts": [
+        "Electronic Effects and Reaction Intermediates"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false,
+      "source_page_number": 1
+    },
+    {
+      "question_number": "3",
+      "question_type": "mcq_single",
+      "subject": "Chemistry",
+      "content_hash": "5998d9f11f1519063b68307a917592c9a8981866eb4cd609256add2f2dff4ca4",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": "Redox Reactions and Electrochemistry",
+      "proposed_micro_concepts": [
+        "Nernst Equation and EMF of Galvanic Cells"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false,
+      "source_page_number": 2
+    },
+    {
+      "question_number": "5",
+      "question_type": "mcq_single",
+      "subject": "Chemistry",
+      "content_hash": "7700f179a5bfcfaafab8890f5f61957d18a59aa16f6b0b97fd3dcab8f4539093",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": "Atomic Structure",
+      "proposed_micro_concepts": [
+        "Bohr Model and Quantum Numbers"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false,
+      "source_page_number": 4
+    },
+    {
+      "question_number": "7",
+      "question_type": "multi_statement",
+      "subject": "Chemistry",
+      "content_hash": "a978d2a3eedd03c4de0a9f5fd36cc41c163da2960b18ac2c4a9bbcf93c82442d",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": "Coordination Compounds",
+      "proposed_micro_concepts": [
+        "Crystal Field Theory and Isomerism"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false,
+      "source_page_number": 6
+    },
+    {
+      "question_number": "8",
+      "question_type": "assertion_reason",
+      "subject": "Chemistry",
+      "content_hash": "e472dbcb0a9732f3a6a42b0453a93da18909ed22335d91a3fd002690e2605061",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false,
+      "source_page_number": 7
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "paper_key": "2024_physics",
+  "metadata": {
+    "year": 2024,
+    "exam_date": "2024-02-01",
+    "shift": "shift-1",
+    "subject": "Physics",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+    "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+    "source_note": "Verified standalone 2024-02-01 Shift 1 Physics PDF",
+    "sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+    "file_size_bytes": 1557683,
+    "extracted_metadata_year": 2024,
+    "extracted_metadata_subject": "Physics"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "success",
+    "elapsed_seconds": 42.8,
+    "warnings": [],
+    "errors": [],
+    "uncertainty_flags": [
+      "Conflicting 'shift': caller has 'shift-1' but first_page has 'morning-shift' (using caller).",
+      "Conflicting 'shift': caller has 'shift-1' but document_headers has 'morning-shift' (using caller).",
+      "Missing circuit diagrams for Q3, Q4, Q18",
+      "Options missing for Q5, Q9, Q10 (some), Q17",
+      "LaTeX formula corruption for Q2, Q6, Q8, Q9, Q11, Q20, Q21, Q22",
+      "Q1: Incomplete formula representation",
+      "Q2: Options text missing, relying on structural placeholder",
+      "Q3: Ambiguity in circuit diagram reference"
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 3,
+    "schema_validation_failures": 0,
+    "answer_option_valid_count": 3,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {
+      "verified": 1,
+      "answer_mismatch": 1,
+      "incomplete": 1
+    },
+    "taxonomy_statuses": {
+      "proposed": 3
+    },
+    "classified_questions": 3,
+    "unclassified_questions": 0,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Properties of Solids and Liquids": 1,
+      "Gravitation": 1,
+      "Electronic Devices": 1
+    },
+    "micro_concepts": {
+      "Elasticity and Hooke's Law": 1,
+      "Universal Law of Gravitation and Acceleration Due to Gravity": 1,
+      "Semiconductor Diodes and I-V Characteristics": 1
+    }
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 1 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 0 unclassified items."
+  },
+  "schema_validation_failure_details": [],
+  "question_details": [
+    {
+      "question_number": "1",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "f5404e0c207fdf7dc577bfa41bd45207ee73809e3ff5f9c68b53a228d3613043",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": "Properties of Solids and Liquids",
+      "proposed_micro_concepts": [
+        "Elasticity and Hooke's Law"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "2",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "f5e055a301dea764e0685d56c0599ff51a3d62027bb734e57ebc881c215e8239",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "answer_mismatch",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Independent answer (1) != extracted answer (2)."
+      ],
+      "proposed_chapter": "Gravitation",
+      "proposed_micro_concepts": [
+        "Universal Law of Gravitation and Acceleration Due to Gravity"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "3",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "4dd2aa859a5067256fe46bc5b7fa89021aa3ac56a0096726a1042c3dba2cfac8",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing circuit diagram",
+        "Missing numerical parameters (e.g., input voltage, Zener voltage)"
+      ],
+      "proposed_chapter": "Electronic Devices",
+      "proposed_micro_concepts": [
+        "Semiconductor Diodes and I-V Characteristics"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    }
+  ]
+}

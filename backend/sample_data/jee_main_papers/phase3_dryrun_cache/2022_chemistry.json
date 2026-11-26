@@ -1,0 +1,112 @@
+{
+  "paper_key": "2022_chemistry",
+  "metadata": {
+    "year": 2022,
+    "exam_date": "2022-06-24",
+    "shift": "shift-1",
+    "subject": "Chemistry",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2022_24_June_1st_shift_Chemistry_Question_Paper.pdf",
+    "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Chemistry_Question_Paper.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2022_24_June_1st_shift_Chemistry_Question_Paper.pdf",
+    "source_note": "Verified standalone 2022-06-24 Shift 1 Chemistry PDF",
+    "sha256": "9a516ff2b421f85418914d8e07eb3b93795d79991f7981a5771840d12d0351b9",
+    "file_size_bytes": 2074239,
+    "extracted_metadata_year": 2022,
+    "extracted_metadata_subject": "Chemistry"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "success",
+    "elapsed_seconds": 51.2,
+    "warnings": [],
+    "errors": [],
+    "uncertainty_flags": [
+      "Missing text/content in Q1",
+      "Q3, Q4, Q7 options missing or incomplete",
+      "Q1: Incomplete text in stem and options"
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 2,
+    "schema_validation_failures": 0,
+    "answer_option_valid_count": 2,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {
+      "incomplete": 1,
+      "verified": 1
+    },
+    "taxonomy_statuses": {
+      "proposed": 1,
+      "requires_human_review": 1
+    },
+    "classified_questions": 1,
+    "unclassified_questions": 1,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Some Basic Concepts in Chemistry": 1
+    },
+    "micro_concepts": {
+      "Mole Concept and Stoichiometry": 1
+    }
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 1 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 1 unclassified items."
+  },
+  "schema_validation_failure_details": [],
+  "question_details": [
+    {
+      "question_number": "1",
+      "question_type": "mcq_single",
+      "subject": "Chemistry",
+      "content_hash": "3fc6879d2aa5caba0b83905b27ea66b02092f1291123058f4a83095abaad419e",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing density value for the fuel",
+        "Missing chemical stoichiometry / fuel composition",
+        "Options are generic placeholders ('Option 1', 'Option 2', etc.)"
+      ],
+      "proposed_chapter": "Some Basic Concepts in Chemistry",
+      "proposed_micro_concepts": [
+        "Mole Concept and Stoichiometry"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "5",
+      "question_type": "multi_statement",
+      "subject": "Chemistry",
+      "content_hash": "16548240a7f965d5609281737b846c4a7f688f82a707436d064e98926d15c1e2",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    }
+  ]
+}

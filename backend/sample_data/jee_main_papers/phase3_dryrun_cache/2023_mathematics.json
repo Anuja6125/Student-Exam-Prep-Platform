@@ -1,0 +1,96 @@
+{
+  "paper_key": "2023_mathematics",
+  "metadata": {
+    "year": 2023,
+    "exam_date": "2023-04-10",
+    "shift": "shift-1",
+    "subject": "Mathematics",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+    "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+    "source_note": "Verified standalone 2023-04-10 Shift 1 Mathematics PDF",
+    "sha256": "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa",
+    "file_size_bytes": 1682605,
+    "extracted_metadata_year": 2023,
+    "extracted_metadata_subject": "Mathematics"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "partial",
+    "elapsed_seconds": 8.2,
+    "warnings": [
+      "1 item(s) failed JSON Schema validation and were quarantined."
+    ],
+    "errors": [],
+    "uncertainty_flags": [
+      "Some questions in the source lack full text, options or clear numbering due to extraction limitations."
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 1,
+    "schema_validation_failures": 1,
+    "answer_option_valid_count": 1,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {
+      "verified": 1
+    },
+    "taxonomy_statuses": {
+      "proposed": 1
+    },
+    "classified_questions": 1,
+    "unclassified_questions": 0,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Limit, Continuity and Differentiability": 1
+    },
+    "micro_concepts": {
+      "Differentiation and Applications of Derivatives": 1
+    }
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 0 Critic-incomplete (undecoded PDF formulas/diagrams), 1 schema-rejected, and 0 unclassified items."
+  },
+  "schema_validation_failure_details": [
+    {
+      "item_kind": "question",
+      "item_index": 0,
+      "question_number": "1",
+      "errors": [
+        "answer.correct_option_labels: [] should be non-empty"
+      ]
+    }
+  ],
+  "question_details": [
+    {
+      "question_number": "2",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "d3060d0d65528b5912f40fada201b87d94ae371ccae65267bc5a6e1a635b2399",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": "Limit, Continuity and Differentiability",
+      "proposed_micro_concepts": [
+        "Differentiation and Applications of Derivatives"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    }
+  ]
+}

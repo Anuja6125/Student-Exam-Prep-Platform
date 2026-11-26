@@ -1,0 +1,136 @@
+{
+  "paper_key": "2021_chemistry",
+  "metadata": {
+    "year": 2021,
+    "exam_date": "2021-02-25",
+    "shift": "shift-1",
+    "subject": "Chemistry",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2021_25_Feb_1st_shift_Chemistry_slice.pdf",
+    "local_path": "sample_data/jee_main_papers/2021/2021-02-25_shift-1_slices/JEE_Main_2021_25_Feb_1st_shift_Chemistry_slice.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2022/May/27/JEE-Main-February-2021-Official-Question-Papers_cp1xZN2.pdf",
+    "source_note": "Extracted pages 181-204 (25 Feb Shift 1 Chemistry) from verified 2021 Feb Official Question Papers PDF",
+    "sha256": "8cae71b348d10edf3650c4d9f1f54cdbf18ca6a7a9214653d1ada5623c9b51a3",
+    "file_size_bytes": 1394988,
+    "extracted_metadata_year": 2021,
+    "extracted_metadata_subject": "Chemistry"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "success",
+    "elapsed_seconds": 117.1,
+    "warnings": [],
+    "errors": [],
+    "uncertainty_flags": [
+      "Q.1 missing chemical formulas in statements",
+      "Q.2 compound identifiers A, B, C not defined in stem",
+      "Q.3 options for reaction labels A, B, C are ambiguous",
+      "Q.5 missing stem and options content",
+      "Q.6 missing stem and options content",
+      "Q.10 missing options",
+      "Q.11 missing chemical formulas",
+      "Q.12 missing formulas",
+      "Q.13 missing stem",
+      "Q.14 missing stem",
+      "Q.15 missing stem",
+      "Q.16 missing stem",
+      "Q.17 missing stem",
+      "Q.18 missing stem",
+      "Q.19 missing stem",
+      "Q.20 missing formula",
+      "Q.21 missing stem/image",
+      "Q.22 missing numerical data",
+      "Q.23 missing numerical data",
+      "Q.24 missing chemical data",
+      "Q.25 missing numerical data",
+      "Q.26 missing numerical data",
+      "Q.29 missing numerical data",
+      "Q.30 missing chemical data",
+      "Q1: Chemical formulas missing in stem due to OCR limitations",
+      "Q2: Compound labels A, B, C are missing from stem text"
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 2,
+    "schema_validation_failures": 0,
+    "answer_option_valid_count": 2,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {
+      "incomplete": 2
+    },
+    "taxonomy_statuses": {
+      "requires_human_review": 1,
+      "proposed": 1
+    },
+    "classified_questions": 1,
+    "unclassified_questions": 1,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Organic Compounds Containing Oxygen": 1
+    },
+    "micro_concepts": {
+      "Aldehydes, Ketones and Carboxylic Acids": 1,
+      "Alcohols, Phenols and Ethers": 1
+    }
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 2 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 1 unclassified items."
+  },
+  "schema_validation_failure_details": [],
+  "question_details": [
+    {
+      "question_number": "1",
+      "question_type": "multi_statement",
+      "subject": "Chemistry",
+      "content_hash": "852fe8802b3830a8edecb88af34f53556dcbe5babac8dae5398eb9462c9729ae",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing chemical reagent name in statements I and II."
+      ],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "2",
+      "question_type": "mcq_single",
+      "subject": "Chemistry",
+      "content_hash": "4975da8b3cd85ebb2f1e7bdc7eae34f617e0c5c6845b80acf755a388b5be8a7a",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing context defining compounds A, B, and C"
+      ],
+      "proposed_chapter": "Organic Compounds Containing Oxygen",
+      "proposed_micro_concepts": [
+        "Aldehydes, Ketones and Carboxylic Acids",
+        "Alcohols, Phenols and Ethers"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    }
+  ]
+}

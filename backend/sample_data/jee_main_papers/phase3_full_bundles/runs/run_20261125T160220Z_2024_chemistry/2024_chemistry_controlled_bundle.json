@@ -1,0 +1,88 @@
+{
+  "original_source": "JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+  "route_taken": "docling_pdf",
+  "metadata_result": {
+    "exam_category": "college_entrance",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "year": 2024,
+    "shift": "2024-02-01_shift-1",
+    "paper_code": null,
+    "subject": "Chemistry",
+    "section_headings": [],
+    "marking_scheme": null,
+    "field_provenance": {
+      "exam_category": "caller",
+      "exam_name": "caller",
+      "exam_stage": "caller",
+      "year": "caller",
+      "shift": "caller",
+      "paper_code": "unresolved",
+      "subject": "caller"
+    },
+    "conflicts": [
+      {
+        "field_name": "subject",
+        "chosen_value": "Chemistry",
+        "chosen_source": "caller",
+        "conflicting_value": "Mathematics",
+        "conflicting_source": "document_headers",
+        "message": "Conflicting 'subject': caller has 'Chemistry' but document_headers has 'Mathematics' (using caller)."
+      }
+    ],
+    "uncertainty_flags": [
+      "Conflicting 'subject': caller has 'Chemistry' but document_headers has 'Mathematics' (using caller)."
+    ],
+    "confidence_score": 0.86,
+    "transformation_input": {
+      "exam_category": "college_entrance",
+      "exam_name": "jee-main",
+      "exam_stage": "paper-1",
+      "year": 2024,
+      "shift": "2024-02-01_shift-1",
+      "paper_code": null,
+      "subject": "Chemistry",
+      "language": "en",
+      "raw_file_id": "b1d95522-3147-5b98-83cc-2c94860137b3",
+      "s3_bucket": "exam-prep-datalake-c259b675",
+      "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "s3_version_id": null,
+      "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+      "extracted_json_file_id": null
+    }
+  },
+  "transformation_result": {
+    "original_source": "JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+    "questions": [],
+    "shared_contexts": [],
+    "answer_keys": [],
+    "rejected_items": [],
+    "unmatched_answer_entries": [],
+    "uncertainty_flags": [
+      "Conflicting 'subject': caller has 'Chemistry' but document_headers has 'Mathematics' (using caller)."
+    ],
+    "agent_used": true,
+    "agent_available": true,
+    "status": "error",
+    "warnings": [],
+    "errors": [
+      "Malformed or failed Gemini transformation output: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "Malformed or failed Gemini transformation output: GeminiBudgetExceededError: Gemini request budget reached (5/5) after error: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': '"
+    ]
+  },
+  "questions": [],
+  "shared_contexts": [],
+  "answer_keys": [],
+  "critic_verifications": [],
+  "rejected_items": [],
+  "uncertainty_flags": [
+    "Conflicting 'subject': caller has 'Chemistry' but document_headers has 'Mathematics' (using caller)."
+  ],
+  "extraction_mode": "gemini_transformer",
+  "status": "error",
+  "warnings": [],
+  "errors": [
+    "Malformed or failed Gemini transformation output: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "Malformed or failed Gemini transformation output: GeminiBudgetExceededError: Gemini request budget reached (5/5) after error: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': '"
+  ]
+}

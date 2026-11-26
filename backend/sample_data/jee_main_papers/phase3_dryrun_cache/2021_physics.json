@@ -1,0 +1,623 @@
+{
+  "paper_key": "2021_physics",
+  "metadata": {
+    "year": 2021,
+    "exam_date": "2021-02-25",
+    "shift": "shift-1",
+    "subject": "Physics",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2021_25_Feb_1st_shift_Physics_slice.pdf",
+    "local_path": "sample_data/jee_main_papers/2021/2021-02-25_shift-1_slices/JEE_Main_2021_25_Feb_1st_shift_Physics_slice.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2022/May/27/JEE-Main-February-2021-Official-Question-Papers_cp1xZN2.pdf",
+    "source_note": "Extracted pages 156-180 (25 Feb Shift 1 Physics) from verified 2021 Feb Official Question Papers PDF",
+    "sha256": "dc2167e0d55043659d6cd649dba8a9587aa95acdb0862f7cfe9bcb4ae92065ee",
+    "file_size_bytes": 1438429,
+    "extracted_metadata_year": 2021,
+    "extracted_metadata_subject": "Physics"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "partial",
+    "elapsed_seconds": 337.6,
+    "warnings": [
+      "12 item(s) failed JSON Schema validation and were quarantined."
+    ],
+    "errors": [],
+    "uncertainty_flags": [
+      "Questions 5, 6, 7, 8, 9, 15, 16, 17 lack extracted options and/or correct answers in the raw text source.",
+      "Several math expressions and diagrams contain formatting gaps or missing formula decoding.",
+      "Q2: Diagram referenced in question text but not fully decoded.",
+      "Q4: Cavity radius value not explicitly mentioned in the text.",
+      "Q7: Options are blank/unlabelled, correct answer missing.",
+      "Q8: Options are blank/unlabelled, correct answer missing.",
+      "Q9: Options are blank/unlabelled, correct answer missing.",
+      "Q16: Options are blank/unlabelled, correct answer missing.",
+      "Q17: Options are blank/unlabelled, correct answer missing.",
+      "Q28: Some text truncation in source extraction."
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 18,
+    "schema_validation_failures": 12,
+    "answer_option_valid_count": 13,
+    "answer_option_issue_count": 5,
+    "critic_statuses": {
+      "incomplete": 7,
+      "answer_mismatch": 2,
+      "verified": 3,
+      "ambiguous": 2,
+      "requires_human_review": 4
+    },
+    "taxonomy_statuses": {
+      "proposed": 16,
+      "requires_human_review": 2
+    },
+    "classified_questions": 16,
+    "unclassified_questions": 2,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Electromagnetic Induction and Alternating Currents": 4,
+      "Gravitation": 3,
+      "Electronic Devices": 1,
+      "Magnetic Effects of Current and Magnetism": 2,
+      "Properties of Solids and Liquids": 1,
+      "Kinematics": 1,
+      "Laws of Motion": 1,
+      "Electrostatics": 1,
+      "Optics": 1,
+      "Current Electricity": 1
+    },
+    "micro_concepts": {
+      "AC Circuits, Impedance and Phasor Diagrams": 1,
+      "Universal Law of Gravitation and Acceleration Due to Gravity": 2,
+      "Self and Mutual Inductance": 2,
+      "Faraday's Law and Lenz's Law": 1,
+      "Semiconductor Diodes and I-V Characteristics": 1,
+      "Force on a Moving Charge and Current-Carrying Conductor": 1,
+      "Elasticity and Hooke's Law": 1,
+      "Kepler's Laws and Satellite Motion": 1,
+      "Motion in a Straight Line": 1,
+      "Biot-Savart Law and Ampere's Law": 1,
+      "Circular Motion Dynamics": 1,
+      "Electric Potential and Capacitance": 1,
+      "Reflection and Refraction of Light": 1,
+      "Electrical Resistance and Resistivity": 1,
+      "Resonance in LCR Circuits and Power Factor": 1
+    }
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 7 Critic-incomplete (undecoded PDF formulas/diagrams), 12 schema-rejected, and 2 unclassified items."
+  },
+  "schema_validation_failure_details": [
+    {
+      "item_kind": "question",
+      "item_index": 0,
+      "question_number": "1",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 2,
+      "question_number": "3",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 4,
+      "question_number": "5",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 5,
+      "question_number": "6",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 13,
+      "question_number": "14",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 14,
+      "question_number": "15",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 18,
+      "question_number": "19",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty",
+        "format_data: Additional properties are not allowed ('list_1', 'list_1_title', 'list_2', 'list_2_title' were unexpected)",
+        "format_data: 'match_columns' is a required property"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 19,
+      "question_number": "20",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 21,
+      "question_number": "22",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 22,
+      "question_number": "23",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 23,
+      "question_number": "24",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 29,
+      "question_number": "30",
+      "errors": [
+        "explanation.solution_markdown: '' should be non-empty"
+      ]
+    }
+  ],
+  "question_details": [
+    {
+      "question_number": "2",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "4d152da3264fd33419b092f74c08f62665785d21d7a712f6cb138a4d9e2a81c6",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing figure/diagram containing circuit parameters."
+      ],
+      "proposed_chapter": "Electromagnetic Induction and Alternating Currents",
+      "proposed_micro_concepts": [
+        "AC Circuits, Impedance and Phasor Diagrams"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "4",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "a84bc2320eb5842370b5be1d36d70f01738ff74a9211a6acc56a2b446fbcd44f",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing image or diagram detailing the radius and position of the spherical cavity."
+      ],
+      "proposed_chapter": "Gravitation",
+      "proposed_micro_concepts": [
+        "Universal Law of Gravitation and Acceleration Due to Gravity"
+      ],
+      "taxonomy_confidence": 0.85,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "7",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "ab5ce2472143d3a8ca1f4368f88334314e25a370899df868bc214f275c5a1cde",
+      "option_count": 4,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Missing correct_option_labels in answer."
+      ],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing circuit diagram",
+        "Missing time value in the stem",
+        "Generic/placeholder MCQ options"
+      ],
+      "proposed_chapter": "Electromagnetic Induction and Alternating Currents",
+      "proposed_micro_concepts": [
+        "Self and Mutual Inductance",
+        "Faraday's Law and Lenz's Law"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "8",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "a425a71355f13d13d866028cb228d7b97434808c7cd3879b9f9634576bc5bf7d",
+      "option_count": 4,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Missing correct_option_labels in answer."
+      ],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Incomplete question stem",
+        "Placeholder options"
+      ],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "9",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "51d1f9cbee13c6e236d0cb2d152ef59b567ed47836c8290bb3f8fa0ded1ccf06",
+      "option_count": 4,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Missing correct_option_labels in answer."
+      ],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing circuit diagram",
+        "Options are placeholders (Option 1, Option 2, etc.)"
+      ],
+      "proposed_chapter": "Electronic Devices",
+      "proposed_micro_concepts": [
+        "Semiconductor Diodes and I-V Characteristics"
+      ],
+      "taxonomy_confidence": 0.85,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "10",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "193eef42ec1ebc3a05c9b5d2c8dc5986a27adc050f65e131b6e7df65d605166c",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "answer_mismatch",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Independent answer (D) != extracted answer (B)."
+      ],
+      "proposed_chapter": "Magnetic Effects of Current and Magnetism",
+      "proposed_micro_concepts": [
+        "Force on a Moving Charge and Current-Carrying Conductor"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "11",
+      "question_type": "assertion_reason",
+      "subject": "Physics",
+      "content_hash": "ea9deea97c8fdd65cc82c09abf8dd1f5fa4ee17cee47e159f832ba5c8bc8f073",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": "Properties of Solids and Liquids",
+      "proposed_micro_concepts": [
+        "Elasticity and Hooke's Law"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "12",
+      "question_type": "multi_statement",
+      "subject": "Physics",
+      "content_hash": "7895653d9556dd9881d85385d40187a79d7a8ea8cd1afdb7e340bfa3f77ae5e6",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "13",
+      "question_type": "assertion_reason",
+      "subject": "Physics",
+      "content_hash": "e52f2d56a8e38e9d92a5ddc21e0fb69e78852360f7ea2812a8fe0e202a8aac8b",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "answer_mismatch",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Independent answer (D) != extracted answer (B)."
+      ],
+      "proposed_chapter": "Gravitation",
+      "proposed_micro_concepts": [
+        "Universal Law of Gravitation and Acceleration Due to Gravity"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "16",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "77f78107951704342e12e856c7d84a596642809f5a9db61977c2798073df1e34",
+      "option_count": 4,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Missing correct_option_labels in answer."
+      ],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Options are placeholder strings ('Option 1', 'Option 2', etc.) and lack actual numerical values."
+      ],
+      "proposed_chapter": "Gravitation",
+      "proposed_micro_concepts": [
+        "Kepler's Laws and Satellite Motion"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "17",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "6ccc1fcdcda4d37b914f144c2c34c79d530e6381409f4ef318bbace3e6218094",
+      "option_count": 4,
+      "answer_option_valid": false,
+      "answer_option_issues": [
+        "Missing correct_option_labels in answer."
+      ],
+      "critic_status": "ambiguous",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Options are generically labeled as Option 1, Option 2, etc. instead of proper mathematical formulas.",
+        "Could not deterministically evaluate expression: (u**2 + v**2) / 2"
+      ],
+      "proposed_chapter": "Kinematics",
+      "proposed_micro_concepts": [
+        "Motion in a Straight Line"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "18",
+      "question_type": "mcq_single",
+      "subject": "Physics",
+      "content_hash": "2b42e08a7be7179a4ae4ba598be123a7981e0d987dd9786b32527decb62f58f1",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "requires_human_review",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Deterministic Python math check (0.2) disagrees with AI calculation (0.1)."
+      ],
+      "proposed_chapter": "Magnetic Effects of Current and Magnetism",
+      "proposed_micro_concepts": [
+        "Biot-Savart Law and Ampere's Law"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "21",
+      "question_type": "numerical",
+      "subject": "Physics",
+      "content_hash": "9c3d966aa432b780c76472d49ef83d7fd844ab042eeaa41326110873b7bb1cdc",
+      "option_count": 0,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "requires_human_review",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Deterministic Python math check (2.23606797749979) disagrees with AI calculation (5.0)."
+      ],
+      "proposed_chapter": "Laws of Motion",
+      "proposed_micro_concepts": [
+        "Circular Motion Dynamics"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "25",
+      "question_type": "numerical",
+      "subject": "Physics",
+      "content_hash": "835666779513a1db9db5920a1ace777c20ac2fd652c1785f6190a5f28939d48f",
+      "option_count": 0,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": "Electrostatics",
+      "proposed_micro_concepts": [
+        "Electric Potential and Capacitance"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "26",
+      "question_type": "numerical",
+      "subject": "Physics",
+      "content_hash": "a57a8297a801e5c3159dbd65e710a06a54af5fef209981ca5ecb90b6b6152ad6",
+      "option_count": 0,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "ambiguous",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "The question text contains a minor grammatical error: 'focal length convex lens' should be 'focal length of the convex lens'."
+      ],
+      "proposed_chapter": "Optics",
+      "proposed_micro_concepts": [
+        "Reflection and Refraction of Light"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "27",
+      "question_type": "numerical",
+      "subject": "Physics",
+      "content_hash": "b1ec12dd2dd02b1846bd000fb78c19cb7622dfda8368e169eb56097f9e81d055",
+      "option_count": 0,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "requires_human_review",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Deterministic Python math check (36.0) disagrees with AI calculation (48.0)."
+      ],
+      "proposed_chapter": "Electromagnetic Induction and Alternating Currents",
+      "proposed_micro_concepts": [
+        "Self and Mutual Inductance"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "28",
+      "question_type": "numerical",
+      "subject": "Physics",
+      "content_hash": "5605da67c44f355e4bef4b78ae680437c2a9bb6cccb1b4c54bfa50fa4a64aa56",
+      "option_count": 0,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing circuit diagram",
+        "Missing numerical data for balance lengths J1 and J2"
+      ],
+      "proposed_chapter": "Current Electricity",
+      "proposed_micro_concepts": [
+        "Electrical Resistance and Resistivity"
+      ],
+      "taxonomy_confidence": 0.85,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "29",
+      "question_type": "numerical",
+      "subject": "Physics",
+      "content_hash": "f899ff9284ef45558c28a3a91815ee98ba0acdea99de1621f9fe37facf639042",
+      "option_count": 0,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "requires_human_review",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Deterministic Python math check (1013.2118364233779) disagrees with AI calculation (1013.2)."
+      ],
+      "proposed_chapter": "Electromagnetic Induction and Alternating Currents",
+      "proposed_micro_concepts": [
+        "Resonance in LCR Circuits and Power Factor"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    }
+  ]
+}

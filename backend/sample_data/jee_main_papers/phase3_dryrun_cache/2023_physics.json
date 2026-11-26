@@ -1,0 +1,109 @@
+{
+  "paper_key": "2023_physics",
+  "metadata": {
+    "year": 2023,
+    "exam_date": "2023-04-10",
+    "shift": "shift-1",
+    "subject": "Physics",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2023_10_April_1st_shift_Physics_Question_Paper.pdf",
+    "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Physics_Question_Paper.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2023_10_April_1st_shift_Physics_Question_Paper.pdf",
+    "source_note": "Verified standalone 2023-04-10 Shift 1 Physics PDF",
+    "sha256": "51da1f17d8f940924c46b5eaca300e5f7d3103bb42e825134bae80ad8d954d39",
+    "file_size_bytes": 1339952,
+    "extracted_metadata_year": 2023,
+    "extracted_metadata_subject": "Physics"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "partial",
+    "elapsed_seconds": 68.0,
+    "warnings": [
+      "2 item(s) failed JSON Schema validation and were quarantined."
+    ],
+    "errors": [],
+    "uncertainty_flags": [
+      "Conflicting 'shift': caller has 'shift-1' but first_page has 'morning-shift' (using caller).",
+      "Conflicting 'shift': caller has 'shift-1' but document_headers has 'morning-shift' (using caller).",
+      "Q.1 missing diagram and option details.",
+      "Q.2 matching table content is missing.",
+      "Q.5 through Q.30 have incomplete option/question data in extracted text."
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 1,
+    "schema_validation_failures": 2,
+    "answer_option_valid_count": 1,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {
+      "verified": 1
+    },
+    "taxonomy_statuses": {
+      "proposed": 1
+    },
+    "classified_questions": 1,
+    "unclassified_questions": 0,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Current Electricity": 1
+    },
+    "micro_concepts": {
+      "Electrical Resistance and Resistivity": 1
+    }
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 0 Critic-incomplete (undecoded PDF formulas/diagrams), 2 schema-rejected, and 0 unclassified items."
+  },
+  "schema_validation_failure_details": [
+    {
+      "item_kind": "question",
+      "item_index": 0,
+      "question_number": "1",
+      "errors": [
+        "answer.correct_option_labels: [] should be non-empty"
+      ]
+    },
+    {
+      "item_kind": "question",
+      "item_index": 1,
+      "question_number": "2",
+      "errors": [
+        "format_data: Additional properties are not allowed ('list_1', 'list_1_title', 'list_2', 'list_2_title' were unexpected)",
+        "format_data: 'match_columns' is a required property"
+      ]
+    }
+  ],
+  "question_details": [
+    {
+      "question_number": "3",
+      "question_type": "multi_statement",
+      "subject": "Physics",
+      "content_hash": "1cc12553819d215158993e816018067189fb04d8bf2f5930040be8c459237145",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "verified",
+      "critic_requires_human_review": false,
+      "critic_issues": [],
+      "proposed_chapter": "Current Electricity",
+      "proposed_micro_concepts": [
+        "Electrical Resistance and Resistivity"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    }
+  ]
+}

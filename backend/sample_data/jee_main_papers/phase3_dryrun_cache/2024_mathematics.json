@@ -1,0 +1,128 @@
+{
+  "paper_key": "2024_mathematics",
+  "metadata": {
+    "year": 2024,
+    "exam_date": "2024-02-01",
+    "shift": "shift-1",
+    "subject": "Mathematics",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2024_1_Feb_1st_shift_Maths_Question_Paper.pdf",
+    "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Maths_Question_Paper.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Maths_Question_Paper.pdf",
+    "source_note": "Verified standalone 2024-02-01 Shift 1 Mathematics PDF",
+    "sha256": "e919a612c5cdf25c4711ee8db33ff9fa224e2c4ac4a47172458678ca9e584d85",
+    "file_size_bytes": 1718484,
+    "extracted_metadata_year": 2024,
+    "extracted_metadata_subject": "Mathematics"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "partial",
+    "elapsed_seconds": 36.9,
+    "warnings": [
+      "1 item(s) failed JSON Schema validation and were quarantined."
+    ],
+    "errors": [],
+    "uncertainty_flags": [
+      "Incomplete stem in Question 7",
+      "Missing options for Question 1",
+      "Ambiguous layout for multiple questions throughout document",
+      "Q7: Incomplete stem text (missing median value)"
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 2,
+    "schema_validation_failures": 1,
+    "answer_option_valid_count": 2,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {
+      "requires_human_review": 1,
+      "incomplete": 1
+    },
+    "taxonomy_statuses": {
+      "proposed": 2
+    },
+    "classified_questions": 2,
+    "unclassified_questions": 0,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Permutations and Combinations": 1,
+      "Statistics and Probability": 1
+    },
+    "micro_concepts": {
+      "Permutations and Combinations": 1,
+      "Measures of Dispersion: Mean, Variance and Standard Deviation": 1
+    }
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 1 Critic-incomplete (undecoded PDF formulas/diagrams), 1 schema-rejected, and 0 unclassified items."
+  },
+  "schema_validation_failure_details": [
+    {
+      "item_kind": "question",
+      "item_index": 0,
+      "question_number": "1",
+      "errors": [
+        "answer.correct_option_labels: [] should be non-empty",
+        "options: [{'label': '1', 'text': '25/622'}] is too short"
+      ]
+    }
+  ],
+  "question_details": [
+    {
+      "question_number": "5",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "91959cd7f153704ecf97cc1f38911ba19dc2db463d257eeeff625e549a9b2319",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "requires_human_review",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Could not deterministically evaluate expression: sum([1 * 1, 15 * 1, 10 * 1, 25 * 1])"
+      ],
+      "proposed_chapter": "Permutations and Combinations",
+      "proposed_micro_concepts": [
+        "Permutations and Combinations"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "7",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "622fdf951dcb7d3803495079ad9c84bc0bf1fa3dca76159cfd49eadb42dfa5fb",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing numerical value for the mean deviation about the median"
+      ],
+      "proposed_chapter": "Statistics and Probability",
+      "proposed_micro_concepts": [
+        "Measures of Dispersion: Mean, Variance and Standard Deviation"
+      ],
+      "taxonomy_confidence": 0.8,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-11-25T16:03:06.321451+00:00",
+  "run_dir": "C:\\SEPP\\backend\\sample_data\\jee_main_papers\\phase3_full_bundles\\runs\\run_20261125T160220Z_2024_chemistry",
+  "chunks_dir": "C:\\SEPP\\backend\\sample_data\\jee_main_papers\\phase3_full_bundles\\runs\\run_20261125T160220Z_2024_chemistry\\chunks",
+  "gemini_requests_consumed": 5,
+  "gemini_request_budget": 5,
+  "papers": [
+    {
+      "paper_key": "2024_chemistry",
+      "resumed_from_cache": false,
+      "finalized": false,
+      "status": "error",
+      "valid_questions": 0,
+      "rejected_questions": 0,
+      "critic_verified": 0,
+      "critic_incomplete": 0,
+      "critic_answer_mismatch": 0,
+      "critic_requires_human_review": 0,
+      "critic_unavailable": 0,
+      "critic_error": 0,
+      "taxonomy_classified": 0,
+      "taxonomy_unclassified": 0,
+      "bundle_path": "C:\\SEPP\\backend\\sample_data\\jee_main_papers\\phase3_full_bundles\\runs\\run_20261125T160220Z_2024_chemistry\\2024_chemistry_controlled_bundle.json",
+      "budget_halted": true,
+      "gemini_requests_consumed": 5,
+      "validation_report_path": "C:\\SEPP\\backend\\sample_data\\jee_main_papers\\phase3_full_bundles\\runs\\run_20261125T160220Z_2024_chemistry\\2024_chemistry_validation_report.json"
+    }
+  ]
+}

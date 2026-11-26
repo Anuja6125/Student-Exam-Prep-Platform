@@ -1,0 +1,57 @@
+{
+  "paper_key": "2025_physics",
+  "metadata": {
+    "year": 2025,
+    "exam_date": "2025-04-03",
+    "shift": "shift-1",
+    "subject": "Physics",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2025_3_April_1st_shift_Physics_slice.pdf",
+    "local_path": "sample_data/jee_main_papers/2025/2025-04-03_shift-1_slices/JEE_Main_2025_3_April_1st_shift_Physics_slice.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2025/May/9/JEE_Main_2025_-_April_Session_Question_Paper_with_Solution.pdf",
+    "source_note": "Extracted pages 129-151 (3rd April Shift 1 Physics) from verified 2025 April Session Bundle",
+    "sha256": "6ba31c49fdc7299515ca447b2214836afe51f6f14d42632bfb9eb3c1ae7618ba",
+    "file_size_bytes": 537216,
+    "extracted_metadata_year": 2025,
+    "extracted_metadata_subject": "Physics"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "error",
+    "elapsed_seconds": 237.3,
+    "warnings": [],
+    "errors": [
+      "Malformed or failed Gemini transformation output: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    ],
+    "uncertainty_flags": [
+      "Conflicting 'exam_name': caller has 'jee-main' but document_headers has 'gate' (using caller)."
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 0,
+    "schema_validation_failures": 0,
+    "answer_option_valid_count": 0,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {},
+    "taxonomy_statuses": {},
+    "classified_questions": 0,
+    "unclassified_questions": 0,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {},
+    "micro_concepts": {}
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 0 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 0 unclassified items."
+  },
+  "schema_validation_failure_details": [],
+  "question_details": []
+}

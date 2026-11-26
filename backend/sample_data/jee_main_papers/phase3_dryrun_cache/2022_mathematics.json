@@ -1,0 +1,120 @@
+{
+  "paper_key": "2022_mathematics",
+  "metadata": {
+    "year": 2022,
+    "exam_date": "2022-06-24",
+    "shift": "shift-1",
+    "subject": "Mathematics",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "filename": "JEE_Main_2022_24_June_1st_shift_Maths_Question_Paper.pdf",
+    "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Maths_Question_Paper.pdf",
+    "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2022_24_June_1st_shift_Maths_Question_Paper.pdf",
+    "source_note": "Verified standalone 2022-06-24 Shift 1 Mathematics PDF",
+    "sha256": "fe8caa443afcc8e553f7a5a0177f71ff737cb9182a6650a481326c6f219ee4b3",
+    "file_size_bytes": 2315204,
+    "extracted_metadata_year": 2022,
+    "extracted_metadata_subject": "Mathematics"
+  },
+  "pipeline_execution": {
+    "route_taken": "docling_pdf",
+    "extraction_mode": "gemini_transformer",
+    "extraction_status": "success",
+    "elapsed_seconds": 36.7,
+    "warnings": [],
+    "errors": [],
+    "uncertainty_flags": [
+      "Q.1 missing complete stem content",
+      "Q.2 missing mathematical expression in stem",
+      "Q.3 stem text incomplete",
+      "Q.4 missing value for n probability",
+      "Q.5 missing stem equation",
+      "Q.6 missing stem equation",
+      "Q.7 missing quadratic equation",
+      "Q.8 missing stem equation",
+      "Q.10 missing function definition",
+      "Q.11 missing curve definition",
+      "Q1: Incomplete stem text in source",
+      "Q2: Missing mathematical expression for dividend"
+    ]
+  },
+  "counts": {
+    "extracted_valid_schema_questions": 2,
+    "schema_validation_failures": 0,
+    "answer_option_valid_count": 2,
+    "answer_option_issue_count": 0,
+    "critic_statuses": {
+      "incomplete": 2
+    },
+    "taxonomy_statuses": {
+      "proposed": 1,
+      "requires_human_review": 1
+    },
+    "classified_questions": 1,
+    "unclassified_questions": 1,
+    "duplicate_files_in_supabase": 0,
+    "duplicate_files_in_batch": 0,
+    "duplicate_questions_in_supabase": 0,
+    "duplicate_questions_in_batch": 0
+  },
+  "taxonomy_distribution": {
+    "chapters": {
+      "Sets, Relations and Functions": 1
+    },
+    "micro_concepts": {
+      "Types of Relations and Functions": 1
+    }
+  },
+  "readiness": {
+    "ready_for_clean_ingestion": false,
+    "requires_ocr_or_manual_review": true,
+    "readiness_reason": "Contains 2 Critic-incomplete (undecoded PDF formulas/diagrams), 0 schema-rejected, and 1 unclassified items."
+  },
+  "schema_validation_failure_details": [],
+  "question_details": [
+    {
+      "question_number": "1",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "0eaccbda5e2d53b64c2183655391063d5f98196b41ce698b0a95f1a73c50f29b",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing context / passage preceding the question"
+      ],
+      "proposed_chapter": "Sets, Relations and Functions",
+      "proposed_micro_concepts": [
+        "Types of Relations and Functions"
+      ],
+      "taxonomy_confidence": 0.85,
+      "taxonomy_method": "gemini",
+      "taxonomy_status": "proposed",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    },
+    {
+      "question_number": "2",
+      "question_type": "mcq_single",
+      "subject": "Mathematics",
+      "content_hash": "b999ab72c180d547c0719cfdba486a7de4517140a151d3884d17434bbaa7ab7f",
+      "option_count": 4,
+      "answer_option_valid": true,
+      "answer_option_issues": [],
+      "critic_status": "incomplete",
+      "critic_requires_human_review": true,
+      "critic_issues": [
+        "Missing expression in the question stem"
+      ],
+      "proposed_chapter": null,
+      "proposed_micro_concepts": [],
+      "taxonomy_confidence": 0.0,
+      "taxonomy_method": "unclassified",
+      "taxonomy_status": "requires_human_review",
+      "duplicate_in_live_supabase": false,
+      "duplicate_in_dryrun_batch": false
+    }
+  ]
+}
