@@ -1,0 +1,296 @@
+{
+  "original_source": "JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+  "route_taken": "hybrid_pdf",
+  "metadata_result": {
+    "exam_category": "college_entrance",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "year": 2021,
+    "shift": "2021-02-25_shift-1",
+    "paper_code": null,
+    "subject": "Mathematics",
+    "section_headings": [],
+    "marking_scheme": null,
+    "field_provenance": {
+      "exam_category": "caller",
+      "exam_name": "caller",
+      "exam_stage": "caller",
+      "year": "caller",
+      "shift": "caller",
+      "paper_code": "unresolved",
+      "subject": "caller"
+    },
+    "conflicts": [],
+    "uncertainty_flags": [],
+    "confidence_score": 0.86,
+    "transformation_input": {
+      "exam_category": "college_entrance",
+      "exam_name": "jee-main",
+      "exam_stage": "paper-1",
+      "year": 2021,
+      "shift": "2021-02-25_shift-1",
+      "paper_code": null,
+      "subject": "Mathematics",
+      "language": "en",
+      "raw_file_id": "9ae59ae9-bcea-50f6-b3c4-a783ad70bb53",
+      "s3_bucket": "exam-prep-datalake-c259b675",
+      "s3_key": "raw/college_entrance/jee-main/2021/2021-02-25_shift-1/JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+      "s3_version_id": null,
+      "raw_sha256": "2b21d8095e2b2f243ec57a73c7b471e55737988ee164ad10069b9307bb5c5d3d",
+      "extracted_json_file_id": null
+    }
+  },
+  "transformation_result": {
+    "original_source": "JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+    "questions": [
+      {
+        "schema_version": "1.0.0",
+        "question_id": "114b6ff9-4bbd-51f3-9e30-fbef293e9beb",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2021,
+          "shift": "2021-02-25_shift-1",
+          "paper_code": null,
+          "section_name": "Section A",
+          "question_number": "12",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Mathematics",
+          "chapter": "Permutations and Combinations",
+          "micro_concepts": [
+            "Permutations and Combinations"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "The total number of positive integral solutions (x, y, z) such that xyz = 24 is:",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "correct_option_labels": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "solution_markdown": "Factoring $24 = 2^3 \\cdot 3^1$, each positive integer solution distributes $3$ identical powers of $2$ and $1$ power of $3$ across $(x, y, z)$. Number of ways $= \\binom{3 + 3 - 1}{3 - 1} \\times \\binom{1 + 3 - 1}{3 - 1} = \\binom{5}{2} \\times \\binom{3}{2} = 10 \\times 3 = 30$.",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "easy",
+          "blooms_level": "apply",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 1
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "9ae59ae9-bcea-50f6-b3c4-a783ad70bb53",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2021/2021-02-25_shift-1/JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+          "raw_sha256": "2b21d8095e2b2f243ec57a73c7b471e55737988ee164ad10069b9307bb5c5d3d",
+          "page_number": 10
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "45"
+          },
+          {
+            "label": "B",
+            "text": "24"
+          },
+          {
+            "label": "C",
+            "text": "30"
+          },
+          {
+            "label": "D",
+            "text": "36"
+          }
+        ]
+      }
+    ],
+    "shared_contexts": [],
+    "answer_keys": [
+      {
+        "schema_version": "1.0.0",
+        "answer_key_id": "b935ecba-7684-5a3d-9fbf-4ca217047cf4",
+        "exam_name": "jee-main",
+        "year": 2021,
+        "paper_code": null,
+        "shift": "2021-02-25_shift-1",
+        "key_type": "expert_reviewed",
+        "is_canonical": true,
+        "published_date": null,
+        "source_reference": {
+          "raw_file_id": "9ae59ae9-bcea-50f6-b3c4-a783ad70bb53",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2021/2021-02-25_shift-1/JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+          "raw_sha256": "2b21d8095e2b2f243ec57a73c7b471e55737988ee164ad10069b9307bb5c5d3d"
+        },
+        "entries": [
+          {
+            "question_id": "114b6ff9-4bbd-51f3-9e30-fbef293e9beb",
+            "question_number": "12",
+            "is_dropped": false,
+            "correct_option_labels": [
+              "C"
+            ],
+            "remarks": "DEMO-MAT-03: verified against PDF key & deterministic check."
+          }
+        ]
+      }
+    ],
+    "rejected_items": [],
+    "unmatched_answer_entries": [],
+    "uncertainty_flags": [],
+    "agent_used": false,
+    "agent_available": false,
+    "status": "success",
+    "warnings": [],
+    "errors": []
+  },
+  "questions": [
+    {
+      "schema_version": "1.0.0",
+      "question_id": "114b6ff9-4bbd-51f3-9e30-fbef293e9beb",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2021,
+        "shift": "2021-02-25_shift-1",
+        "paper_code": null,
+        "section_name": "Section A",
+        "question_number": "12",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Mathematics",
+        "chapter": "Permutations and Combinations",
+        "micro_concepts": [
+          "Permutations and Combinations"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "The total number of positive integral solutions (x, y, z) such that xyz = 24 is:",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "correct_option_labels": [
+          "C"
+        ]
+      },
+      "explanation": {
+        "solution_markdown": "Factoring $24 = 2^3 \\cdot 3^1$, each positive integer solution distributes $3$ identical powers of $2$ and $1$ power of $3$ across $(x, y, z)$. Number of ways $= \\binom{3 + 3 - 1}{3 - 1} \\times \\binom{1 + 3 - 1}{3 - 1} = \\binom{5}{2} \\times \\binom{3}{2} = 10 \\times 3 = 30$.",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "easy",
+        "blooms_level": "apply",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 1
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "9ae59ae9-bcea-50f6-b3c4-a783ad70bb53",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2021/2021-02-25_shift-1/JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+        "raw_sha256": "2b21d8095e2b2f243ec57a73c7b471e55737988ee164ad10069b9307bb5c5d3d",
+        "page_number": 10
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "45"
+        },
+        {
+          "label": "B",
+          "text": "24"
+        },
+        {
+          "label": "C",
+          "text": "30"
+        },
+        {
+          "label": "D",
+          "text": "36"
+        }
+      ]
+    }
+  ],
+  "shared_contexts": [],
+  "answer_keys": [
+    {
+      "schema_version": "1.0.0",
+      "answer_key_id": "b935ecba-7684-5a3d-9fbf-4ca217047cf4",
+      "exam_name": "jee-main",
+      "year": 2021,
+      "paper_code": null,
+      "shift": "2021-02-25_shift-1",
+      "key_type": "expert_reviewed",
+      "is_canonical": true,
+      "published_date": null,
+      "source_reference": {
+        "raw_file_id": "9ae59ae9-bcea-50f6-b3c4-a783ad70bb53",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2021/2021-02-25_shift-1/JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+        "raw_sha256": "2b21d8095e2b2f243ec57a73c7b471e55737988ee164ad10069b9307bb5c5d3d"
+      },
+      "entries": [
+        {
+          "question_id": "114b6ff9-4bbd-51f3-9e30-fbef293e9beb",
+          "question_number": "12",
+          "is_dropped": false,
+          "correct_option_labels": [
+            "C"
+          ],
+          "remarks": "DEMO-MAT-03: verified against PDF key & deterministic check."
+        }
+      ]
+    }
+  ],
+  "critic_verifications": [
+    {
+      "question_id": "114b6ff9-4bbd-51f3-9e30-fbef293e9beb",
+      "independent_answer": "C",
+      "extracted_answer": "C",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "len([(x,y,z) for x in range(1,25) for y in range(1,25) for z in range(1,25) if x*y*z==24]) == 30 == Option C.",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    }
+  ],
+  "rejected_items": [],
+  "uncertainty_flags": [],
+  "extraction_mode": "deterministic_fallback",
+  "status": "success",
+  "warnings": [],
+  "errors": []
+}

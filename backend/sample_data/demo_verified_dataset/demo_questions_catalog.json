@@ -1,0 +1,328 @@
+{
+  "dataset_name": "SEPP Verified JEE Main Demonstration Dataset",
+  "total_questions": 12,
+  "total_papers": 5,
+  "subjects": [
+    "Chemistry",
+    "Mathematics",
+    "Physics"
+  ],
+  "questions": [
+    {
+      "demo_code": "DEMO-PHY-01",
+      "question_id": "14f975a3-cdb5-5f70-866e-dd4e1cd760c3",
+      "paper_key": "2024_physics",
+      "subject": "Physics",
+      "chapter": "Laws of Motion",
+      "micro_concepts": [
+        "Circular Motion Dynamics"
+      ],
+      "year": 2024,
+      "question_number": "7",
+      "question_type": "mcq_single",
+      "source_pdf": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2024_physics_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive",
+      "pdf_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+      "page_number": 7,
+      "end_page_number": 7,
+      "source_anchors_verified": [
+        "A ball of mass 0.5 kg is attached to a string of length 50cm",
+        "40",
+        "option (2)"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "T_max = m * omega^2 * r => sqrt(400 / (0.5 * 0.5)) = 40 rad/s == Option B (Option 2 in PDF)."
+    },
+    {
+      "demo_code": "DEMO-PHY-02",
+      "question_id": "9a059847-6cf5-5f1a-ac1d-1357db4b0140",
+      "paper_key": "2024_physics",
+      "subject": "Physics",
+      "chapter": "Current Electricity",
+      "micro_concepts": [
+        "Ohm's Law and Kirchhoff's Rules"
+      ],
+      "year": 2024,
+      "question_number": "10",
+      "question_type": "mcq_single",
+      "source_pdf": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2024_physics_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive",
+      "pdf_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+      "page_number": 10,
+      "end_page_number": 11,
+      "source_anchors_verified": [
+        "A galvanometer has a resistance of",
+        "19950Ω",
+        "S = 19950Ω"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "100 / 0.005 - 50 = 19950 ohm == Option C (Option 3 in PDF pages 10-11)."
+    },
+    {
+      "demo_code": "DEMO-PHY-03",
+      "question_id": "8c9b6a75-d3f4-56aa-8f43-9cf43fbc7747",
+      "paper_key": "2024_physics",
+      "subject": "Physics",
+      "chapter": "Atoms and Nuclei",
+      "micro_concepts": [
+        "Bohr Model and Atomic Spectral Transitions"
+      ],
+      "year": 2024,
+      "question_number": "19",
+      "question_type": "mcq_single",
+      "source_pdf": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2024_physics_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive",
+      "pdf_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+      "page_number": 19,
+      "end_page_number": 19,
+      "source_anchors_verified": [
+        "minimum energy required by a hydrogen atom in ground state to emit radiation in Balmer series",
+        "12.1 eV"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "13.6 * (1 - 1/9) = 12.0889 eV -> 12.1 eV == Option D (Option 4 in PDF)."
+    },
+    {
+      "demo_code": "DEMO-PHY-04",
+      "question_id": "3eab9b50-ab73-5800-9737-92f3ce072171",
+      "paper_key": "2024_physics",
+      "subject": "Physics",
+      "chapter": "Optics",
+      "micro_concepts": [
+        "Reflection and Refraction of Light"
+      ],
+      "year": 2024,
+      "question_number": "23",
+      "question_type": "numerical",
+      "source_pdf": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2024_physics_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive",
+      "pdf_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+      "page_number": 22,
+      "end_page_number": 23,
+      "source_anchors_verified": [
+        "3 times magnified virtual image as produced by a convex lens is 20 cm",
+        "15"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "u=-10, v=-30 => 1/f = -1/30 + 1/10 = 1/15 => f = 15 cm == Correct Answer 15 in PDF."
+    },
+    {
+      "demo_code": "DEMO-CHE-01",
+      "question_id": "10b281de-36a8-5643-a2c6-75792a766fcf",
+      "paper_key": "2024_chemistry",
+      "subject": "Chemistry",
+      "chapter": "Atomic Structure",
+      "micro_concepts": [
+        "Electronic Configuration of Atoms"
+      ],
+      "year": 2024,
+      "question_number": "5",
+      "question_type": "mcq_single",
+      "source_pdf": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2024_chemistry_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive",
+      "pdf_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+      "page_number": 4,
+      "end_page_number": 4,
+      "source_anchors_verified": [
+        "In case of isoelectronic species",
+        "Nuclear charge (z)"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "F- (Z=9), Ne (Z=10), Na+ (Z=11) all have 10 electrons; size decreases as nuclear charge Z increases == Option D."
+    },
+    {
+      "demo_code": "DEMO-CHE-02",
+      "question_id": "ee0d9dec-76cf-50dd-8d82-e14ced13a986",
+      "paper_key": "2024_chemistry",
+      "subject": "Chemistry",
+      "chapter": "Organic Compounds Containing Nitrogen",
+      "micro_concepts": [
+        "Amines and Diazonium Salts"
+      ],
+      "year": 2024,
+      "question_number": "10",
+      "question_type": "mcq_single",
+      "source_pdf": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2024_chemistry_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive",
+      "pdf_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+      "page_number": 9,
+      "end_page_number": 9,
+      "source_anchors_verified": [
+        "Aminobenzene and aniline are same organic compounds",
+        "Statement I is correct but Statement II incorrect"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "C6H5NH2 is both aminobenzene and aniline -> Statement I true, Statement II false == Option B."
+    },
+    {
+      "demo_code": "DEMO-CHE-03",
+      "question_id": "5deabe38-bce7-51d1-89d0-ecbeadc11c8a",
+      "paper_key": "2024_chemistry",
+      "subject": "Chemistry",
+      "chapter": "Some Basic Principles of Organic Chemistry",
+      "micro_concepts": [
+        "Electronic Effects and Reaction Intermediates"
+      ],
+      "year": 2024,
+      "question_number": "13",
+      "question_type": "mcq_single",
+      "source_pdf": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2024_chemistry_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive",
+      "pdf_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+      "page_number": 11,
+      "end_page_number": 12,
+      "source_anchors_verified": [
+        "Ionic reactions with organic compounds proceed through",
+        "heterolytic bond cleavage",
+        "(B) only"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "Heterolytic cleavage produces ionic intermediates (not homolytic radical cleavage) == Option C ((B) only)."
+    },
+    {
+      "demo_code": "DEMO-CHE-04",
+      "question_id": "59a8fd47-ef7d-54e2-bc17-09b8a2574301",
+      "paper_key": "2024_chemistry",
+      "subject": "Chemistry",
+      "chapter": "Some Basic Principles of Organic Chemistry",
+      "micro_concepts": [
+        "Stereoisomerism and Conformations"
+      ],
+      "year": 2024,
+      "question_number": "21",
+      "question_type": "numerical",
+      "source_pdf": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2024_chemistry_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive",
+      "pdf_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+      "page_number": 18,
+      "end_page_number": 18,
+      "source_anchors_verified": [
+        "Number of optical isomers possible for 2-chlorobutane",
+        "2"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "2-chlorobutane has n=1 chiral center -> 2^1 = 2 optical isomers == Correct Answer 2 in PDF."
+    },
+    {
+      "demo_code": "DEMO-CHE-05",
+      "question_id": "843567a6-8a6d-5242-b8f9-7779191963a7",
+      "paper_key": "2025_chemistry",
+      "subject": "Chemistry",
+      "chapter": "Chemical Kinetics",
+      "micro_concepts": [
+        "Rate Law, Order and Molecularity"
+      ],
+      "year": 2025,
+      "question_number": "5",
+      "question_type": "mcq_single",
+      "source_pdf": "sample_data/jee_main_papers/2025/2025-04-03_shift-1_slices/JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2025_chemistry_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Sep/9/3rd_Apr_2025_Shift_1.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive (3rd_Apr_2025_Shift_1.pdf slice)",
+      "pdf_sha256": "6aba89e6727102bb4e84a5b96e533fd1ae5d4398450f02a323ab4049dce83ac7",
+      "page_number": 4,
+      "end_page_number": 4,
+      "source_anchors_verified": [
+        "The half-lives of",
+        "10 min and 40 min",
+        "40 min"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "t=40: A(40) = 8[B]0 * (1/2)^4 = [B]0/2; B(40) = [B]0 * (1/2)^1 = [B]0/2 == Option D (40 min)."
+    },
+    {
+      "demo_code": "DEMO-MAT-01",
+      "question_id": "6e8c4ef6-4404-59d0-9013-53eaa866ca9c",
+      "paper_key": "2023_mathematics",
+      "subject": "Mathematics",
+      "chapter": "Sequence and Series",
+      "micro_concepts": [
+        "Arithmetic and Geometric Progressions"
+      ],
+      "year": 2023,
+      "question_number": "11",
+      "question_type": "mcq_single",
+      "source_pdf": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2023_mathematics_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive",
+      "pdf_sha256": "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa",
+      "page_number": 15,
+      "end_page_number": 15,
+      "source_anchors_verified": [
+        "sum of squares of its first three is 33033",
+        "231"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "a=11, r=4 => 11^2 + 44^2 + 176^2 = 121 + 1936 + 30976 = 33033; sum = 231 == Option C."
+    },
+    {
+      "demo_code": "DEMO-MAT-02",
+      "question_id": "1e8343d4-0895-5f18-9a4c-4769d5f09703",
+      "paper_key": "2023_mathematics",
+      "subject": "Mathematics",
+      "chapter": "Sequence and Series",
+      "micro_concepts": [
+        "Arithmetic and Geometric Progressions"
+      ],
+      "year": 2023,
+      "question_number": "30",
+      "question_type": "numerical",
+      "source_pdf": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2023_mathematics_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Jan/15/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive",
+      "pdf_sha256": "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa",
+      "page_number": 34,
+      "end_page_number": 34,
+      "source_anchors_verified": [
+        "arithmetic progression 3, 8, 13, ...., 373, which are not divisible by 3",
+        "9525"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "sum([3+5*k for k in range(75) if (3+5*k)%3 != 0]) == 9525 == Correct Answer 9525 in PDF."
+    },
+    {
+      "demo_code": "DEMO-MAT-03",
+      "question_id": "114b6ff9-4bbd-51f3-9e30-fbef293e9beb",
+      "paper_key": "2021_mathematics",
+      "subject": "Mathematics",
+      "chapter": "Permutations and Combinations",
+      "micro_concepts": [
+        "Permutations and Combinations"
+      ],
+      "year": 2021,
+      "question_number": "12",
+      "question_type": "mcq_single",
+      "source_pdf": "sample_data/jee_main_papers/2021/2021-02-25_shift-1_slices/JEE_Main_2021_25_Feb_1st_shift_Maths_slice.pdf",
+      "source_dispatched_cache": "sample_data/jee_main_papers/phase3_dryrun_cache/2021_mathematics_dispatched.json",
+      "source_url": "https://cache.careers360.mobi/media/private/ebooks/pdf/2026/Sep/9/25th_Feb_2021_Shift_1.pdf",
+      "source_provider": "Careers360 / Official NTA Question & Solution Archive (25th_Feb_2021_Shift_1.pdf slice)",
+      "pdf_sha256": "2b21d8095e2b2f243ec57a73c7b471e55737988ee164ad10069b9307bb5c5d3d",
+      "page_number": 10,
+      "end_page_number": 10,
+      "source_anchors_verified": [
+        "total number of positive integral solutions (x, y, z) such that xyz = 24",
+        "30"
+      ],
+      "verification_provenance": "source_pdf_answer_key + deterministic_independent_check",
+      "independent_verification": "len([(x,y,z) for x in range(1,25) for y in range(1,25) for z in range(1,25) if x*y*z==24]) == 30 == Option C."
+    }
+  ]
+}

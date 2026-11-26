@@ -1,0 +1,296 @@
+{
+  "original_source": "JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+  "route_taken": "docling_pdf",
+  "metadata_result": {
+    "exam_category": "college_entrance",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "year": 2025,
+    "shift": "2025-04-03_shift-1",
+    "paper_code": null,
+    "subject": "Chemistry",
+    "section_headings": [],
+    "marking_scheme": null,
+    "field_provenance": {
+      "exam_category": "caller",
+      "exam_name": "caller",
+      "exam_stage": "caller",
+      "year": "caller",
+      "shift": "caller",
+      "paper_code": "unresolved",
+      "subject": "caller"
+    },
+    "conflicts": [],
+    "uncertainty_flags": [],
+    "confidence_score": 0.86,
+    "transformation_input": {
+      "exam_category": "college_entrance",
+      "exam_name": "jee-main",
+      "exam_stage": "paper-1",
+      "year": 2025,
+      "shift": "2025-04-03_shift-1",
+      "paper_code": null,
+      "subject": "Chemistry",
+      "language": "en",
+      "raw_file_id": "d0b83646-6638-5793-b6b3-0d1631c5c903",
+      "s3_bucket": "exam-prep-datalake-c259b675",
+      "s3_key": "raw/college_entrance/jee-main/2025/2025-04-03_shift-1/JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+      "s3_version_id": null,
+      "raw_sha256": "6aba89e6727102bb4e84a5b96e533fd1ae5d4398450f02a323ab4049dce83ac7",
+      "extracted_json_file_id": null
+    }
+  },
+  "transformation_result": {
+    "original_source": "JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+    "questions": [
+      {
+        "schema_version": "1.0.0",
+        "question_id": "843567a6-8a6d-5242-b8f9-7779191963a7",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2025,
+          "shift": "2025-04-03_shift-1",
+          "paper_code": null,
+          "section_name": "Section A",
+          "question_number": "5",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Chemistry",
+          "chapter": "Chemical Kinetics",
+          "micro_concepts": [
+            "Rate Law, Order and Molecularity"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "In a reaction A + B → C, initial concentrations of A and B are related as [A]0 = 8[B]0. The half-lives of A and B are 10 min and 40 min, respectively. If they start to disappear at the same time, both following first-order kinetics, after how much time will the concentration of both the reactants be the same?",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "correct_option_labels": [
+            "D"
+          ]
+        },
+        "explanation": {
+          "solution_markdown": "For first-order kinetics, $[A]_t = [A]_0 (1/2)^{t/10}$ and $[B]_t = [B]_0 (1/2)^{t/40}$. Setting $[A]_t = [B]_t$ with $[A]_0 = 8[B]_0$ gives $8 = 2^{t(1/10 - 1/40)} = 2^{3t/40} \\Rightarrow 3 = 3t/40 \\Rightarrow t = 40\\text{ min}$.",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "medium",
+          "blooms_level": "apply",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 1
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "d0b83646-6638-5793-b6b3-0d1631c5c903",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2025/2025-04-03_shift-1/JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+          "raw_sha256": "6aba89e6727102bb4e84a5b96e533fd1ae5d4398450f02a323ab4049dce83ac7",
+          "page_number": 4
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "60 min"
+          },
+          {
+            "label": "B",
+            "text": "80 min"
+          },
+          {
+            "label": "C",
+            "text": "20 min"
+          },
+          {
+            "label": "D",
+            "text": "40 min"
+          }
+        ]
+      }
+    ],
+    "shared_contexts": [],
+    "answer_keys": [
+      {
+        "schema_version": "1.0.0",
+        "answer_key_id": "38feb345-9459-53d4-a686-f057c725a7b1",
+        "exam_name": "jee-main",
+        "year": 2025,
+        "paper_code": null,
+        "shift": "2025-04-03_shift-1",
+        "key_type": "expert_reviewed",
+        "is_canonical": true,
+        "published_date": null,
+        "source_reference": {
+          "raw_file_id": "d0b83646-6638-5793-b6b3-0d1631c5c903",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2025/2025-04-03_shift-1/JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+          "raw_sha256": "6aba89e6727102bb4e84a5b96e533fd1ae5d4398450f02a323ab4049dce83ac7"
+        },
+        "entries": [
+          {
+            "question_id": "843567a6-8a6d-5242-b8f9-7779191963a7",
+            "question_number": "5",
+            "is_dropped": false,
+            "correct_option_labels": [
+              "D"
+            ],
+            "remarks": "DEMO-CHE-05: verified against PDF key & deterministic check."
+          }
+        ]
+      }
+    ],
+    "rejected_items": [],
+    "unmatched_answer_entries": [],
+    "uncertainty_flags": [],
+    "agent_used": false,
+    "agent_available": false,
+    "status": "success",
+    "warnings": [],
+    "errors": []
+  },
+  "questions": [
+    {
+      "schema_version": "1.0.0",
+      "question_id": "843567a6-8a6d-5242-b8f9-7779191963a7",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2025,
+        "shift": "2025-04-03_shift-1",
+        "paper_code": null,
+        "section_name": "Section A",
+        "question_number": "5",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Chemistry",
+        "chapter": "Chemical Kinetics",
+        "micro_concepts": [
+          "Rate Law, Order and Molecularity"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "In a reaction A + B → C, initial concentrations of A and B are related as [A]0 = 8[B]0. The half-lives of A and B are 10 min and 40 min, respectively. If they start to disappear at the same time, both following first-order kinetics, after how much time will the concentration of both the reactants be the same?",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "correct_option_labels": [
+          "D"
+        ]
+      },
+      "explanation": {
+        "solution_markdown": "For first-order kinetics, $[A]_t = [A]_0 (1/2)^{t/10}$ and $[B]_t = [B]_0 (1/2)^{t/40}$. Setting $[A]_t = [B]_t$ with $[A]_0 = 8[B]_0$ gives $8 = 2^{t(1/10 - 1/40)} = 2^{3t/40} \\Rightarrow 3 = 3t/40 \\Rightarrow t = 40\\text{ min}$.",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "medium",
+        "blooms_level": "apply",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 1
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "d0b83646-6638-5793-b6b3-0d1631c5c903",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2025/2025-04-03_shift-1/JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+        "raw_sha256": "6aba89e6727102bb4e84a5b96e533fd1ae5d4398450f02a323ab4049dce83ac7",
+        "page_number": 4
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "60 min"
+        },
+        {
+          "label": "B",
+          "text": "80 min"
+        },
+        {
+          "label": "C",
+          "text": "20 min"
+        },
+        {
+          "label": "D",
+          "text": "40 min"
+        }
+      ]
+    }
+  ],
+  "shared_contexts": [],
+  "answer_keys": [
+    {
+      "schema_version": "1.0.0",
+      "answer_key_id": "38feb345-9459-53d4-a686-f057c725a7b1",
+      "exam_name": "jee-main",
+      "year": 2025,
+      "paper_code": null,
+      "shift": "2025-04-03_shift-1",
+      "key_type": "expert_reviewed",
+      "is_canonical": true,
+      "published_date": null,
+      "source_reference": {
+        "raw_file_id": "d0b83646-6638-5793-b6b3-0d1631c5c903",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2025/2025-04-03_shift-1/JEE_Main_2025_3_April_1st_shift_Chemistry_slice.pdf",
+        "raw_sha256": "6aba89e6727102bb4e84a5b96e533fd1ae5d4398450f02a323ab4049dce83ac7"
+      },
+      "entries": [
+        {
+          "question_id": "843567a6-8a6d-5242-b8f9-7779191963a7",
+          "question_number": "5",
+          "is_dropped": false,
+          "correct_option_labels": [
+            "D"
+          ],
+          "remarks": "DEMO-CHE-05: verified against PDF key & deterministic check."
+        }
+      ]
+    }
+  ],
+  "critic_verifications": [
+    {
+      "question_id": "843567a6-8a6d-5242-b8f9-7779191963a7",
+      "independent_answer": "D",
+      "extracted_answer": "D",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "t=40: A(40) = 8[B]0 * (1/2)^4 = [B]0/2; B(40) = [B]0 * (1/2)^1 = [B]0/2 == Option D (40 min).",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    }
+  ],
+  "rejected_items": [],
+  "uncertainty_flags": [],
+  "extraction_mode": "deterministic_fallback",
+  "status": "success",
+  "warnings": [],
+  "errors": []
+}

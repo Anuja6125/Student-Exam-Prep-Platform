@@ -1,0 +1,1301 @@
+{
+  "original_source": "Physics-SQP.pdf",
+  "route_taken": "docling_pdf",
+  "metadata_result": {
+    "exam_category": null,
+    "exam_name": null,
+    "exam_stage": "session-1",
+    "year": 2024,
+    "shift": null,
+    "paper_code": null,
+    "subject": "Physics",
+    "section_headings": [],
+    "marking_scheme": null,
+    "field_provenance": {
+      "exam_category": "unresolved",
+      "exam_name": "unresolved",
+      "exam_stage": "first_page",
+      "year": "first_page",
+      "shift": "unresolved",
+      "paper_code": "unresolved",
+      "subject": "first_page"
+    },
+    "conflicts": [],
+    "uncertainty_flags": [
+      "Could not deterministically identify 'exam_name'."
+    ],
+    "confidence_score": 0.43,
+    "transformation_input": {
+      "exam_category": "college_entrance",
+      "exam_name": "unknown-exam",
+      "exam_stage": "session-1",
+      "year": 2024,
+      "shift": null,
+      "paper_code": null,
+      "subject": "Physics",
+      "language": "en",
+      "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+      "s3_bucket": "exam-prep-datalake-c259b675",
+      "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+      "s3_version_id": null,
+      "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+      "extracted_json_file_id": null
+    }
+  },
+  "transformation_result": {
+    "original_source": "Physics-SQP.pdf",
+    "questions": [
+      {
+        "schema_version": "1.0.0",
+        "question_id": "a1b2c3d4-e5f6-4a5b-8c9d-0123456789ab",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "unknown-exam",
+          "exam_stage": "board-exam",
+          "year": 2024,
+          "shift": null,
+          "paper_code": "SQP",
+          "section_name": "Section A",
+          "question_number": "2",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Physics",
+          "chapter": null,
+          "micro_concepts": [
+            "unclassified"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "A coil contains $N$ turns of insulated copper wire of diameter $d$ and resistivity $\\rho$ wound on a cylinder of diameter $D$. What is the total resistance between the two ends of the coil of copper wire?(given: $D \\gg d$)",
+          "has_latex": true
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "$\\frac{4\\rho N D}{d^2}$"
+          },
+          {
+            "label": "B",
+            "text": "$\\frac{8\\rho N D}{d^2}$"
+          },
+          {
+            "label": "C",
+            "text": "$\\frac{2\\rho N D}{d^2}$"
+          },
+          {
+            "label": "D",
+            "text": "$\\frac{12\\rho N D}{d^2}$"
+          }
+        ],
+        "answer": {
+          "is_dropped": false
+        },
+        "metadata": {
+          "difficulty": "medium",
+          "blooms_level": "apply",
+          "estimated_time_seconds": 90,
+          "marking_scheme": {
+            "positive_marks": 1,
+            "negative_marks": 0,
+            "unattempted_marks": 0,
+            "partial_marking": false,
+            "partial_marking_rule": null
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+          "s3_version_id": null,
+          "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+          "page_number": 2
+        },
+        "validation": {
+          "status": "unverified",
+          "confidence_score": 0.85,
+          "issues": [
+            "Answer key not provided in source text.",
+            "Question number was missing or ambiguous in raw source; inferred as 2 based on sequence."
+          ]
+        }
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "b2c3d4e5-f6a7-4b8c-9d0e-123456789abc",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "unknown-exam",
+          "exam_stage": "board-exam",
+          "year": 2024,
+          "shift": null,
+          "paper_code": "SQP",
+          "section_name": "Section A",
+          "question_number": "3",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Physics",
+          "chapter": null,
+          "micro_concepts": [
+            "unclassified"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "If the phasor diagram for a device connected to AC supply is as shown in the fig, then which of the following statements is true?",
+          "has_latex": false
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "When the frequency of the AC source is increased than the impedance of the device decreases."
+          },
+          {
+            "label": "B",
+            "text": "This device behaves as conducting wire when connected across DC source."
+          },
+          {
+            "label": "C",
+            "text": "When the frequency of the AC source is decreased than the impedance of the device decreases."
+          },
+          {
+            "label": "D",
+            "text": "This device stores energy in the form of magnetic potential energy."
+          }
+        ],
+        "answer": {
+          "is_dropped": false
+        },
+        "metadata": {
+          "difficulty": "medium",
+          "blooms_level": "understand",
+          "estimated_time_seconds": 60,
+          "marking_scheme": {
+            "positive_marks": 1,
+            "negative_marks": 0,
+            "unattempted_marks": 0,
+            "partial_marking": false,
+            "partial_marking_rule": null
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+          "s3_version_id": null,
+          "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+          "page_number": 2
+        },
+        "validation": {
+          "status": "unverified",
+          "confidence_score": 0.8,
+          "issues": [
+            "Answer key not provided in source text.",
+            "Diagram image referenced in stem is missing from text extraction."
+          ]
+        }
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "c3d4e5f6-a7b8-4c9d-0e1f-23456789abcd",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "unknown-exam",
+          "exam_stage": "board-exam",
+          "year": 2024,
+          "shift": null,
+          "paper_code": "SQP",
+          "section_name": "Section A",
+          "question_number": "4",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Physics",
+          "chapter": null,
+          "micro_concepts": [
+            "unclassified"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "Which of the following statement is true for the radio waves and the gamma rays?",
+          "has_latex": false
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "The energy of gamma rays is lesser than that of the radio waves."
+          },
+          {
+            "label": "B",
+            "text": "The frequency of the radio waves is higher than that of gamma rays."
+          },
+          {
+            "label": "C",
+            "text": "The radio waves and the gamma rays have the same energy."
+          },
+          {
+            "label": "D",
+            "text": "The energy of radio waves is lesser than that of the gamma rays."
+          }
+        ],
+        "answer": {
+          "is_dropped": false
+        },
+        "metadata": {
+          "difficulty": "easy",
+          "blooms_level": "remember",
+          "estimated_time_seconds": 45,
+          "marking_scheme": {
+            "positive_marks": 1,
+            "negative_marks": 0,
+            "unattempted_marks": 0,
+            "partial_marking": false,
+            "partial_marking_rule": null
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+          "s3_version_id": null,
+          "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+          "page_number": 2
+        },
+        "validation": {
+          "status": "unverified",
+          "confidence_score": 0.85,
+          "issues": [
+            "Answer key not provided in source text."
+          ]
+        }
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "d4e5f6a7-b8c9-4d0e-1f2a-3456789abcde",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "unknown-exam",
+          "exam_stage": "board-exam",
+          "year": 2024,
+          "shift": null,
+          "paper_code": "SQP",
+          "section_name": "Section A",
+          "question_number": "5",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Physics",
+          "chapter": null,
+          "micro_concepts": [
+            "unclassified"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "A glass prism has internal angles of 45°, 45° and 90°. The glass has a critical angle of 45°. Which of the following ray diagrams depicts the possible path the of light through the prism?",
+          "has_latex": false
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "[Diagram A]"
+          },
+          {
+            "label": "B",
+            "text": "[Diagram B]"
+          },
+          {
+            "label": "C",
+            "text": "[Diagram C]"
+          },
+          {
+            "label": "D",
+            "text": "[Diagram D]"
+          }
+        ],
+        "answer": {
+          "is_dropped": false
+        },
+        "metadata": {
+          "difficulty": "medium",
+          "blooms_level": "understand",
+          "estimated_time_seconds": 60,
+          "marking_scheme": {
+            "positive_marks": 1,
+            "negative_marks": 0,
+            "unattempted_marks": 0,
+            "partial_marking": false,
+            "partial_marking_rule": null
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+          "s3_version_id": null,
+          "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+          "page_number": 2
+        },
+        "validation": {
+          "status": "unverified",
+          "confidence_score": 0.75,
+          "issues": [
+            "Answer key not provided in source text.",
+            "Option ray diagram images are missing from raw extraction."
+          ]
+        }
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "e5f6a7b8-c9d0-4e1f-2a3b-456789abcdef",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "unknown-exam",
+          "exam_stage": "board-exam",
+          "year": 2024,
+          "shift": null,
+          "paper_code": "SQP",
+          "section_name": "Section A",
+          "question_number": "5 (VI Candidates)",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Physics",
+          "chapter": null,
+          "micro_concepts": [
+            "unclassified"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "Light passes from a certain medium into air. The critical angle of the given medium is $\\theta$, which of the following expressions gives the speed of light in the given medium? Where $c$ is the speed of light in air.",
+          "has_latex": true
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "$\\frac{1}{c \\sin\\theta}$"
+          },
+          {
+            "label": "B",
+            "text": "$\\frac{\\sin\\theta}{c}$"
+          },
+          {
+            "label": "C",
+            "text": "$c \\sin\\theta$"
+          },
+          {
+            "label": "D",
+            "text": "$c \\sin\\theta$"
+          }
+        ],
+        "answer": {
+          "is_dropped": false
+        },
+        "metadata": {
+          "difficulty": "medium",
+          "blooms_level": "apply",
+          "estimated_time_seconds": 60,
+          "marking_scheme": {
+            "positive_marks": 1,
+            "negative_marks": 0,
+            "unattempted_marks": 0,
+            "partial_marking": false,
+            "partial_marking_rule": null
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+          "s3_version_id": null,
+          "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+          "page_number": 3
+        },
+        "validation": {
+          "status": "unverified",
+          "confidence_score": 0.85,
+          "issues": [
+            "Answer key not provided in source text.",
+            "Visually Impaired candidate alternative question."
+          ]
+        }
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "f6a7b8c9-d0e1-4f2a-3b4c-56789abcdef0",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "unknown-exam",
+          "exam_stage": "board-exam",
+          "year": 2024,
+          "shift": null,
+          "paper_code": "SQP",
+          "section_name": "Section A",
+          "question_number": "6 (VI Candidates)",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Physics",
+          "chapter": null,
+          "micro_concepts": [
+            "unclassified"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "The phenomenon of superposition of two waves, resulting in redistribution of energy is known as……………",
+          "has_latex": false
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "diffraction"
+          },
+          {
+            "label": "B",
+            "text": "interference"
+          },
+          {
+            "label": "C",
+            "text": "reflection"
+          },
+          {
+            "label": "D",
+            "text": "refraction"
+          }
+        ],
+        "answer": {
+          "is_dropped": false
+        },
+        "metadata": {
+          "difficulty": "easy",
+          "blooms_level": "remember",
+          "estimated_time_seconds": 30,
+          "marking_scheme": {
+            "positive_marks": 1,
+            "negative_marks": 0,
+            "unattempted_marks": 0,
+            "partial_marking": false,
+            "partial_marking_rule": null
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+          "s3_version_id": null,
+          "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+          "page_number": 4
+        },
+        "validation": {
+          "status": "unverified",
+          "confidence_score": 0.85,
+          "issues": [
+            "Answer key not provided in source text."
+          ]
+        }
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "07a8b9c0-d1e2-4f3a-4b5c-6789abcdef01",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "unknown-exam",
+          "exam_stage": "board-exam",
+          "year": 2024,
+          "shift": null,
+          "paper_code": "SQP",
+          "section_name": "Section A",
+          "question_number": "7 (VI Candidates)",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Physics",
+          "chapter": null,
+          "micro_concepts": [
+            "unclassified"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "Which of the following transitions corresponds to the emission of the radiation of the maximum wavelength?\nI: From 4th orbit to 2nd orbit.\nII: From 2nd orbit to 1st orbit.\nIII: From 3rd orbit to 4th orbit.\nIV: From 3rd orbit to 2nd orbit.\nV: From 1st orbit to 3rd orbit.\nVI: From 2nd orbit to 3rd orbit.",
+          "has_latex": false
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "I"
+          },
+          {
+            "label": "B",
+            "text": "III"
+          },
+          {
+            "label": "C",
+            "text": "IV"
+          },
+          {
+            "label": "D",
+            "text": "VI"
+          }
+        ],
+        "answer": {
+          "is_dropped": false
+        },
+        "metadata": {
+          "difficulty": "medium",
+          "blooms_level": "understand",
+          "estimated_time_seconds": 60,
+          "marking_scheme": {
+            "positive_marks": 1,
+            "negative_marks": 0,
+            "unattempted_marks": 0,
+            "partial_marking": false,
+            "partial_marking_rule": null
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+          "s3_version_id": null,
+          "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+          "page_number": 4
+        },
+        "validation": {
+          "status": "unverified",
+          "confidence_score": 0.85,
+          "issues": [
+            "Answer key not provided in source text."
+          ]
+        }
+      }
+    ],
+    "shared_contexts": [],
+    "answer_keys": [],
+    "rejected_items": [],
+    "unmatched_answer_entries": [],
+    "uncertainty_flags": [
+      "Question numbers missing or unformatted for some items in raw text extraction.",
+      "Answer keys are not provided in the input text.",
+      "Diagram images referenced in multiple questions are missing in OCR/extracted text.",
+      "Q2: Answer key not provided in source text.",
+      "Q2: Question number was missing or ambiguous in raw source; inferred as 2 based on sequence.",
+      "Q3: Answer key not provided in source text.",
+      "Q3: Diagram image referenced in stem is missing from text extraction.",
+      "Q4: Answer key not provided in source text.",
+      "Q5: Answer key not provided in source text.",
+      "Q5: Option ray diagram images are missing from raw extraction.",
+      "Q5 (VI Candidates): Answer key not provided in source text.",
+      "Q5 (VI Candidates): Visually Impaired candidate alternative question.",
+      "Q6 (VI Candidates): Answer key not provided in source text.",
+      "Q7 (VI Candidates): Answer key not provided in source text."
+    ],
+    "agent_used": true,
+    "agent_available": true,
+    "status": "success",
+    "warnings": [],
+    "errors": []
+  },
+  "questions": [
+    {
+      "schema_version": "1.0.0",
+      "question_id": "a1b2c3d4-e5f6-4a5b-8c9d-0123456789ab",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "unknown-exam",
+        "exam_stage": "board-exam",
+        "year": 2024,
+        "shift": null,
+        "paper_code": "SQP",
+        "section_name": "Section A",
+        "question_number": "2",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Physics",
+        "chapter": null,
+        "micro_concepts": [
+          "unclassified"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "A coil contains $N$ turns of insulated copper wire of diameter $d$ and resistivity $\\rho$ wound on a cylinder of diameter $D$. What is the total resistance between the two ends of the coil of copper wire?(given: $D \\gg d$)",
+        "has_latex": true
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\frac{4\\rho N D}{d^2}$"
+        },
+        {
+          "label": "B",
+          "text": "$\\frac{8\\rho N D}{d^2}$"
+        },
+        {
+          "label": "C",
+          "text": "$\\frac{2\\rho N D}{d^2}$"
+        },
+        {
+          "label": "D",
+          "text": "$\\frac{12\\rho N D}{d^2}$"
+        }
+      ],
+      "answer": {
+        "is_dropped": false
+      },
+      "metadata": {
+        "difficulty": "medium",
+        "blooms_level": "apply",
+        "estimated_time_seconds": 90,
+        "marking_scheme": {
+          "positive_marks": 1,
+          "negative_marks": 0,
+          "unattempted_marks": 0,
+          "partial_marking": false,
+          "partial_marking_rule": null
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+        "s3_version_id": null,
+        "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+        "page_number": 2
+      },
+      "validation": {
+        "status": "unverified",
+        "confidence_score": 0.85,
+        "issues": [
+          "Answer key not provided in source text.",
+          "Question number was missing or ambiguous in raw source; inferred as 2 based on sequence."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "b2c3d4e5-f6a7-4b8c-9d0e-123456789abc",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "unknown-exam",
+        "exam_stage": "board-exam",
+        "year": 2024,
+        "shift": null,
+        "paper_code": "SQP",
+        "section_name": "Section A",
+        "question_number": "3",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Physics",
+        "chapter": null,
+        "micro_concepts": [
+          "unclassified"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "If the phasor diagram for a device connected to AC supply is as shown in the fig, then which of the following statements is true?",
+        "has_latex": false
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "When the frequency of the AC source is increased than the impedance of the device decreases."
+        },
+        {
+          "label": "B",
+          "text": "This device behaves as conducting wire when connected across DC source."
+        },
+        {
+          "label": "C",
+          "text": "When the frequency of the AC source is decreased than the impedance of the device decreases."
+        },
+        {
+          "label": "D",
+          "text": "This device stores energy in the form of magnetic potential energy."
+        }
+      ],
+      "answer": {
+        "is_dropped": false
+      },
+      "metadata": {
+        "difficulty": "medium",
+        "blooms_level": "understand",
+        "estimated_time_seconds": 60,
+        "marking_scheme": {
+          "positive_marks": 1,
+          "negative_marks": 0,
+          "unattempted_marks": 0,
+          "partial_marking": false,
+          "partial_marking_rule": null
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+        "s3_version_id": null,
+        "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+        "page_number": 2
+      },
+      "validation": {
+        "status": "unverified",
+        "confidence_score": 0.8,
+        "issues": [
+          "Answer key not provided in source text.",
+          "Diagram image referenced in stem is missing from text extraction."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "c3d4e5f6-a7b8-4c9d-0e1f-23456789abcd",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "unknown-exam",
+        "exam_stage": "board-exam",
+        "year": 2024,
+        "shift": null,
+        "paper_code": "SQP",
+        "section_name": "Section A",
+        "question_number": "4",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Physics",
+        "chapter": null,
+        "micro_concepts": [
+          "unclassified"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "Which of the following statement is true for the radio waves and the gamma rays?",
+        "has_latex": false
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "The energy of gamma rays is lesser than that of the radio waves."
+        },
+        {
+          "label": "B",
+          "text": "The frequency of the radio waves is higher than that of gamma rays."
+        },
+        {
+          "label": "C",
+          "text": "The radio waves and the gamma rays have the same energy."
+        },
+        {
+          "label": "D",
+          "text": "The energy of radio waves is lesser than that of the gamma rays."
+        }
+      ],
+      "answer": {
+        "is_dropped": false
+      },
+      "metadata": {
+        "difficulty": "easy",
+        "blooms_level": "remember",
+        "estimated_time_seconds": 45,
+        "marking_scheme": {
+          "positive_marks": 1,
+          "negative_marks": 0,
+          "unattempted_marks": 0,
+          "partial_marking": false,
+          "partial_marking_rule": null
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+        "s3_version_id": null,
+        "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+        "page_number": 2
+      },
+      "validation": {
+        "status": "unverified",
+        "confidence_score": 0.85,
+        "issues": [
+          "Answer key not provided in source text."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "d4e5f6a7-b8c9-4d0e-1f2a-3456789abcde",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "unknown-exam",
+        "exam_stage": "board-exam",
+        "year": 2024,
+        "shift": null,
+        "paper_code": "SQP",
+        "section_name": "Section A",
+        "question_number": "5",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Physics",
+        "chapter": null,
+        "micro_concepts": [
+          "unclassified"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "A glass prism has internal angles of 45°, 45° and 90°. The glass has a critical angle of 45°. Which of the following ray diagrams depicts the possible path the of light through the prism?",
+        "has_latex": false
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "[Diagram A]"
+        },
+        {
+          "label": "B",
+          "text": "[Diagram B]"
+        },
+        {
+          "label": "C",
+          "text": "[Diagram C]"
+        },
+        {
+          "label": "D",
+          "text": "[Diagram D]"
+        }
+      ],
+      "answer": {
+        "is_dropped": false
+      },
+      "metadata": {
+        "difficulty": "medium",
+        "blooms_level": "understand",
+        "estimated_time_seconds": 60,
+        "marking_scheme": {
+          "positive_marks": 1,
+          "negative_marks": 0,
+          "unattempted_marks": 0,
+          "partial_marking": false,
+          "partial_marking_rule": null
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+        "s3_version_id": null,
+        "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+        "page_number": 2
+      },
+      "validation": {
+        "status": "unverified",
+        "confidence_score": 0.75,
+        "issues": [
+          "Answer key not provided in source text.",
+          "Option ray diagram images are missing from raw extraction."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "e5f6a7b8-c9d0-4e1f-2a3b-456789abcdef",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "unknown-exam",
+        "exam_stage": "board-exam",
+        "year": 2024,
+        "shift": null,
+        "paper_code": "SQP",
+        "section_name": "Section A",
+        "question_number": "5 (VI Candidates)",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Physics",
+        "chapter": null,
+        "micro_concepts": [
+          "unclassified"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "Light passes from a certain medium into air. The critical angle of the given medium is $\\theta$, which of the following expressions gives the speed of light in the given medium? Where $c$ is the speed of light in air.",
+        "has_latex": true
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\frac{1}{c \\sin\\theta}$"
+        },
+        {
+          "label": "B",
+          "text": "$\\frac{\\sin\\theta}{c}$"
+        },
+        {
+          "label": "C",
+          "text": "$c \\sin\\theta$"
+        },
+        {
+          "label": "D",
+          "text": "$c \\sin\\theta$"
+        }
+      ],
+      "answer": {
+        "is_dropped": false
+      },
+      "metadata": {
+        "difficulty": "medium",
+        "blooms_level": "apply",
+        "estimated_time_seconds": 60,
+        "marking_scheme": {
+          "positive_marks": 1,
+          "negative_marks": 0,
+          "unattempted_marks": 0,
+          "partial_marking": false,
+          "partial_marking_rule": null
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+        "s3_version_id": null,
+        "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+        "page_number": 3
+      },
+      "validation": {
+        "status": "unverified",
+        "confidence_score": 0.85,
+        "issues": [
+          "Answer key not provided in source text.",
+          "Visually Impaired candidate alternative question."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "f6a7b8c9-d0e1-4f2a-3b4c-56789abcdef0",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "unknown-exam",
+        "exam_stage": "board-exam",
+        "year": 2024,
+        "shift": null,
+        "paper_code": "SQP",
+        "section_name": "Section A",
+        "question_number": "6 (VI Candidates)",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Physics",
+        "chapter": null,
+        "micro_concepts": [
+          "unclassified"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "The phenomenon of superposition of two waves, resulting in redistribution of energy is known as……………",
+        "has_latex": false
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "diffraction"
+        },
+        {
+          "label": "B",
+          "text": "interference"
+        },
+        {
+          "label": "C",
+          "text": "reflection"
+        },
+        {
+          "label": "D",
+          "text": "refraction"
+        }
+      ],
+      "answer": {
+        "is_dropped": false
+      },
+      "metadata": {
+        "difficulty": "easy",
+        "blooms_level": "remember",
+        "estimated_time_seconds": 30,
+        "marking_scheme": {
+          "positive_marks": 1,
+          "negative_marks": 0,
+          "unattempted_marks": 0,
+          "partial_marking": false,
+          "partial_marking_rule": null
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+        "s3_version_id": null,
+        "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+        "page_number": 4
+      },
+      "validation": {
+        "status": "unverified",
+        "confidence_score": 0.85,
+        "issues": [
+          "Answer key not provided in source text."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "07a8b9c0-d1e2-4f3a-4b5c-6789abcdef01",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "unknown-exam",
+        "exam_stage": "board-exam",
+        "year": 2024,
+        "shift": null,
+        "paper_code": "SQP",
+        "section_name": "Section A",
+        "question_number": "7 (VI Candidates)",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Physics",
+        "chapter": null,
+        "micro_concepts": [
+          "unclassified"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "Which of the following transitions corresponds to the emission of the radiation of the maximum wavelength?\nI: From 4th orbit to 2nd orbit.\nII: From 2nd orbit to 1st orbit.\nIII: From 3rd orbit to 4th orbit.\nIV: From 3rd orbit to 2nd orbit.\nV: From 1st orbit to 3rd orbit.\nVI: From 2nd orbit to 3rd orbit.",
+        "has_latex": false
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "I"
+        },
+        {
+          "label": "B",
+          "text": "III"
+        },
+        {
+          "label": "C",
+          "text": "IV"
+        },
+        {
+          "label": "D",
+          "text": "VI"
+        }
+      ],
+      "answer": {
+        "is_dropped": false
+      },
+      "metadata": {
+        "difficulty": "medium",
+        "blooms_level": "understand",
+        "estimated_time_seconds": 60,
+        "marking_scheme": {
+          "positive_marks": 1,
+          "negative_marks": 0,
+          "unattempted_marks": 0,
+          "partial_marking": false,
+          "partial_marking_rule": null
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "fe31179a-8b8f-58bb-9527-ae01c69b3c2d",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/school-board/cbse-class-12/2024/physics/sqp/765c647b2266_Physics-SQP.pdf",
+        "s3_version_id": null,
+        "raw_sha256": "765c647b22665b4f33ecafcd5ebed53421ae6844fbbc534e12362e1c01c069e9",
+        "page_number": 4
+      },
+      "validation": {
+        "status": "unverified",
+        "confidence_score": 0.85,
+        "issues": [
+          "Answer key not provided in source text."
+        ]
+      }
+    }
+  ],
+  "shared_contexts": [],
+  "answer_keys": [],
+  "critic_verifications": [
+    {
+      "question_id": "a1b2c3d4-e5f6-4a5b-8c9d-0123456789ab",
+      "independent_answer": "A",
+      "extracted_answer": null,
+      "answers_match": null,
+      "deterministic_math_check_passed": null,
+      "verification_status": "requires_human_review",
+      "reasoning_summary": "The length of one turn of the coil is approximately $\\pi D$ since $D \\gg d$. For $N$ turns, the total length of the wire is $L = N \\pi D$. The cross-sectional area of the wire of diameter $d$ is $A = \\pi (d/2)^2 = \\frac{\\pi d^2}{4}$. The total resistance is $R = \\rho \\frac{L}{A} = \\rho \\frac{\\pi N D}{\\frac{\\pi d^2}{4}} = \\frac{4\\rho N D}{d^2}$, which matches Option A.",
+      "identified_issues": [
+        "No extracted answer available to compare against independent solution."
+      ],
+      "confidence_score": 1.0,
+      "requires_human_review": true,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "b2c3d4e5-f6a7-4b8c-9d0e-123456789abc",
+      "independent_answer": null,
+      "extracted_answer": null,
+      "answers_match": null,
+      "deterministic_math_check_passed": null,
+      "verification_status": "incomplete",
+      "reasoning_summary": "The question refers to a phasor diagram ('as shown in the fig'), but no diagram or image is provided. Without knowing the phase relationship between current and voltage shown in the diagram, it is impossible to uniquely identify the electrical device (resistor, inductor, or capacitor) and select the correct statement.",
+      "identified_issues": [
+        "Missing diagram referred to in the question stem ('as shown in the fig')."
+      ],
+      "confidence_score": 1.0,
+      "requires_human_review": true,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "c3d4e5f6-a7b8-4c9d-0e1f-23456789abcd",
+      "independent_answer": "D",
+      "extracted_answer": null,
+      "answers_match": null,
+      "deterministic_math_check_passed": null,
+      "verification_status": "requires_human_review",
+      "reasoning_summary": "Gamma rays have much higher frequencies than radio waves in the electromagnetic spectrum. Since energy is directly proportional to frequency (E = hf), gamma rays have much higher energy than radio waves. Therefore, the energy of radio waves is lesser than that of gamma rays, making statement D true.",
+      "identified_issues": [
+        "No extracted answer available to compare against independent solution."
+      ],
+      "confidence_score": 1.0,
+      "requires_human_review": true,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "d4e5f6a7-b8c9-4d0e-1f2a-3456789abcde",
+      "independent_answer": null,
+      "extracted_answer": null,
+      "answers_match": null,
+      "deterministic_math_check_passed": null,
+      "verification_status": "incomplete",
+      "reasoning_summary": "The question relies on visual ray diagrams ([Diagram A], [Diagram B], [Diagram C], [Diagram D]) to choose the correct path of light, but these diagrams are missing from the prompt context.",
+      "identified_issues": [
+        "Missing diagrams for all MCQ options."
+      ],
+      "confidence_score": 1.0,
+      "requires_human_review": true,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "e5f6a7b8-c9d0-4e1f-2a3b-456789abcdef",
+      "independent_answer": "C",
+      "extracted_answer": null,
+      "answers_match": null,
+      "deterministic_math_check_passed": null,
+      "verification_status": "ambiguous",
+      "reasoning_summary": "The critical angle theta for light passing from a medium into air is given by sin(theta) = 1/n, where n is the refractive index of the medium relative to air. Since n = c/v, where c is the speed of light in air and v is the speed of light in the medium, we have sin(theta) = v/c. Solving for v gives v = c * sin(theta). Options C and D are identical, both giving the correct expression.",
+      "identified_issues": [
+        "Options C and D are identical ('c \\sin\\theta')."
+      ],
+      "confidence_score": 1.0,
+      "requires_human_review": true,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "f6a7b8c9-d0e1-4f2a-3b4c-56789abcdef0",
+      "independent_answer": "B",
+      "extracted_answer": null,
+      "answers_match": null,
+      "deterministic_math_check_passed": null,
+      "verification_status": "requires_human_review",
+      "reasoning_summary": "Interference is defined as the phenomenon where two waves superimpose to form a resultant wave, leading to the redistribution of energy in the medium.",
+      "identified_issues": [
+        "No extracted answer available to compare against independent solution."
+      ],
+      "confidence_score": 1.0,
+      "requires_human_review": true,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "07a8b9c0-d1e2-4f3a-4b5c-6789abcdef01",
+      "independent_answer": "C",
+      "extracted_answer": null,
+      "answers_match": null,
+      "deterministic_math_check_passed": false,
+      "verification_status": "requires_human_review",
+      "reasoning_summary": "1. Emission occurs when an electron transitions from a higher energy level (n_i) to a lower energy level (n_f). The emission transitions among the given options are I (4 -> 2), II (2 -> 1), and IV (3 -> 2).\n2. The energy of the emitted photon is inversely proportional to its wavelength (E = hc / λ). Therefore, the maximum wavelength corresponds to the minimum energy difference (ΔE).\n3. Calculating the relative energy differences:\n   - Transition I (4 -> 2): ΔE ∝ (1/2^2 - 1/4^2) = 3/16 = 0.1875\n   - Transition II (2 -> 1): ΔE ∝ (1/1^2 - 1/2^2) = 3/4 = 0.75\n   - Transition IV (3 -> 2): ΔE ∝ (1/2^2 - 1/3^2) = 5/36 ≈ 0.1389\n4. Transition IV has the smallest energy change among emissions, giving it the maximum wavelength. Transition IV corresponds to option C.",
+      "identified_issues": [
+        "Could not deterministically evaluate expression: 1 / (1/2**2 - 1/3**2) > 1 / (1/2**2 - 1/4**2)"
+      ],
+      "confidence_score": 1.0,
+      "requires_human_review": true,
+      "attempts": 1,
+      "agent_available": true
+    }
+  ],
+  "rejected_items": [],
+  "uncertainty_flags": [
+    "Could not deterministically identify 'exam_name'.",
+    "Question numbers missing or unformatted for some items in raw text extraction.",
+    "Answer keys are not provided in the input text.",
+    "Diagram images referenced in multiple questions are missing in OCR/extracted text.",
+    "Q2: Answer key not provided in source text.",
+    "Q2: Question number was missing or ambiguous in raw source; inferred as 2 based on sequence.",
+    "Q3: Answer key not provided in source text.",
+    "Q3: Diagram image referenced in stem is missing from text extraction.",
+    "Q4: Answer key not provided in source text.",
+    "Q5: Answer key not provided in source text.",
+    "Q5: Option ray diagram images are missing from raw extraction.",
+    "Q5 (VI Candidates): Answer key not provided in source text.",
+    "Q5 (VI Candidates): Visually Impaired candidate alternative question.",
+    "Q6 (VI Candidates): Answer key not provided in source text.",
+    "Q7 (VI Candidates): Answer key not provided in source text."
+  ],
+  "extraction_mode": "gemini_transformer",
+  "status": "success",
+  "warnings": [],
+  "errors": []
+}

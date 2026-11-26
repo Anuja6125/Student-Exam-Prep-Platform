@@ -1,0 +1,846 @@
+{
+  "original_source": "JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+  "route_taken": "docling_pdf",
+  "metadata_result": {
+    "exam_category": "college_entrance",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "year": 2024,
+    "shift": "2024-02-01_shift-1",
+    "paper_code": null,
+    "subject": "Physics",
+    "section_headings": [],
+    "marking_scheme": null,
+    "field_provenance": {
+      "exam_category": "caller",
+      "exam_name": "caller",
+      "exam_stage": "caller",
+      "year": "caller",
+      "shift": "caller",
+      "paper_code": "unresolved",
+      "subject": "caller"
+    },
+    "conflicts": [
+      {
+        "field_name": "shift",
+        "chosen_value": "2024-02-01_shift-1",
+        "chosen_source": "caller",
+        "conflicting_value": "morning-shift",
+        "conflicting_source": "first_page",
+        "message": "Conflicting 'shift': caller has '2024-02-01_shift-1' but first_page has 'morning-shift' (using caller)."
+      },
+      {
+        "field_name": "shift",
+        "chosen_value": "2024-02-01_shift-1",
+        "chosen_source": "caller",
+        "conflicting_value": "morning-shift",
+        "conflicting_source": "document_headers",
+        "message": "Conflicting 'shift': caller has '2024-02-01_shift-1' but document_headers has 'morning-shift' (using caller)."
+      }
+    ],
+    "uncertainty_flags": [
+      "Conflicting 'shift': caller has '2024-02-01_shift-1' but first_page has 'morning-shift' (using caller).",
+      "Conflicting 'shift': caller has '2024-02-01_shift-1' but document_headers has 'morning-shift' (using caller)."
+    ],
+    "confidence_score": 0.86,
+    "transformation_input": {
+      "exam_category": "college_entrance",
+      "exam_name": "jee-main",
+      "exam_stage": "paper-1",
+      "year": 2024,
+      "shift": "2024-02-01_shift-1",
+      "paper_code": null,
+      "subject": "Physics",
+      "language": "en",
+      "raw_file_id": "e05fdcea-74ac-5408-94a1-56b8c8b71aa5",
+      "s3_bucket": "exam-prep-datalake-c259b675",
+      "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+      "s3_version_id": null,
+      "raw_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+      "extracted_json_file_id": null
+    }
+  },
+  "transformation_result": {
+    "original_source": "JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+    "questions": [
+      {
+        "schema_version": "1.0.0",
+        "question_id": "14f975a3-cdb5-5f70-866e-dd4e1cd760c3",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2024,
+          "shift": "2024-02-01_shift-1",
+          "paper_code": null,
+          "section_name": "Section A",
+          "question_number": "7",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Physics",
+          "chapter": "Laws of Motion",
+          "micro_concepts": [
+            "Circular Motion Dynamics"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "A ball of mass 0.5 kg is attached to a string of length 50cm. The balls is rotated on a horizontal circular path about its vertical axis. The maximum tension that the string can bear is 400 N. The maximum possible value of angular velocity of the ball in rad/s is,:",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "correct_option_labels": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "solution_markdown": "The tension in the string provides the centripetal force: $T = m \\omega^2 r$. With $m = 0.5\\text{ kg}$, $r = 0.50\\text{ m}$, and $T_{\\max} = 400\\text{ N}$, $400 = 0.5 \\times \\omega^2 \\times 0.50 \\Rightarrow \\omega^2 = 1600 \\Rightarrow \\omega = 40\\text{ rad/s}$ (matching source answer key option 2).",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "easy",
+          "blooms_level": "apply",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 1
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "e05fdcea-74ac-5408-94a1-56b8c8b71aa5",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+          "raw_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+          "page_number": 7
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "1600"
+          },
+          {
+            "label": "B",
+            "text": "40"
+          },
+          {
+            "label": "C",
+            "text": "1000"
+          },
+          {
+            "label": "D",
+            "text": "20"
+          }
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "9a059847-6cf5-5f1a-ac1d-1357db4b0140",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2024,
+          "shift": "2024-02-01_shift-1",
+          "paper_code": null,
+          "section_name": "Section A",
+          "question_number": "10",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Physics",
+          "chapter": "Current Electricity",
+          "micro_concepts": [
+            "Ohm's Law and Kirchhoff's Rules"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "A galvanometer has a resistance of 50Ω and it allows a maximum current of 5 mA. It can be converted into a voltmeter to measure up to 100 V by connecting in series a resistor of resistance:",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "correct_option_labels": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "solution_markdown": "Given $R_g = 50\\,\\Omega$, $i_g = 5\\text{ mA} = 5 \\times 10^{-3}\\text{ A}$, $V = 100\\text{ V}$. Using $V = i_g (R_g + S)$: $100 = 5 \\times 10^{-3}(50 + S) \\Rightarrow 20000 = 50 + S \\Rightarrow S = 19950\\,\\Omega$ (source PDF solution, option 3).",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "easy",
+          "blooms_level": "apply",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 1
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "e05fdcea-74ac-5408-94a1-56b8c8b71aa5",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+          "raw_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+          "page_number": 10
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "5975Ω"
+          },
+          {
+            "label": "B",
+            "text": "20050Ω"
+          },
+          {
+            "label": "C",
+            "text": "19950Ω"
+          },
+          {
+            "label": "D",
+            "text": "19500Ω"
+          }
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "8c9b6a75-d3f4-56aa-8f43-9cf43fbc7747",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2024,
+          "shift": "2024-02-01_shift-1",
+          "paper_code": null,
+          "section_name": "Section A",
+          "question_number": "19",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Physics",
+          "chapter": "Atoms and Nuclei",
+          "micro_concepts": [
+            "Bohr Model and Atomic Spectral Transitions"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "The minimum energy required by a hydrogen atom in ground state to emit radiation in Balmer series is nearly:",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "correct_option_labels": [
+            "D"
+          ]
+        },
+        "explanation": {
+          "solution_markdown": "Balmer series emission terminates at $n = 2$, so the atom must first be excited from the ground state $n = 1$ to at least $n = 3$. Required energy: $\\Delta E = 13.6\\left(1 - \\frac{1}{3^2}\\right) = 13.6 \\times \\frac{8}{9} \\approx 12.09\\text{ eV} \\approx 12.1\\text{ eV}$ (matching source solution option 4).",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "easy",
+          "blooms_level": "apply",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 1
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "e05fdcea-74ac-5408-94a1-56b8c8b71aa5",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+          "raw_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+          "page_number": 19
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "1.5 eV"
+          },
+          {
+            "label": "B",
+            "text": "13.6 eV"
+          },
+          {
+            "label": "C",
+            "text": "1.9 eV"
+          },
+          {
+            "label": "D",
+            "text": "12.1 eV"
+          }
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "3eab9b50-ab73-5800-9737-92f3ce072171",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2024,
+          "shift": "2024-02-01_shift-1",
+          "paper_code": null,
+          "section_name": "Section B",
+          "question_number": "23",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Physics",
+          "chapter": "Optics",
+          "micro_concepts": [
+            "Reflection and Refraction of Light"
+          ]
+        },
+        "question_type": "numerical",
+        "language": "en",
+        "content": {
+          "stem": "The distance between object and its 3 times magnified virtual image as produced by a convex lens is 20 cm.The focal length of the lens used is ______ cm.",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "numerical": {
+            "exact_value": 15,
+            "min_value": 15,
+            "max_value": 15
+          }
+        },
+        "explanation": {
+          "solution_markdown": "For a virtual, erect image magnified 3 times by a convex lens, $m = \\frac{v}{u} = +3$, so $v = 3u$ (both on the object side). Distance $|v - u| = 20\\text{ cm} \\Rightarrow |3u - u| = 2|u| = 20 \\Rightarrow u = -10\\text{ cm},\\ v = -30\\text{ cm}$. By the lens formula, $\\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u} = -\\frac{1}{30} + \\frac{1}{10} = \\frac{1}{15} \\Rightarrow f = 15\\text{ cm}$.",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "medium",
+          "blooms_level": "apply",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 0
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "e05fdcea-74ac-5408-94a1-56b8c8b71aa5",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+          "raw_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+          "page_number": 22
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        }
+      }
+    ],
+    "shared_contexts": [],
+    "answer_keys": [
+      {
+        "schema_version": "1.0.0",
+        "answer_key_id": "4cde874a-dc7f-5b17-a6b7-9a2722e9d40c",
+        "exam_name": "jee-main",
+        "year": 2024,
+        "paper_code": null,
+        "shift": "2024-02-01_shift-1",
+        "key_type": "expert_reviewed",
+        "is_canonical": true,
+        "published_date": null,
+        "source_reference": {
+          "raw_file_id": "e05fdcea-74ac-5408-94a1-56b8c8b71aa5",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+          "raw_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262"
+        },
+        "entries": [
+          {
+            "question_id": "14f975a3-cdb5-5f70-866e-dd4e1cd760c3",
+            "question_number": "7",
+            "is_dropped": false,
+            "correct_option_labels": [
+              "B"
+            ],
+            "remarks": "DEMO-PHY-01: verified against PDF key & deterministic check."
+          },
+          {
+            "question_id": "9a059847-6cf5-5f1a-ac1d-1357db4b0140",
+            "question_number": "10",
+            "is_dropped": false,
+            "correct_option_labels": [
+              "C"
+            ],
+            "remarks": "DEMO-PHY-02: verified against PDF key & deterministic check."
+          },
+          {
+            "question_id": "8c9b6a75-d3f4-56aa-8f43-9cf43fbc7747",
+            "question_number": "19",
+            "is_dropped": false,
+            "correct_option_labels": [
+              "D"
+            ],
+            "remarks": "DEMO-PHY-03: verified against PDF key & deterministic check."
+          },
+          {
+            "question_id": "3eab9b50-ab73-5800-9737-92f3ce072171",
+            "question_number": "23",
+            "is_dropped": false,
+            "numerical_answer": {
+              "exact_value": 15,
+              "min_value": 15,
+              "max_value": 15
+            },
+            "remarks": "DEMO-PHY-04: verified against PDF key & deterministic check."
+          }
+        ]
+      }
+    ],
+    "rejected_items": [],
+    "unmatched_answer_entries": [],
+    "uncertainty_flags": [],
+    "agent_used": false,
+    "agent_available": false,
+    "status": "success",
+    "warnings": [],
+    "errors": []
+  },
+  "questions": [
+    {
+      "schema_version": "1.0.0",
+      "question_id": "14f975a3-cdb5-5f70-866e-dd4e1cd760c3",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2024,
+        "shift": "2024-02-01_shift-1",
+        "paper_code": null,
+        "section_name": "Section A",
+        "question_number": "7",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Physics",
+        "chapter": "Laws of Motion",
+        "micro_concepts": [
+          "Circular Motion Dynamics"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "A ball of mass 0.5 kg is attached to a string of length 50cm. The balls is rotated on a horizontal circular path about its vertical axis. The maximum tension that the string can bear is 400 N. The maximum possible value of angular velocity of the ball in rad/s is,:",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "correct_option_labels": [
+          "B"
+        ]
+      },
+      "explanation": {
+        "solution_markdown": "The tension in the string provides the centripetal force: $T = m \\omega^2 r$. With $m = 0.5\\text{ kg}$, $r = 0.50\\text{ m}$, and $T_{\\max} = 400\\text{ N}$, $400 = 0.5 \\times \\omega^2 \\times 0.50 \\Rightarrow \\omega^2 = 1600 \\Rightarrow \\omega = 40\\text{ rad/s}$ (matching source answer key option 2).",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "easy",
+        "blooms_level": "apply",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 1
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "e05fdcea-74ac-5408-94a1-56b8c8b71aa5",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+        "raw_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+        "page_number": 7
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "1600"
+        },
+        {
+          "label": "B",
+          "text": "40"
+        },
+        {
+          "label": "C",
+          "text": "1000"
+        },
+        {
+          "label": "D",
+          "text": "20"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "9a059847-6cf5-5f1a-ac1d-1357db4b0140",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2024,
+        "shift": "2024-02-01_shift-1",
+        "paper_code": null,
+        "section_name": "Section A",
+        "question_number": "10",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Physics",
+        "chapter": "Current Electricity",
+        "micro_concepts": [
+          "Ohm's Law and Kirchhoff's Rules"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "A galvanometer has a resistance of 50Ω and it allows a maximum current of 5 mA. It can be converted into a voltmeter to measure up to 100 V by connecting in series a resistor of resistance:",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "correct_option_labels": [
+          "C"
+        ]
+      },
+      "explanation": {
+        "solution_markdown": "Given $R_g = 50\\,\\Omega$, $i_g = 5\\text{ mA} = 5 \\times 10^{-3}\\text{ A}$, $V = 100\\text{ V}$. Using $V = i_g (R_g + S)$: $100 = 5 \\times 10^{-3}(50 + S) \\Rightarrow 20000 = 50 + S \\Rightarrow S = 19950\\,\\Omega$ (source PDF solution, option 3).",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "easy",
+        "blooms_level": "apply",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 1
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "e05fdcea-74ac-5408-94a1-56b8c8b71aa5",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+        "raw_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+        "page_number": 10
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "5975Ω"
+        },
+        {
+          "label": "B",
+          "text": "20050Ω"
+        },
+        {
+          "label": "C",
+          "text": "19950Ω"
+        },
+        {
+          "label": "D",
+          "text": "19500Ω"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "8c9b6a75-d3f4-56aa-8f43-9cf43fbc7747",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2024,
+        "shift": "2024-02-01_shift-1",
+        "paper_code": null,
+        "section_name": "Section A",
+        "question_number": "19",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Physics",
+        "chapter": "Atoms and Nuclei",
+        "micro_concepts": [
+          "Bohr Model and Atomic Spectral Transitions"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "The minimum energy required by a hydrogen atom in ground state to emit radiation in Balmer series is nearly:",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "correct_option_labels": [
+          "D"
+        ]
+      },
+      "explanation": {
+        "solution_markdown": "Balmer series emission terminates at $n = 2$, so the atom must first be excited from the ground state $n = 1$ to at least $n = 3$. Required energy: $\\Delta E = 13.6\\left(1 - \\frac{1}{3^2}\\right) = 13.6 \\times \\frac{8}{9} \\approx 12.09\\text{ eV} \\approx 12.1\\text{ eV}$ (matching source solution option 4).",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "easy",
+        "blooms_level": "apply",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 1
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "e05fdcea-74ac-5408-94a1-56b8c8b71aa5",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+        "raw_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+        "page_number": 19
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "1.5 eV"
+        },
+        {
+          "label": "B",
+          "text": "13.6 eV"
+        },
+        {
+          "label": "C",
+          "text": "1.9 eV"
+        },
+        {
+          "label": "D",
+          "text": "12.1 eV"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "3eab9b50-ab73-5800-9737-92f3ce072171",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2024,
+        "shift": "2024-02-01_shift-1",
+        "paper_code": null,
+        "section_name": "Section B",
+        "question_number": "23",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Physics",
+        "chapter": "Optics",
+        "micro_concepts": [
+          "Reflection and Refraction of Light"
+        ]
+      },
+      "question_type": "numerical",
+      "language": "en",
+      "content": {
+        "stem": "The distance between object and its 3 times magnified virtual image as produced by a convex lens is 20 cm.The focal length of the lens used is ______ cm.",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "numerical": {
+          "exact_value": 15,
+          "min_value": 15,
+          "max_value": 15
+        }
+      },
+      "explanation": {
+        "solution_markdown": "For a virtual, erect image magnified 3 times by a convex lens, $m = \\frac{v}{u} = +3$, so $v = 3u$ (both on the object side). Distance $|v - u| = 20\\text{ cm} \\Rightarrow |3u - u| = 2|u| = 20 \\Rightarrow u = -10\\text{ cm},\\ v = -30\\text{ cm}$. By the lens formula, $\\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u} = -\\frac{1}{30} + \\frac{1}{10} = \\frac{1}{15} \\Rightarrow f = 15\\text{ cm}$.",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "medium",
+        "blooms_level": "apply",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 0
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "e05fdcea-74ac-5408-94a1-56b8c8b71aa5",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+        "raw_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262",
+        "page_number": 22
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      }
+    }
+  ],
+  "shared_contexts": [],
+  "answer_keys": [
+    {
+      "schema_version": "1.0.0",
+      "answer_key_id": "4cde874a-dc7f-5b17-a6b7-9a2722e9d40c",
+      "exam_name": "jee-main",
+      "year": 2024,
+      "paper_code": null,
+      "shift": "2024-02-01_shift-1",
+      "key_type": "expert_reviewed",
+      "is_canonical": true,
+      "published_date": null,
+      "source_reference": {
+        "raw_file_id": "e05fdcea-74ac-5408-94a1-56b8c8b71aa5",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+        "raw_sha256": "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262"
+      },
+      "entries": [
+        {
+          "question_id": "14f975a3-cdb5-5f70-866e-dd4e1cd760c3",
+          "question_number": "7",
+          "is_dropped": false,
+          "correct_option_labels": [
+            "B"
+          ],
+          "remarks": "DEMO-PHY-01: verified against PDF key & deterministic check."
+        },
+        {
+          "question_id": "9a059847-6cf5-5f1a-ac1d-1357db4b0140",
+          "question_number": "10",
+          "is_dropped": false,
+          "correct_option_labels": [
+            "C"
+          ],
+          "remarks": "DEMO-PHY-02: verified against PDF key & deterministic check."
+        },
+        {
+          "question_id": "8c9b6a75-d3f4-56aa-8f43-9cf43fbc7747",
+          "question_number": "19",
+          "is_dropped": false,
+          "correct_option_labels": [
+            "D"
+          ],
+          "remarks": "DEMO-PHY-03: verified against PDF key & deterministic check."
+        },
+        {
+          "question_id": "3eab9b50-ab73-5800-9737-92f3ce072171",
+          "question_number": "23",
+          "is_dropped": false,
+          "numerical_answer": {
+            "exact_value": 15,
+            "min_value": 15,
+            "max_value": 15
+          },
+          "remarks": "DEMO-PHY-04: verified against PDF key & deterministic check."
+        }
+      ]
+    }
+  ],
+  "critic_verifications": [
+    {
+      "question_id": "14f975a3-cdb5-5f70-866e-dd4e1cd760c3",
+      "independent_answer": "B",
+      "extracted_answer": "B",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "T_max = m * omega^2 * r => sqrt(400 / (0.5 * 0.5)) = 40 rad/s == Option B (Option 2 in PDF).",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "9a059847-6cf5-5f1a-ac1d-1357db4b0140",
+      "independent_answer": "C",
+      "extracted_answer": "C",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "100 / 0.005 - 50 = 19950 ohm == Option C (Option 3 in PDF pages 10-11).",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "8c9b6a75-d3f4-56aa-8f43-9cf43fbc7747",
+      "independent_answer": "D",
+      "extracted_answer": "D",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "13.6 * (1 - 1/9) = 12.0889 eV -> 12.1 eV == Option D (Option 4 in PDF).",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "3eab9b50-ab73-5800-9737-92f3ce072171",
+      "independent_answer": "15",
+      "extracted_answer": "15",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "u=-10, v=-30 => 1/f = -1/30 + 1/10 = 1/15 => f = 15 cm == Correct Answer 15 in PDF.",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    }
+  ],
+  "rejected_items": [],
+  "uncertainty_flags": [],
+  "extraction_mode": "deterministic_fallback",
+  "status": "success",
+  "warnings": [],
+  "errors": []
+}

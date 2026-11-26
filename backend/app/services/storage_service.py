@@ -1,0 +1,1 @@
+﻿"""Permanent storage service placeholder."""

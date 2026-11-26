@@ -1,0 +1,736 @@
+"""MVP Mock Test Engine with strict eligibility gating, temporary sessions, and grading."""
+
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+import math
+import threading
+from typing import Any
+import uuid
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.models.exam_data import (
+    AnswerKey,
+    AnswerKeyEntry,
+    Chapter,
+    PaperQuestion,
+    PaperSection,
+    Question,
+    QuestionExplanation,
+    QuestionOption,
+    SharedContext,
+    Subject,
+)
+from app.schemas.mock_test import (
+    ChapterAvailabilityItem,
+    MockTestAvailabilityResponse,
+    MockTestGenerateRequest,
+    MockTestOptionPublic,
+    MockTestQuestionPublic,
+    MockTestResultResponse,
+    MockTestSessionResponse,
+    MockTestSharedContextPublic,
+    MockTestSubmitRequest,
+    QuestionResultFeedback,
+    SubjectAvailabilityItem,
+)
+
+SUPPORTED_MCQ_TYPES = {
+    "mcq_single",
+    "mcq_multiple",
+    "assertion_reason",
+    "match_following",
+    "multi_statement",
+}
+SUPPORTED_MOCK_TEST_TYPES = SUPPORTED_MCQ_TYPES | {"numerical"}
+ELIGIBLE_VALIDATION_STATUSES = {"verified", "human_reviewed"}
+NUMERICAL_EXACT_TOLERANCE = 1e-4
+
+
+@dataclass(frozen=True)
+class ValidatedAnswerSpec:
+    """Server-only validated answer key extracted from verified DB records."""
+
+    kind: str  # "mcq" | "numerical"
+    correct_labels: tuple[str, ...] = ()
+    exact_value: float | None = None
+    min_value: float | None = None
+    max_value: float | None = None
+    display_answer: str = ""
+
+
+@dataclass(frozen=True)
+class StoredTestQuestion:
+    """Immutable snapshot of an eligible test item stored server-side during a session."""
+
+    question_id: uuid.UUID
+    question_number: int
+    question_type: str
+    subject: str
+    chapter: str | None
+    stem_markdown: str
+    has_latex: bool
+    format_data: dict[str, Any]
+    shared_context: MockTestSharedContextPublic | None
+    positive_marks: float
+    negative_marks: float
+    options: tuple[MockTestOptionPublic, ...]
+    answer_spec: ValidatedAnswerSpec
+    explanation_markdown: str | None
+    explanation_provenance: str | None
+
+
+@dataclass
+class MockTestSessionState:
+    """Temporary in-memory mock test session and immutable submission result."""
+
+    test_id: uuid.UUID
+    subject: str
+    chapter: str | None
+    requested_question_count: int
+    duration_seconds: int
+    started_at: datetime
+    notice: str | None
+    questions: tuple[StoredTestQuestion, ...]
+    submitted_at: datetime | None = None
+    result: MockTestResultResponse | None = None
+
+
+class MockTestError(Exception):
+    """Domain error mapped cleanly to HTTP responses by the API router."""
+
+    def __init__(self, status_code: int, message: str) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.message = message
+
+
+def _format_num(val: float) -> str:
+    return str(int(val)) if float(val).is_integer() else f"{val:g}"
+
+
+def _resolve_marks(
+    pq: PaperQuestion | None,
+    section: PaperSection | None,
+    question_type: str,
+) -> tuple[float, float]:
+    if pq is not None and pq.positive_marks_override is not None:
+        pos = float(pq.positive_marks_override)
+    elif section is not None and section.positive_marks is not None:
+        pos = float(section.positive_marks)
+    else:
+        pos = 4.0
+
+    if pq is not None and pq.negative_marks_override is not None:
+        neg = float(pq.negative_marks_override)
+    elif section is not None and section.negative_marks is not None:
+        neg = float(section.negative_marks)
+    else:
+        neg = 0.0 if question_type == "numerical" else 1.0
+
+    return pos, max(0.0, neg)
+
+
+def _extract_validated_answer(
+    q: Question,
+    options: list[QuestionOption],
+    ak_entry: AnswerKeyEntry | None,
+) -> tuple[ValidatedAnswerSpec | None, str | None]:
+    """Extract a validated answer specification or return a rejection reason."""
+    q_type = (q.question_type or "").strip().lower()
+    if q_type not in SUPPORTED_MOCK_TEST_TYPES:
+        return None, f"unsupported_question_type:{q_type or 'unknown'}"
+
+    payload = q.answer_payload if isinstance(q.answer_payload, dict) else {}
+    if payload.get("is_dropped") or (ak_entry is not None and ak_entry.is_dropped):
+        return None, "dropped_question"
+
+    if q_type in SUPPORTED_MCQ_TYPES:
+        if len(options) < 2:
+            return None, "incomplete_options"
+        labels_seen: set[str] = set()
+        for opt in options:
+            lbl = (opt.option_label or "").strip().upper()
+            txt = (opt.option_text or "").strip()
+            if not lbl or not txt or lbl in labels_seen:
+                return None, "incomplete_or_duplicate_options"
+            labels_seen.add(lbl)
+
+        # Precedence: canonical AnswerKeyEntry -> QuestionOption.is_correct -> answer_payload
+        raw_labels: list[str] = []
+        if ak_entry is not None and ak_entry.correct_option_labels:
+            raw_labels = [
+                str(x).strip().upper() for x in ak_entry.correct_option_labels if str(x).strip()
+            ]
+        elif any(opt.is_correct for opt in options):
+            raw_labels = [
+                opt.option_label.strip().upper() for opt in options if opt.is_correct
+            ]
+        elif isinstance(payload.get("correct_option_labels"), list):
+            raw_labels = [
+                str(x).strip().upper()
+                for x in payload["correct_option_labels"]
+                if str(x).strip()
+            ]
+
+        unique_labels = tuple(dict.fromkeys(raw_labels))
+        if not unique_labels:
+            return None, "missing_validated_answer"
+        if any(lbl not in labels_seen for lbl in unique_labels):
+            return None, "answer_label_not_in_options"
+        if q_type != "mcq_multiple" and len(unique_labels) != 1:
+            return None, "ambiguous_single_choice_answer"
+
+        return (
+            ValidatedAnswerSpec(
+                kind="mcq",
+                correct_labels=unique_labels,
+                display_answer=", ".join(unique_labels),
+            ),
+            None,
+        )
+
+    # Numerical type validation
+    num_obj = None
+    if ak_entry is not None and isinstance(ak_entry.numerical_answer, dict):
+        num_obj = ak_entry.numerical_answer
+    elif isinstance(payload.get("numerical"), dict):
+        num_obj = payload["numerical"]
+
+    if not isinstance(num_obj, dict):
+        return None, "missing_validated_answer"
+
+    raw_exact = num_obj.get("exact_value")
+    raw_min = num_obj.get("min_value")
+    raw_max = num_obj.get("max_value")
+
+    try:
+        exact_val = float(raw_exact) if raw_exact is not None else None
+        min_val = float(raw_min) if raw_min is not None else None
+        max_val = float(raw_max) if raw_max is not None else None
+    except (TypeError, ValueError):
+        return None, "invalid_numerical_answer"
+
+    if min_val is not None and max_val is not None:
+        if min_val > max_val or not (math.isfinite(min_val) and math.isfinite(max_val)):
+            return None, "invalid_numerical_range"
+        disp = (
+            _format_num(min_val)
+            if math.isclose(min_val, max_val, abs_tol=1e-9)
+            else f"{_format_num(min_val)} to {_format_num(max_val)}"
+        )
+        return (
+            ValidatedAnswerSpec(
+                kind="numerical",
+                exact_value=exact_val if exact_val is not None else min_val,
+                min_value=min_val,
+                max_value=max_val,
+                display_answer=disp,
+            ),
+            None,
+        )
+
+    if exact_val is not None and math.isfinite(exact_val):
+        return (
+            ValidatedAnswerSpec(
+                kind="numerical",
+                exact_value=exact_val,
+                display_answer=_format_num(exact_val),
+            ),
+            None,
+        )
+
+    return None, "missing_validated_answer"
+
+
+def check_question_eligibility(
+    q: Question,
+    options: list[QuestionOption],
+    ak_entry: AnswerKeyEntry | None,
+) -> tuple[ValidatedAnswerSpec | None, str | None]:
+    """Strictly verify whether a DB question is safe for automated Mock Test grading."""
+    if not (q.stem_markdown and q.stem_markdown.strip()):
+        return None, "incomplete_stem"
+
+    status = (q.validation_status or "").strip().lower()
+    if status not in ELIGIBLE_VALIDATION_STATUSES:
+        return None, "unverified_or_review_status"
+
+    # Reject unresolved Critic/review blocks unless human-reviewed cleared it
+    if status != "human_reviewed":
+        for issue in q.validation_issues or []:
+            if isinstance(issue, dict) and isinstance(issue.get("critic_verification"), dict):
+                cv = issue["critic_verification"]
+                if cv.get("requires_human_review") is True or (
+                    cv.get("verification_status") not in (None, "verified")
+                ):
+                    return None, "unresolved_critic_review"
+
+    return _extract_validated_answer(q, options, ak_entry)
+
+
+def evaluate_response(
+    spec: ValidatedAnswerSpec,
+    pos_marks: float,
+    neg_marks: float,
+    resp_labels: list[str] | None,
+    resp_num: float | None,
+) -> tuple[str, str | None, float]:
+    """Grade one student response against a validated answer specification."""
+    if spec.kind == "mcq":
+        cleaned = tuple(
+            dict.fromkeys(str(lbl).strip().upper() for lbl in (resp_labels or []) if str(lbl).strip())
+        )
+        if not cleaned:
+            return "unanswered", None, 0.0
+        display_resp = ", ".join(cleaned)
+        if set(cleaned) == set(spec.correct_labels):
+            return "correct", display_resp, pos_marks
+        return "incorrect", display_resp, -neg_marks
+
+    # Numerical evaluation
+    if resp_num is None or not math.isfinite(resp_num):
+        return "unanswered", None, 0.0
+
+    display_resp = _format_num(resp_num)
+    if spec.min_value is not None and spec.max_value is not None:
+        is_right = (spec.min_value - 1e-9) <= resp_num <= (spec.max_value + 1e-9)
+    elif spec.exact_value is not None:
+        is_right = abs(resp_num - spec.exact_value) <= NUMERICAL_EXACT_TOLERANCE
+    else:
+        is_right = False
+
+    if is_right:
+        return "correct", display_resp, pos_marks
+    return "incorrect", display_resp, -neg_marks
+
+
+class InMemoryMockTestStore:
+    """Thread-safe temporary session store avoiding unapproved Supabase schema migrations."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._sessions: dict[uuid.UUID, MockTestSessionState] = {}
+
+    def save(self, state: MockTestSessionState) -> None:
+        with self._lock:
+            self._sessions[state.test_id] = state
+
+    def get(self, test_id: uuid.UUID) -> MockTestSessionState | None:
+        with self._lock:
+            return self._sessions.get(test_id)
+
+
+@dataclass
+class _LoadedQuestionRow:
+    question: Question
+    subject_name: str
+    chapter_name: str | None
+    options: list[QuestionOption]
+    ak_entry: AnswerKeyEntry | None
+    explanation: QuestionExplanation | None
+    shared_context: SharedContext | None
+    positive_marks: float
+    negative_marks: float
+    answer_spec: ValidatedAnswerSpec | None
+    ineligible_reason: str | None
+
+
+class MockTestService:
+    """Generates and grades mock tests strictly from verified, answer-keyed Supabase questions."""
+
+    def __init__(self, store: InMemoryMockTestStore | None = None) -> None:
+        self.store = store or InMemoryMockTestStore()
+
+    def _load_evaluated_questions(
+        self,
+        session: Session,
+        subject: str | None = None,
+        chapter: str | None = None,
+    ) -> list[_LoadedQuestionRow]:
+        stmt = (
+            select(Question, Subject.name, Chapter.name, SharedContext)
+            .join(Subject, Subject.subject_id == Question.subject_id)
+            .outerjoin(Chapter, Chapter.chapter_id == Question.chapter_id)
+            .outerjoin(SharedContext, SharedContext.context_id == Question.context_id)
+            .order_by(Question.created_at.asc(), Question.question_id.asc())
+        )
+        if subject:
+            stmt = stmt.where(func.lower(Subject.name) == subject.strip().casefold())
+        if chapter:
+            stmt = stmt.where(func.lower(Chapter.name) == chapter.strip().casefold())
+
+        q_rows = session.execute(stmt).all()
+        if not q_rows:
+            return []
+
+        qids = [q.question_id for q, _, _, _ in q_rows]
+
+        opts_by_qid: dict[uuid.UUID, list[QuestionOption]] = {qid: [] for qid in qids}
+        for opt in (
+            session.execute(
+                select(QuestionOption)
+                .where(QuestionOption.question_id.in_(qids))
+                .order_by(QuestionOption.display_order.asc(), QuestionOption.option_label.asc())
+            )
+            .scalars()
+            .all()
+        ):
+            opts_by_qid.setdefault(opt.question_id, []).append(opt)
+
+        ak_by_qid: dict[uuid.UUID, AnswerKeyEntry] = {}
+        for ak_entry, _canon in session.execute(
+            select(AnswerKeyEntry, AnswerKey.is_canonical)
+            .join(AnswerKey, AnswerKey.answer_key_id == AnswerKeyEntry.answer_key_id)
+            .where(AnswerKeyEntry.question_id.in_(qids))
+            .order_by(AnswerKey.is_canonical.desc(), AnswerKey.created_at.desc())
+        ).all():
+            ak_by_qid.setdefault(ak_entry.question_id, ak_entry)
+
+        exp_by_qid: dict[uuid.UUID, QuestionExplanation] = {}
+        for exp in (
+            session.execute(
+                select(QuestionExplanation)
+                .where(QuestionExplanation.question_id.in_(qids))
+                .order_by(QuestionExplanation.is_primary.desc(), QuestionExplanation.created_at.asc())
+            )
+            .scalars()
+            .all()
+        ):
+            exp_by_qid.setdefault(exp.question_id, exp)
+
+        pq_by_qid: dict[uuid.UUID, tuple[PaperQuestion, PaperSection | None]] = {}
+        for pq, sec in session.execute(
+            select(PaperQuestion, PaperSection)
+            .outerjoin(PaperSection, PaperSection.section_id == PaperQuestion.section_id)
+            .where(PaperQuestion.question_id.in_(qids))
+        ).all():
+            pq_by_qid.setdefault(pq.question_id, (pq, sec))
+
+        results: list[_LoadedQuestionRow] = []
+        for q, subj_name, chap_name, ctx in q_rows:
+            opts = opts_by_qid.get(q.question_id, [])
+            ak = ak_by_qid.get(q.question_id)
+            exp = exp_by_qid.get(q.question_id)
+            pq_sec = pq_by_qid.get(q.question_id)
+            pos, neg = _resolve_marks(
+                pq_sec[0] if pq_sec else None,
+                pq_sec[1] if pq_sec else None,
+                (q.question_type or "").strip().lower(),
+            )
+            spec, reason = check_question_eligibility(q, opts, ak)
+            results.append(
+                _LoadedQuestionRow(
+                    question=q,
+                    subject_name=subj_name,
+                    chapter_name=chap_name,
+                    options=opts,
+                    ak_entry=ak,
+                    explanation=exp,
+                    shared_context=ctx,
+                    positive_marks=pos,
+                    negative_marks=neg,
+                    answer_spec=spec,
+                    ineligible_reason=reason,
+                )
+            )
+        return results
+
+    def get_availability(self, session: Session) -> MockTestAvailabilityResponse:
+        """Inspect DB questions and report strictly verified, answer-keyed counts."""
+        all_rows = self._load_evaluated_questions(session)
+        db_subjects = session.execute(select(Subject.name).order_by(Subject.name.asc())).scalars().all()
+
+        reason_counts: Counter[str] = Counter()
+        subj_map: dict[str, dict[str, Any]] = {
+            name: {"total": 0, "eligible": 0, "chapters": {}} for name in db_subjects
+        }
+
+        eligible_total = 0
+        for row in all_rows:
+            s_entry = subj_map.setdefault(
+                row.subject_name, {"total": 0, "eligible": 0, "chapters": {}}
+            )
+            s_entry["total"] += 1
+            chap_label = row.chapter_name or "Unassigned"
+            c_entry = s_entry["chapters"].setdefault(chap_label, {"total": 0, "eligible": 0})
+            c_entry["total"] += 1
+
+            if row.answer_spec is not None:
+                eligible_total += 1
+                s_entry["eligible"] += 1
+                c_entry["eligible"] += 1
+            elif row.ineligible_reason:
+                reason_counts[row.ineligible_reason] += 1
+
+        subjects_out: list[SubjectAvailabilityItem] = []
+        for s_name, s_data in subj_map.items():
+            chaps = [
+                ChapterAvailabilityItem(
+                    chapter=c_name,
+                    eligible_questions=c_vals["eligible"],
+                    total_questions=c_vals["total"],
+                )
+                for c_name, c_vals in sorted(
+                    s_data["chapters"].items(), key=lambda kv: (-kv[1]["eligible"], kv[0].casefold())
+                )
+            ]
+            subjects_out.append(
+                SubjectAvailabilityItem(
+                    subject=s_name,
+                    eligible_questions=s_data["eligible"],
+                    total_questions=s_data["total"],
+                    chapters=chaps,
+                )
+            )
+        subjects_out.sort(key=lambda s: (-s.eligible_questions, -s.total_questions, s.subject.casefold()))
+
+        total_in_db = len(all_rows)
+        ineligible_total = total_in_db - eligible_total
+        if total_in_db == 0:
+            msg = "No questions found in database."
+        elif eligible_total == 0:
+            msg = (
+                f"No verified questions with validated answer keys are currently eligible for mock tests "
+                f"({ineligible_total} unverified or unkeyed question(s) safely excluded)."
+            )
+        else:
+            msg = (
+                f"{eligible_total} verified, answer-keyed question(s) ready for mock tests "
+                f"({ineligible_total} ineligible question(s) excluded)."
+            )
+
+        return MockTestAvailabilityResponse(
+            total_questions_in_db=total_in_db,
+            eligible_questions=eligible_total,
+            ineligible_questions=ineligible_total,
+            ineligibility_reasons=dict(reason_counts),
+            subjects=subjects_out,
+            message=msg,
+        )
+
+    def generate_test(
+        self, session: Session, req: MockTestGenerateRequest
+    ) -> MockTestSessionResponse:
+        """Create an in-memory mock test strictly using eligible verified questions."""
+        rows = self._load_evaluated_questions(
+            session, subject=req.subject, chapter=req.chapter
+        )
+        eligible = [r for r in rows if r.answer_spec is not None]
+        if not eligible:
+            scope = f"{req.subject}" + (f" / {req.chapter}" if req.chapter else "")
+            if rows:
+                raise MockTestError(
+                    400,
+                    f"No eligible verified questions found for {scope}: all {len(rows)} question(s) "
+                    f"in scope lack verified status or validated answer keys and cannot be graded.",
+                )
+            raise MockTestError(
+                400,
+                f"No eligible verified questions found for {scope}.",
+            )
+
+        selected = eligible[: req.question_count]
+        notice = None
+        if len(selected) < req.question_count:
+            notice = (
+                f"Only {len(selected)} eligible question(s) available for the selected filter "
+                f"(requested {req.question_count})."
+            )
+
+        stored_questions: list[StoredTestQuestion] = []
+        for idx, row in enumerate(selected, start=1):
+            q = row.question
+            assert row.answer_spec is not None
+            ctx_pub = (
+                MockTestSharedContextPublic(
+                    title=row.shared_context.title,
+                    body_markdown=row.shared_context.body_markdown,
+                    has_latex=row.shared_context.has_latex,
+                )
+                if row.shared_context is not None
+                else None
+            )
+            public_opts = tuple(
+                MockTestOptionPublic(
+                    option_label=o.option_label.strip().upper(),
+                    option_text=o.option_text.strip(),
+                )
+                for o in row.options
+            )
+            fmt = dict(q.format_data or {}) if isinstance(q.format_data, dict) else {}
+            stored_questions.append(
+                StoredTestQuestion(
+                    question_id=q.question_id,
+                    question_number=idx,
+                    question_type=(q.question_type or "").strip().lower(),
+                    subject=row.subject_name,
+                    chapter=row.chapter_name,
+                    stem_markdown=q.stem_markdown,
+                    has_latex=q.has_latex,
+                    format_data=fmt,
+                    shared_context=ctx_pub,
+                    positive_marks=row.positive_marks,
+                    negative_marks=row.negative_marks,
+                    options=public_opts,
+                    answer_spec=row.answer_spec,
+                    explanation_markdown=(
+                        row.explanation.solution_markdown if row.explanation else None
+                    ),
+                    explanation_provenance=(
+                        row.explanation.provenance if row.explanation else None
+                    ),
+                )
+            )
+
+        dur_minutes = (
+            req.duration_minutes
+            if req.duration_minutes is not None
+            else max(5, len(stored_questions) * 2)
+        )
+        state = MockTestSessionState(
+            test_id=uuid.uuid4(),
+            subject=selected[0].subject_name,
+            chapter=req.chapter,
+            requested_question_count=req.question_count,
+            duration_seconds=dur_minutes * 60,
+            started_at=datetime.now(timezone.utc),
+            notice=notice,
+            questions=tuple(stored_questions),
+        )
+        self.store.save(state)
+        return self._to_public_session(state)
+
+    def get_test(self, test_id: uuid.UUID) -> MockTestSessionResponse:
+        """Return test questions with answers strictly stripped."""
+        state = self.store.get(test_id)
+        if state is None:
+            raise MockTestError(404, f"Mock test '{test_id}' not found.")
+        return self._to_public_session(state)
+
+    def submit_test(
+        self, test_id: uuid.UUID, payload: MockTestSubmitRequest
+    ) -> MockTestResultResponse:
+        """Evaluate student responses idempotently; repeat submissions return frozen first result."""
+        state = self.store.get(test_id)
+        if state is None:
+            raise MockTestError(404, f"Mock test '{test_id}' not found.")
+
+        if state.result is not None:
+            return state.result.model_copy(update={"already_submitted": True})
+
+        resp_map = {r.question_id: r for r in payload.responses}
+        correct_count = 0
+        incorrect_count = 0
+        unanswered_count = 0
+        total_score = 0.0
+        max_score = 0.0
+        feedback_items: list[QuestionResultFeedback] = []
+
+        for q in state.questions:
+            max_score += q.positive_marks
+            ans_input = resp_map.get(q.question_id)
+            status, student_disp, awarded = evaluate_response(
+                spec=q.answer_spec,
+                pos_marks=q.positive_marks,
+                neg_marks=q.negative_marks,
+                resp_labels=ans_input.selected_options if ans_input else None,
+                resp_num=ans_input.numerical_answer if ans_input else None,
+            )
+            if status == "correct":
+                correct_count += 1
+            elif status == "incorrect":
+                incorrect_count += 1
+            else:
+                unanswered_count += 1
+
+            total_score += awarded
+            feedback_items.append(
+                QuestionResultFeedback(
+                    question_id=q.question_id,
+                    question_number=q.question_number,
+                    question_type=q.question_type,
+                    subject=q.subject,
+                    chapter=q.chapter,
+                    stem_markdown=q.stem_markdown,
+                    options=list(q.options),
+                    status=status,  # type: ignore[arg-type]
+                    student_response=student_disp,
+                    correct_answer=q.answer_spec.display_answer,
+                    positive_marks=q.positive_marks,
+                    negative_marks=q.negative_marks,
+                    marks_awarded=round(awarded, 2),
+                    explanation_markdown=q.explanation_markdown,
+                    explanation_provenance=q.explanation_provenance,
+                )
+            )
+
+        attempted = correct_count + incorrect_count
+        accuracy = round((correct_count / attempted) * 100.0, 1) if attempted > 0 else 0.0
+        now_utc = datetime.now(timezone.utc)
+        result = MockTestResultResponse(
+            test_id=state.test_id,
+            subject=state.subject,
+            chapter=state.chapter,
+            submitted_at=now_utc,
+            already_submitted=False,
+            total_questions=len(state.questions),
+            attempted_count=attempted,
+            correct_count=correct_count,
+            incorrect_count=incorrect_count,
+            unanswered_count=unanswered_count,
+            score=round(total_score, 2),
+            max_score=round(max_score, 2),
+            accuracy_percent=accuracy,
+            question_feedback=feedback_items,
+        )
+        state.submitted_at = now_utc
+        state.result = result
+        self.store.save(state)
+        return result
+
+    def get_results(self, test_id: uuid.UUID) -> MockTestResultResponse:
+        """Return evaluated results strictly only after the test has been submitted."""
+        state = self.store.get(test_id)
+        if state is None:
+            raise MockTestError(404, f"Mock test '{test_id}' not found.")
+        if state.result is None:
+            raise MockTestError(
+                409,
+                "Mock test has not been submitted yet. Correct answers are hidden until submission.",
+            )
+        return state.result
+
+    def _to_public_session(self, state: MockTestSessionState) -> MockTestSessionResponse:
+        return MockTestSessionResponse(
+            test_id=state.test_id,
+            subject=state.subject,
+            chapter=state.chapter,
+            requested_question_count=state.requested_question_count,
+            question_count=len(state.questions),
+            duration_seconds=state.duration_seconds,
+            started_at=state.started_at,
+            submitted=state.result is not None,
+            notice=state.notice,
+            questions=[
+                MockTestQuestionPublic(
+                    question_id=q.question_id,
+                    question_number=q.question_number,
+                    question_type=q.question_type,
+                    subject=q.subject,
+                    chapter=q.chapter,
+                    stem_markdown=q.stem_markdown,
+                    has_latex=q.has_latex,
+                    format_data=q.format_data,
+                    shared_context=q.shared_context,
+                    positive_marks=q.positive_marks,
+                    negative_marks=q.negative_marks,
+                    options=list(q.options),
+                )
+                for q in state.questions
+            ],
+        )

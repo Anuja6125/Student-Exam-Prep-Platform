@@ -1,0 +1,35 @@
+# Core API Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+
+# Configuration & Validation
+pydantic-settings>=2.6.0
+
+# Database & Migrations (Supabase PostgreSQL)
+sqlalchemy>=2.0.36
+psycopg[binary]>=3.2.3
+alembic>=1.14.0
+
+# AWS S3 Storage
+boto3>=1.35.0
+
+# File Identification
+magika>=1.0.0
+
+# Document Parsing
+docling>=2.0.0
+
+# OCR Engine
+paddlepaddle>=3.0.0
+paddleocr>=3.0.0
+
+# Data Collectors
+crawl4ai>=0.4.0
+youtube-transcript-api>=0.6.0
+
+# AI Ingestion Agent (Gemini)
+google-genai>=1.0.0
+
+# Testing
+pytest>=8.3.0
+httpx>=0.27.0

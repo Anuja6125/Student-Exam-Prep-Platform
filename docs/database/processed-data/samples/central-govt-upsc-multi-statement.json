@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "question_id": "22222222-2222-4222-8222-222222222201",
+  "context_id": null,
+  "exam_context": {
+    "exam_category": "central_govt",
+    "exam_name": "upsc-cse",
+    "exam_stage": "prelims",
+    "year": 2024,
+    "shift": "gs-paper-1",
+    "paper_code": "Set-A",
+    "section_name": "General Studies Paper I",
+    "question_number": "17",
+    "internal_choice_group": null
+  },
+  "taxonomy": {
+    "subject": "Indian Polity",
+    "chapter": "Parliament and Legislative Procedures",
+    "micro_concepts": [
+      "Money Bill Definition (Article 110)",
+      "Rajya Sabha Powers on Money Bills"
+    ]
+  },
+  "question_type": "multi_statement",
+  "language": "en",
+  "content": {
+    "stem": "Consider the following statements regarding a Money Bill in the Parliament of India:\nHow many of the statements given above are correct?",
+    "has_latex": false
+  },
+  "format_data": {
+    "statements": [
+      { "label": "1", "text": "It can be introduced only in the Lok Sabha with the prior recommendation of the President." },
+      { "label": "2", "text": "The Rajya Sabha can amend or reject a Money Bill within 14 days." },
+      { "label": "3", "text": "The Speaker of the Lok Sabha certifies whether a bill is a Money Bill." }
+    ]
+  },
+  "options": [
+    { "label": "A", "text": "Only one" },
+    { "label": "B", "text": "Only two" },
+    { "label": "C", "text": "All three" },
+    { "label": "D", "text": "None" }
+  ],
+  "answer": {
+    "is_dropped": false,
+    "correct_option_labels": ["B"],
+    "answer_key_ref": {
+      "key_type": "official_final",
+      "source_file_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbb002"
+    }
+  },
+  "explanation": {
+    "solution_markdown": "Statements 1 and 3 are correct under Articles 109 and 110. Statement 2 is incorrect because the Rajya Sabha cannot amend or reject a Money Bill; it can only make recommendations within 14 days.",
+    "shortcut_method": null,
+    "provenance": "subject_expert"
+  },
+  "metadata": {
+    "difficulty": "medium",
+    "blooms_level": "understand",
+    "estimated_time_seconds": 60,
+    "marking_scheme": {
+      "positive_marks": 2,
+      "negative_marks": 0.66,
+      "unattempted_marks": 0,
+      "partial_marking": false,
+      "partial_marking_rule": null
+    }
+  },
+  "translations": [
+    {
+      "language": "hi",
+      "stem": "भारत की संसद में धन विधेयक के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कितने सही हैं?",
+      "options": [
+        { "label": "A", "text": "केवल एक" },
+        { "label": "B", "text": "केवल दो" },
+        { "label": "C", "text": "सभी तीन" },
+        { "label": "D", "text": "कोई भी नहीं" }
+      ],
+      "explanation_markdown": "कथन 1 और 3 सही हैं। राज्यसभा धन विधेयक में संशोधन या उसे अस्वीकार नहीं कर सकती।"
+    }
+  ],
+  "source_reference": {
+    "raw_file_id": "cccccccc-cccc-4ccc-8ccc-ccccccccc002",
+    "s3_bucket": "exam-prep-datalake-c259b675",
+    "s3_key": "raw/central-govt/upsc-cse/2024/gs-paper-1/set-a/4b8c1f09e2a1_upsc-prelims-2024-gs1.pdf",
+    "s3_version_id": null,
+    "raw_sha256": "4b8c1f09e2a13c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5",
+    "page_number": 5,
+    "extracted_json_file_id": "dddddddd-dddd-4ddd-8ddd-ddddddddd002"
+  },
+  "relationships": [
+    {
+      "related_question_id": "22222222-2222-4222-8222-222222222018",
+      "relationship_type": "conceptual_variant",
+      "notes": "Tests same Article 110 Money Bill provisions asked in UPSC Prelims 2018."
+    }
+  ],
+  "validation": {
+    "status": "verified",
+    "confidence_score": 0.99,
+    "issues": []
+  }
+}

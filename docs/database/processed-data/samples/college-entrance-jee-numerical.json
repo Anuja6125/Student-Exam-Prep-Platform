@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "question_id": "11111111-1111-4111-8111-111111111101",
+  "context_id": null,
+  "exam_context": {
+    "exam_category": "college_entrance",
+    "exam_name": "jee-main",
+    "exam_stage": "session-1",
+    "year": 2024,
+    "shift": "jan-27-shift-1",
+    "paper_code": "B.E./B.Tech",
+    "section_name": "Physics - Section B (Numerical)",
+    "question_number": "24",
+    "internal_choice_group": null
+  },
+  "taxonomy": {
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "micro_concepts": [
+      "Wheatstone Bridge Balance Condition",
+      "Equivalent Resistance of Symmetric Circuits"
+    ]
+  },
+  "question_type": "numerical",
+  "language": "en",
+  "content": {
+    "stem": "In the circuit shown in the figure, the potential difference between points $A$ and $B$ is $12\\text{ V}$. Find the equivalent resistance $R_{\\text{eq}}$ (in $\\Omega$) between $A$ and $B$ if $R_1 = 4\\,\\Omega$, $R_2 = 6\\,\\Omega$, and $R_3 = 12\\,\\Omega$.",
+    "has_latex": true,
+    "assets": [
+      {
+        "file_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaa001",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "processed/college-entrance/jee-main/2024/pcm/jan-27-shift-1/a3f9c2e18b4d/v1.0/assets/q24-circuit-diagram.png",
+        "s3_version_id": null,
+        "role": "stem_diagram",
+        "mime_type": "image/png",
+        "alt_text": "Bridge resistor network between terminals A and B with resistors R1, R2, and R3."
+      }
+    ]
+  },
+  "format_data": {
+    "numerical_constraints": {
+      "unit": "ohm",
+      "decimal_places": 0
+    }
+  },
+  "answer": {
+    "is_dropped": false,
+    "numerical": {
+      "exact_value": 8,
+      "min_value": 8,
+      "max_value": 8,
+      "unit": "ohm"
+    },
+    "answer_key_ref": {
+      "key_type": "official_final",
+      "source_file_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbb001"
+    }
+  },
+  "explanation": {
+    "solution_markdown": "Because the bridge is balanced, no current flows through the central branch. The parallel combination of $R_2$ and $R_3$ gives:\n$$R_p = \\frac{6 \\times 12}{6 + 12} = 4\\,\\Omega$$\nAdding $R_1$ in series:\n$$R_{\\text{eq}} = 4 + 4 = 8\\,\\Omega$$",
+    "shortcut_method": "Check ratio symmetry first to eliminate the diagonal resistor.",
+    "provenance": "subject_expert"
+  },
+  "metadata": {
+    "difficulty": "medium",
+    "blooms_level": "apply",
+    "estimated_time_seconds": 120,
+    "marking_scheme": {
+      "positive_marks": 4,
+      "negative_marks": 1,
+      "unattempted_marks": 0,
+      "partial_marking": false,
+      "partial_marking_rule": null
+    }
+  },
+  "source_reference": {
+    "raw_file_id": "cccccccc-cccc-4ccc-8ccc-ccccccccc001",
+    "s3_bucket": "exam-prep-datalake-c259b675",
+    "s3_key": "raw/college-entrance/jee-main/2024/pcm/jan-27-shift-1/a3f9c2e18b4d_jee-main-2024-27jan-s1.pdf",
+    "s3_version_id": null,
+    "raw_sha256": "a3f9c2e18b4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+    "page_number": 9,
+    "extracted_json_file_id": "dddddddd-dddd-4ddd-8ddd-ddddddddd001"
+  },
+  "validation": {
+    "status": "verified",
+    "confidence_score": 0.98,
+    "issues": []
+  }
+}

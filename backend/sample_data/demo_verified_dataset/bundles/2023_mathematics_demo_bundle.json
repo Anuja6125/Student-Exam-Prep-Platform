@@ -1,0 +1,454 @@
+{
+  "original_source": "JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+  "route_taken": "docling_pdf",
+  "metadata_result": {
+    "exam_category": "college_entrance",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "year": 2023,
+    "shift": "2023-04-10_shift-1",
+    "paper_code": null,
+    "subject": "Mathematics",
+    "section_headings": [],
+    "marking_scheme": null,
+    "field_provenance": {
+      "exam_category": "caller",
+      "exam_name": "caller",
+      "exam_stage": "caller",
+      "year": "caller",
+      "shift": "caller",
+      "paper_code": "unresolved",
+      "subject": "caller"
+    },
+    "conflicts": [],
+    "uncertainty_flags": [],
+    "confidence_score": 0.86,
+    "transformation_input": {
+      "exam_category": "college_entrance",
+      "exam_name": "jee-main",
+      "exam_stage": "paper-1",
+      "year": 2023,
+      "shift": "2023-04-10_shift-1",
+      "paper_code": null,
+      "subject": "Mathematics",
+      "language": "en",
+      "raw_file_id": "7ff72144-5819-5030-b501-e31f3c7dd943",
+      "s3_bucket": "exam-prep-datalake-c259b675",
+      "s3_key": "raw/college_entrance/jee-main/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+      "s3_version_id": null,
+      "raw_sha256": "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa",
+      "extracted_json_file_id": null
+    }
+  },
+  "transformation_result": {
+    "original_source": "JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+    "questions": [
+      {
+        "schema_version": "1.0.0",
+        "question_id": "6e8c4ef6-4404-59d0-9013-53eaa866ca9c",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2023,
+          "shift": "2023-04-10_shift-1",
+          "paper_code": null,
+          "section_name": "Section A",
+          "question_number": "11",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Mathematics",
+          "chapter": "Sequence and Series",
+          "micro_concepts": [
+            "Arithmetic and Geometric Progressions"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "Let the first term a and the common ratio r of a geometric progression be positive integers. If the sum of squares of its first three is 33033, then the sum of these terms is equal to :",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "correct_option_labels": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "solution_markdown": "Let the three GP terms be $a, ar, ar^2$ ($a, r \\in \\mathbb{Z}^+$). Then $a^2(1 + r^2 + r^4) = 33033 = 11^2 \\times 273$. Checking integer factors gives $a = 11$ and $1 + r^2 + r^4 = 273 \\Rightarrow r = 4$ ($1 + 16 + 256 = 273$). Sum $= 11 + 44 + 176 = 231$.",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "medium",
+          "blooms_level": "analyze",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 1
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "7ff72144-5819-5030-b501-e31f3c7dd943",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+          "raw_sha256": "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa",
+          "page_number": 15
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "210"
+          },
+          {
+            "label": "B",
+            "text": "220"
+          },
+          {
+            "label": "C",
+            "text": "231"
+          },
+          {
+            "label": "D",
+            "text": "241"
+          }
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "1e8343d4-0895-5f18-9a4c-4769d5f09703",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2023,
+          "shift": "2023-04-10_shift-1",
+          "paper_code": null,
+          "section_name": "Section B",
+          "question_number": "30",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Mathematics",
+          "chapter": "Sequence and Series",
+          "micro_concepts": [
+            "Arithmetic and Geometric Progressions"
+          ]
+        },
+        "question_type": "numerical",
+        "language": "en",
+        "content": {
+          "stem": "The sum of all those terms, of the arithmetic progression 3, 8, 13, ...., 373, which are not divisible by 3, is equal to _____ .",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "numerical": {
+            "exact_value": 9525,
+            "min_value": 9525,
+            "max_value": 9525
+          }
+        },
+        "explanation": {
+          "solution_markdown": "The AP $3, 8, 13, \\dots, 373$ has $a = 3, d = 5$, and $n = \\frac{373 - 3}{5} + 1 = 75$ terms, with total sum $S_{\\text{all}} = \\frac{75}{2}(3 + 373) = 14100$. Terms divisible by $3$ form the AP $3, 18, 33, \\dots, 363$ ($25$ terms, $d' = 15$) with sum $S_3 = \\frac{25}{2}(3 + 363) = 4575$. Required sum $= 14100 - 4575 = 9525$.",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "medium",
+          "blooms_level": "apply",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 0
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "7ff72144-5819-5030-b501-e31f3c7dd943",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+          "raw_sha256": "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa",
+          "page_number": 34
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        }
+      }
+    ],
+    "shared_contexts": [],
+    "answer_keys": [
+      {
+        "schema_version": "1.0.0",
+        "answer_key_id": "dea09bf0-1060-5dde-ab71-ada4b45ea7d6",
+        "exam_name": "jee-main",
+        "year": 2023,
+        "paper_code": null,
+        "shift": "2023-04-10_shift-1",
+        "key_type": "expert_reviewed",
+        "is_canonical": true,
+        "published_date": null,
+        "source_reference": {
+          "raw_file_id": "7ff72144-5819-5030-b501-e31f3c7dd943",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+          "raw_sha256": "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa"
+        },
+        "entries": [
+          {
+            "question_id": "6e8c4ef6-4404-59d0-9013-53eaa866ca9c",
+            "question_number": "11",
+            "is_dropped": false,
+            "correct_option_labels": [
+              "C"
+            ],
+            "remarks": "DEMO-MAT-01: verified against PDF key & deterministic check."
+          },
+          {
+            "question_id": "1e8343d4-0895-5f18-9a4c-4769d5f09703",
+            "question_number": "30",
+            "is_dropped": false,
+            "numerical_answer": {
+              "exact_value": 9525,
+              "min_value": 9525,
+              "max_value": 9525
+            },
+            "remarks": "DEMO-MAT-02: verified against PDF key & deterministic check."
+          }
+        ]
+      }
+    ],
+    "rejected_items": [],
+    "unmatched_answer_entries": [],
+    "uncertainty_flags": [],
+    "agent_used": false,
+    "agent_available": false,
+    "status": "success",
+    "warnings": [],
+    "errors": []
+  },
+  "questions": [
+    {
+      "schema_version": "1.0.0",
+      "question_id": "6e8c4ef6-4404-59d0-9013-53eaa866ca9c",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2023,
+        "shift": "2023-04-10_shift-1",
+        "paper_code": null,
+        "section_name": "Section A",
+        "question_number": "11",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Mathematics",
+        "chapter": "Sequence and Series",
+        "micro_concepts": [
+          "Arithmetic and Geometric Progressions"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "Let the first term a and the common ratio r of a geometric progression be positive integers. If the sum of squares of its first three is 33033, then the sum of these terms is equal to :",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "correct_option_labels": [
+          "C"
+        ]
+      },
+      "explanation": {
+        "solution_markdown": "Let the three GP terms be $a, ar, ar^2$ ($a, r \\in \\mathbb{Z}^+$). Then $a^2(1 + r^2 + r^4) = 33033 = 11^2 \\times 273$. Checking integer factors gives $a = 11$ and $1 + r^2 + r^4 = 273 \\Rightarrow r = 4$ ($1 + 16 + 256 = 273$). Sum $= 11 + 44 + 176 = 231$.",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "medium",
+        "blooms_level": "analyze",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 1
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "7ff72144-5819-5030-b501-e31f3c7dd943",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+        "raw_sha256": "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa",
+        "page_number": 15
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "210"
+        },
+        {
+          "label": "B",
+          "text": "220"
+        },
+        {
+          "label": "C",
+          "text": "231"
+        },
+        {
+          "label": "D",
+          "text": "241"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "1e8343d4-0895-5f18-9a4c-4769d5f09703",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2023,
+        "shift": "2023-04-10_shift-1",
+        "paper_code": null,
+        "section_name": "Section B",
+        "question_number": "30",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Mathematics",
+        "chapter": "Sequence and Series",
+        "micro_concepts": [
+          "Arithmetic and Geometric Progressions"
+        ]
+      },
+      "question_type": "numerical",
+      "language": "en",
+      "content": {
+        "stem": "The sum of all those terms, of the arithmetic progression 3, 8, 13, ...., 373, which are not divisible by 3, is equal to _____ .",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "numerical": {
+          "exact_value": 9525,
+          "min_value": 9525,
+          "max_value": 9525
+        }
+      },
+      "explanation": {
+        "solution_markdown": "The AP $3, 8, 13, \\dots, 373$ has $a = 3, d = 5$, and $n = \\frac{373 - 3}{5} + 1 = 75$ terms, with total sum $S_{\\text{all}} = \\frac{75}{2}(3 + 373) = 14100$. Terms divisible by $3$ form the AP $3, 18, 33, \\dots, 363$ ($25$ terms, $d' = 15$) with sum $S_3 = \\frac{25}{2}(3 + 363) = 4575$. Required sum $= 14100 - 4575 = 9525$.",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "medium",
+        "blooms_level": "apply",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 0
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "7ff72144-5819-5030-b501-e31f3c7dd943",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+        "raw_sha256": "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa",
+        "page_number": 34
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      }
+    }
+  ],
+  "shared_contexts": [],
+  "answer_keys": [
+    {
+      "schema_version": "1.0.0",
+      "answer_key_id": "dea09bf0-1060-5dde-ab71-ada4b45ea7d6",
+      "exam_name": "jee-main",
+      "year": 2023,
+      "paper_code": null,
+      "shift": "2023-04-10_shift-1",
+      "key_type": "expert_reviewed",
+      "is_canonical": true,
+      "published_date": null,
+      "source_reference": {
+        "raw_file_id": "7ff72144-5819-5030-b501-e31f3c7dd943",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+        "raw_sha256": "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa"
+      },
+      "entries": [
+        {
+          "question_id": "6e8c4ef6-4404-59d0-9013-53eaa866ca9c",
+          "question_number": "11",
+          "is_dropped": false,
+          "correct_option_labels": [
+            "C"
+          ],
+          "remarks": "DEMO-MAT-01: verified against PDF key & deterministic check."
+        },
+        {
+          "question_id": "1e8343d4-0895-5f18-9a4c-4769d5f09703",
+          "question_number": "30",
+          "is_dropped": false,
+          "numerical_answer": {
+            "exact_value": 9525,
+            "min_value": 9525,
+            "max_value": 9525
+          },
+          "remarks": "DEMO-MAT-02: verified against PDF key & deterministic check."
+        }
+      ]
+    }
+  ],
+  "critic_verifications": [
+    {
+      "question_id": "6e8c4ef6-4404-59d0-9013-53eaa866ca9c",
+      "independent_answer": "C",
+      "extracted_answer": "C",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "a=11, r=4 => 11^2 + 44^2 + 176^2 = 121 + 1936 + 30976 = 33033; sum = 231 == Option C.",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "1e8343d4-0895-5f18-9a4c-4769d5f09703",
+      "independent_answer": "9525",
+      "extracted_answer": "9525",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "sum([3+5*k for k in range(75) if (3+5*k)%3 != 0]) == 9525 == Correct Answer 9525 in PDF.",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    }
+  ],
+  "rejected_items": [],
+  "uncertainty_flags": [],
+  "extraction_mode": "deterministic_fallback",
+  "status": "success",
+  "warnings": [],
+  "errors": []
+}

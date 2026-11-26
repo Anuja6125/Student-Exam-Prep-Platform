@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "question_id": "33333333-3333-4333-8333-333333333301",
+  "context_id": "99999999-9999-4999-8999-999999999901",
+  "exam_context": {
+    "exam_category": "school_board",
+    "exam_name": "cbse-class-12",
+    "exam_stage": "board-exam",
+    "year": 2024,
+    "shift": "default",
+    "paper_code": "55/1/1",
+    "section_name": "Section D - Case Study",
+    "question_number": "29",
+    "internal_choice_group": "q29-part-iii-or"
+  },
+  "taxonomy": {
+    "subject": "Physics",
+    "chapter": "Ray Optics and Optical Instruments",
+    "micro_concepts": [
+      "Lens Maker Formula",
+      "Total Internal Reflection in Optical Fibres"
+    ]
+  },
+  "question_type": "descriptive_short",
+  "language": "en",
+  "content": {
+    "stem": "Based on the optical fibre case study provided above, answer the following sub-questions:",
+    "has_latex": true,
+    "sub_questions": [
+      {
+        "part_label": "(i)",
+        "stem": "State the two essential conditions for Total Internal Reflection (TIR) to occur.",
+        "marks": 1,
+        "is_optional": false,
+        "choice_group": null,
+        "model_answer": "1. Light must travel from optically denser to rarer medium. 2. Angle of incidence must exceed the critical angle $i_c$."
+      },
+      {
+        "part_label": "(ii)",
+        "stem": "Calculate the critical angle $i_c$ for the core-cladding interface using the refractive indices given in the table.",
+        "marks": 1,
+        "is_optional": false,
+        "choice_group": null,
+        "model_answer": "$\\sin i_c = \\frac{n_2}{n_1} = \\frac{1.44}{1.48} \\approx 0.973 \\Rightarrow i_c \\approx 76.6^\\circ$."
+      },
+      {
+        "part_label": "(iii) A",
+        "stem": "Explain why the refractive index of the core must be greater than that of the cladding.",
+        "marks": 2,
+        "is_optional": true,
+        "choice_group": "q29-part-iii-or",
+        "model_answer": "To ensure light rays inside the core strike the core-cladding boundary from denser to rarer medium, enabling TIR."
+      },
+      {
+        "part_label": "(iii) B (OR)",
+        "stem": "How does signal attenuation depend on bending radius of an optical fibre?",
+        "marks": 2,
+        "is_optional": true,
+        "choice_group": "q29-part-iii-or",
+        "model_answer": "Sharp bends reduce the angle of incidence below the critical angle, causing light leakage and higher attenuation."
+      }
+    ]
+  },
+  "format_data": {
+    "descriptive_constraints": {
+      "word_limit_min": 40,
+      "word_limit_max": 120
+    }
+  },
+  "answer": {
+    "is_dropped": false,
+    "descriptive": {
+      "model_answer": "See sub-question model answers for (i), (ii), and either (iii) A or (iii) B.",
+      "rubric": [
+        { "point": "Both TIR conditions stated correctly", "marks": 1 },
+        { "point": "Formula $\\sin i_c = n_2 / n_1$ and correct substitution", "marks": 1 },
+        { "point": "Clear physical explanation for part (iii) A or (iii) B", "marks": 2 }
+      ]
+    },
+    "answer_key_ref": {
+      "key_type": "official_final",
+      "source_file_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbb003"
+    }
+  },
+  "metadata": {
+    "difficulty": "easy",
+    "blooms_level": "apply",
+    "estimated_time_seconds": 300,
+    "marking_scheme": {
+      "positive_marks": 4,
+      "negative_marks": 0,
+      "unattempted_marks": 0,
+      "partial_marking": true,
+      "partial_marking_rule": "CBSE step-marking rubric across sub-parts (1 + 1 + 2 marks)."
+    }
+  },
+  "source_reference": {
+    "raw_file_id": "cccccccc-cccc-4ccc-8ccc-ccccccccc003",
+    "s3_bucket": "exam-prep-datalake-c259b675",
+    "s3_key": "raw/school-board/cbse-class-12/2024/physics/set-1/9d4e71b20c8a_cbse-12-physics-2024.pdf",
+    "s3_version_id": null,
+    "raw_sha256": "9d4e71b20c8a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef012345",
+    "page_number": 11,
+    "extracted_json_file_id": "dddddddd-dddd-4ddd-8ddd-ddddddddd003"
+  },
+  "validation": {
+    "status": "human_reviewed",
+    "confidence_score": 0.96,
+    "issues": []
+  }
+}

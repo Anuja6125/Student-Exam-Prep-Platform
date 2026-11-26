@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sepp.internal/schemas/processed/question.schema.json",
+  "title": "SEPP Standardized Examination Question",
+  "description": "Canonical JSON schema for processed examination questions across School Board, College Entrance, Central Govt, and State Govt exams.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "question_id",
+    "exam_context",
+    "taxonomy",
+    "question_type",
+    "language",
+    "content",
+    "answer",
+    "metadata",
+    "source_reference",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "question_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "context_id": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "UUID of a shared-context record (passage, case study, DI set) if applicable."
+    },
+    "exam_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exam_category", "exam_name", "year", "question_number"],
+      "properties": {
+        "exam_category": {
+          "type": "string",
+          "enum": ["school_board", "college_entrance", "central_govt", "state_govt"]
+        },
+        "exam_name": { "type": "string", "minLength": 1 },
+        "exam_stage": { "type": ["string", "null"] },
+        "year": { "type": "integer", "minimum": 1950, "maximum": 2100 },
+        "shift": { "type": ["string", "null"] },
+        "paper_code": { "type": ["string", "null"] },
+        "section_name": { "type": ["string", "null"] },
+        "question_number": { "type": "string", "minLength": 1 },
+        "internal_choice_group": { "type": ["string", "null"] }
+      }
+    },
+    "taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "micro_concepts"],
+      "properties": {
+        "subject": { "type": "string", "minLength": 1 },
+        "chapter": { "type": ["string", "null"] },
+        "micro_concepts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "question_type": {
+      "type": "string",
+      "enum": [
+        "mcq_single",
+        "mcq_multiple",
+        "numerical",
+        "assertion_reason",
+        "match_following",
+        "multi_statement",
+        "case_study",
+        "fill_in_blank",
+        "descriptive_short",
+        "descriptive_long",
+        "essay"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+      "description": "Primary ISO 639-1 language code (e.g., en, hi, mr, ta, kn)."
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stem", "has_latex"],
+      "properties": {
+        "stem": { "type": "string", "minLength": 1 },
+        "has_latex": { "type": "boolean" },
+        "assets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/s3_asset_ref" }
+        },
+        "tables": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/structured_table" }
+        },
+        "sub_questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["part_label", "stem", "marks"],
+            "properties": {
+              "part_label": { "type": "string", "minLength": 1 },
+              "stem": { "type": "string", "minLength": 1 },
+              "marks": { "type": "number", "minimum": 0 },
+              "is_optional": { "type": "boolean", "default": false },
+              "choice_group": { "type": ["string", "null"] },
+              "model_answer": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "text"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "text": { "type": "string" },
+          "asset": { "$ref": "#/$defs/s3_asset_ref" }
+        }
+      }
+    },
+    "format_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assertion": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "statements": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "text"],
+            "properties": {
+              "label": { "type": "string" },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "match_columns": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["list_1_title", "list_2_title", "list_1", "list_2"],
+          "properties": {
+            "list_1_title": { "type": "string" },
+            "list_2_title": { "type": "string" },
+            "list_1": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["key", "text"],
+                "properties": {
+                  "key": { "type": "string" },
+                  "text": { "type": "string" }
+                }
+              }
+            },
+            "list_2": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["key", "text"],
+                "properties": {
+                  "key": { "type": "string" },
+                  "text": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "numerical_constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "unit": { "type": ["string", "null"] },
+            "decimal_places": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        },
+        "descriptive_constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "word_limit_min": { "type": ["integer", "null"], "minimum": 1 },
+            "word_limit_max": { "type": ["integer", "null"], "minimum": 1 }
+          }
+        }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["is_dropped"],
+      "properties": {
+        "is_dropped": { "type": "boolean" },
+        "correct_option_labels": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "numerical": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "exact_value": { "type": ["number", "null"] },
+            "min_value": { "type": ["number", "null"] },
+            "max_value": { "type": ["number", "null"] },
+            "unit": { "type": ["string", "null"] }
+          }
+        },
+        "fill_in_blank_values": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "descriptive": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_answer": { "type": "string" },
+            "rubric": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["point", "marks"],
+                "properties": {
+                  "point": { "type": "string", "minLength": 1 },
+                  "marks": { "type": "number", "minimum": 0 }
+                }
+              }
+            }
+          }
+        },
+        "answer_key_ref": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["key_type", "source_file_id"],
+          "properties": {
+            "key_type": {
+              "type": "string",
+              "enum": ["official_provisional", "official_final", "coaching_verified", "expert_reviewed"]
+            },
+            "source_file_id": { "type": "string", "format": "uuid" }
+          }
+        }
+      }
+    },
+    "explanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["solution_markdown", "provenance"],
+      "properties": {
+        "solution_markdown": { "type": "string", "minLength": 1 },
+        "shortcut_method": { "type": ["string", "null"] },
+        "assets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/s3_asset_ref" }
+        },
+        "provenance": {
+          "type": "string",
+          "enum": ["official", "subject_expert", "ai_generated_verified", "ai_generated_unverified"]
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["difficulty", "blooms_level", "marking_scheme"],
+      "properties": {
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "blooms_level": {
+          "type": "string",
+          "enum": ["remember", "understand", "apply", "analyze", "evaluate", "create"]
+        },
+        "estimated_time_seconds": { "type": ["integer", "null"], "minimum": 5 },
+        "marking_scheme": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["positive_marks", "negative_marks"],
+          "properties": {
+            "positive_marks": { "type": "number", "minimum": 0 },
+            "negative_marks": { "type": "number", "minimum": 0 },
+            "unattempted_marks": { "type": "number", "default": 0 },
+            "partial_marking": { "type": "boolean", "default": false },
+            "partial_marking_rule": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "translations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["language", "stem"],
+        "properties": {
+          "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+          "stem": { "type": "string", "minLength": 1 },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "text"],
+              "properties": {
+                "label": { "type": "string" },
+                "text": { "type": "string" }
+              }
+            }
+          },
+          "explanation_markdown": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "source_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw_file_id", "s3_bucket", "s3_key", "raw_sha256"],
+      "properties": {
+        "raw_file_id": { "type": "string", "format": "uuid" },
+        "s3_bucket": { "type": "string", "minLength": 1 },
+        "s3_key": { "type": "string", "minLength": 1 },
+        "s3_version_id": { "type": ["string", "null"] },
+        "raw_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "page_number": { "type": ["integer", "null"], "minimum": 1 },
+        "extracted_json_file_id": { "type": ["string", "null"], "format": "uuid" }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["related_question_id", "relationship_type"],
+        "properties": {
+          "related_question_id": { "type": "string", "format": "uuid" },
+          "relationship_type": {
+            "type": "string",
+            "enum": [
+              "exact_repeat",
+              "paraphrased_repeat",
+              "numerical_variation",
+              "conceptual_variant",
+              "translation_pair"
+            ]
+          },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["unverified", "auto_validated", "human_reviewed", "verified", "rejected"]
+        },
+        "confidence_score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "issues": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "question_type": {
+            "enum": ["mcq_single", "mcq_multiple", "assertion_reason", "match_following", "multi_statement"]
+          }
+        }
+      },
+      "then": { "required": ["options"] }
+    },
+    {
+      "if": { "properties": { "question_type": { "const": "assertion_reason" } } },
+      "then": {
+        "required": ["format_data"],
+        "properties": { "format_data": { "required": ["assertion", "reason"] } }
+      }
+    },
+    {
+      "if": { "properties": { "question_type": { "const": "multi_statement" } } },
+      "then": {
+        "required": ["format_data"],
+        "properties": { "format_data": { "required": ["statements"] } }
+      }
+    },
+    {
+      "if": { "properties": { "question_type": { "const": "match_following" } } },
+      "then": {
+        "required": ["format_data"],
+        "properties": { "format_data": { "required": ["match_columns"] } }
+      }
+    },
+    {
+      "if": { "properties": { "question_type": { "const": "numerical" } } },
+      "then": { "properties": { "answer": { "required": ["numerical"] } } }
+    },
+    {
+      "if": {
+        "properties": {
+          "question_type": { "enum": ["descriptive_short", "descriptive_long", "essay"] }
+        }
+      },
+      "then": { "properties": { "answer": { "required": ["descriptive"] } } }
+    }
+  ],
+  "$defs": {
+    "s3_asset_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file_id", "s3_bucket", "s3_key", "role", "mime_type"],
+      "properties": {
+        "file_id": { "type": "string", "format": "uuid" },
+        "s3_bucket": { "type": "string", "minLength": 1 },
+        "s3_key": { "type": "string", "minLength": 1 },
+        "s3_version_id": { "type": ["string", "null"] },
+        "role": {
+          "type": "string",
+          "enum": ["stem_diagram", "option_image", "solution_figure", "passage_chart"]
+        },
+        "mime_type": { "type": "string", "minLength": 1 },
+        "alt_text": { "type": ["string", "null"] }
+      }
+    },
+    "structured_table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["headers", "rows"],
+      "properties": {
+        "caption": { "type": ["string", "null"] },
+        "headers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

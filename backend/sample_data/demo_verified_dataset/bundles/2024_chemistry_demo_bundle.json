@@ -1,0 +1,837 @@
+{
+  "original_source": "JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+  "route_taken": "docling_pdf",
+  "metadata_result": {
+    "exam_category": "college_entrance",
+    "exam_name": "jee-main",
+    "exam_stage": "paper-1",
+    "year": 2024,
+    "shift": "2024-02-01_shift-1",
+    "paper_code": null,
+    "subject": "Chemistry",
+    "section_headings": [],
+    "marking_scheme": null,
+    "field_provenance": {
+      "exam_category": "caller",
+      "exam_name": "caller",
+      "exam_stage": "caller",
+      "year": "caller",
+      "shift": "caller",
+      "paper_code": "unresolved",
+      "subject": "caller"
+    },
+    "conflicts": [
+      {
+        "field_name": "subject",
+        "chosen_value": "Chemistry",
+        "chosen_source": "caller",
+        "conflicting_value": "Mathematics",
+        "conflicting_source": "document_headers",
+        "message": "Conflicting 'subject': caller has 'Chemistry' but document_headers has 'Mathematics' (using caller)."
+      }
+    ],
+    "uncertainty_flags": [
+      "Conflicting 'subject': caller has 'Chemistry' but document_headers has 'Mathematics' (using caller)."
+    ],
+    "confidence_score": 0.86,
+    "transformation_input": {
+      "exam_category": "college_entrance",
+      "exam_name": "jee-main",
+      "exam_stage": "paper-1",
+      "year": 2024,
+      "shift": "2024-02-01_shift-1",
+      "paper_code": null,
+      "subject": "Chemistry",
+      "language": "en",
+      "raw_file_id": "f2c5da59-02b6-5d0a-b3b0-ba816afce3cd",
+      "s3_bucket": "exam-prep-datalake-c259b675",
+      "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "s3_version_id": null,
+      "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+      "extracted_json_file_id": null
+    }
+  },
+  "transformation_result": {
+    "original_source": "JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+    "questions": [
+      {
+        "schema_version": "1.0.0",
+        "question_id": "10b281de-36a8-5643-a2c6-75792a766fcf",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2024,
+          "shift": "2024-02-01_shift-1",
+          "paper_code": null,
+          "section_name": "Section A",
+          "question_number": "5",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Chemistry",
+          "chapter": "Atomic Structure",
+          "micro_concepts": [
+            "Electronic Configuration of Atoms"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "In case of isoelectronic species the size of F-, Ne and Na+ is affected by:",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "correct_option_labels": [
+            "D"
+          ]
+        },
+        "explanation": {
+          "solution_markdown": "Isoelectronic species ($F^-$, $Ne$, $Na^+$) all have $10$ electrons and the same principal quantum number ($n=2$). Their radii differ due to differing nuclear charges ($Z = 9, 10, 11$): higher nuclear charge pulls the electron cloud closer (from source solution).",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "easy",
+          "blooms_level": "understand",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 1
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "f2c5da59-02b6-5d0a-b3b0-ba816afce3cd",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+          "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+          "page_number": 4
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "Principal quantum number (n)"
+          },
+          {
+            "label": "B",
+            "text": "None of the factors because their size is the same"
+          },
+          {
+            "label": "C",
+            "text": "Electron-electron interaction in the outer orbitals"
+          },
+          {
+            "label": "D",
+            "text": "Nuclear charge (z)"
+          }
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "ee0d9dec-76cf-50dd-8d82-e14ced13a986",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2024,
+          "shift": "2024-02-01_shift-1",
+          "paper_code": null,
+          "section_name": "Section A",
+          "question_number": "10",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Chemistry",
+          "chapter": "Organic Compounds Containing Nitrogen",
+          "micro_concepts": [
+            "Amines and Diazonium Salts"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "Given below are two statements :\nStatements (I) : Aminobenzene and aniline are same organic compounds.\nStatement (II) : Aminobenzene and aniline are different organic compounds.\nIn the light of the above statement, choose the most appropriate answer from the options given below :",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "correct_option_labels": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "solution_markdown": "Aminobenzene and aniline both refer to the same compound, $C_6H_5NH_2$ (phenylamine). Hence Statement I is correct and Statement II is incorrect (matching source solution).",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "easy",
+          "blooms_level": "remember",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 1
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "f2c5da59-02b6-5d0a-b3b0-ba816afce3cd",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+          "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+          "page_number": 9
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "Both Statement I and Statement II correct"
+          },
+          {
+            "label": "B",
+            "text": "Statement I is correct but Statement II incorrect"
+          },
+          {
+            "label": "C",
+            "text": "Statement I is incorrect but Statement II correct"
+          },
+          {
+            "label": "D",
+            "text": "Both Statement I and Statement I are incorrect"
+          }
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "5deabe38-bce7-51d1-89d0-ecbeadc11c8a",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2024,
+          "shift": "2024-02-01_shift-1",
+          "paper_code": null,
+          "section_name": "Section A",
+          "question_number": "13",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Chemistry",
+          "chapter": "Some Basic Principles of Organic Chemistry",
+          "micro_concepts": [
+            "Electronic Effects and Reaction Intermediates"
+          ]
+        },
+        "question_type": "mcq_single",
+        "language": "en",
+        "content": {
+          "stem": "Ionic reactions with organic compounds proceed through :\n(A) homolytic bond cleavage\n(B) heterolytic bond cleavage\n(C) free radical formation\n(D) primary free radical\n(E) secondary free radical\nChoose the correct answer from the options given below :",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "correct_option_labels": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "solution_markdown": "Ionic reactions in organic chemistry proceed via heterolytic bond cleavage, where one fragment retains both bonding electrons to generate charged intermediates (carbocations/carbanions) rather than free radicals (matching source solution option 3).",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "easy",
+          "blooms_level": "remember",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 1
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "f2c5da59-02b6-5d0a-b3b0-ba816afce3cd",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+          "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+          "page_number": 11
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        },
+        "options": [
+          {
+            "label": "A",
+            "text": "(A) only"
+          },
+          {
+            "label": "B",
+            "text": "(C) only"
+          },
+          {
+            "label": "C",
+            "text": "(B) only"
+          },
+          {
+            "label": "D",
+            "text": "(D) and (E) only"
+          }
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "question_id": "59a8fd47-ef7d-54e2-bc17-09b8a2574301",
+        "context_id": null,
+        "exam_context": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2024,
+          "shift": "2024-02-01_shift-1",
+          "paper_code": null,
+          "section_name": "Section B",
+          "question_number": "21",
+          "internal_choice_group": null
+        },
+        "taxonomy": {
+          "subject": "Chemistry",
+          "chapter": "Some Basic Principles of Organic Chemistry",
+          "micro_concepts": [
+            "Stereoisomerism and Conformations"
+          ]
+        },
+        "question_type": "numerical",
+        "language": "en",
+        "content": {
+          "stem": "Number of optical isomers possible for 2-chlorobutane",
+          "has_latex": false
+        },
+        "answer": {
+          "is_dropped": false,
+          "numerical": {
+            "exact_value": 2,
+            "min_value": 2,
+            "max_value": 2
+          }
+        },
+        "explanation": {
+          "solution_markdown": "2-chlorobutane ($\\text{CH}_3\\text{-C}^*\\text{H(Cl)-CH}_2\\text{CH}_3$) contains 1 asymmetric (chiral) carbon center at C-2, so it exists as $2^1 = 2$ optically active stereoisomers: (+)/(R)-2-chlorobutane and (-)/(S)-2-chlorobutane.",
+          "provenance": "subject_expert"
+        },
+        "metadata": {
+          "difficulty": "easy",
+          "blooms_level": "apply",
+          "marking_scheme": {
+            "positive_marks": 4,
+            "negative_marks": 0
+          }
+        },
+        "source_reference": {
+          "raw_file_id": "f2c5da59-02b6-5d0a-b3b0-ba816afce3cd",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+          "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+          "page_number": 18
+        },
+        "validation": {
+          "status": "verified",
+          "confidence_score": 0.99,
+          "issues": []
+        }
+      }
+    ],
+    "shared_contexts": [],
+    "answer_keys": [
+      {
+        "schema_version": "1.0.0",
+        "answer_key_id": "6009cb98-2366-5cec-926c-8d5bdd49f812",
+        "exam_name": "jee-main",
+        "year": 2024,
+        "paper_code": null,
+        "shift": "2024-02-01_shift-1",
+        "key_type": "expert_reviewed",
+        "is_canonical": true,
+        "published_date": null,
+        "source_reference": {
+          "raw_file_id": "f2c5da59-02b6-5d0a-b3b0-ba816afce3cd",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+          "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985"
+        },
+        "entries": [
+          {
+            "question_id": "10b281de-36a8-5643-a2c6-75792a766fcf",
+            "question_number": "5",
+            "is_dropped": false,
+            "correct_option_labels": [
+              "D"
+            ],
+            "remarks": "DEMO-CHE-01: verified against PDF key & deterministic check."
+          },
+          {
+            "question_id": "ee0d9dec-76cf-50dd-8d82-e14ced13a986",
+            "question_number": "10",
+            "is_dropped": false,
+            "correct_option_labels": [
+              "B"
+            ],
+            "remarks": "DEMO-CHE-02: verified against PDF key & deterministic check."
+          },
+          {
+            "question_id": "5deabe38-bce7-51d1-89d0-ecbeadc11c8a",
+            "question_number": "13",
+            "is_dropped": false,
+            "correct_option_labels": [
+              "C"
+            ],
+            "remarks": "DEMO-CHE-03: verified against PDF key & deterministic check."
+          },
+          {
+            "question_id": "59a8fd47-ef7d-54e2-bc17-09b8a2574301",
+            "question_number": "21",
+            "is_dropped": false,
+            "numerical_answer": {
+              "exact_value": 2,
+              "min_value": 2,
+              "max_value": 2
+            },
+            "remarks": "DEMO-CHE-04: verified against PDF key & deterministic check."
+          }
+        ]
+      }
+    ],
+    "rejected_items": [],
+    "unmatched_answer_entries": [],
+    "uncertainty_flags": [],
+    "agent_used": false,
+    "agent_available": false,
+    "status": "success",
+    "warnings": [],
+    "errors": []
+  },
+  "questions": [
+    {
+      "schema_version": "1.0.0",
+      "question_id": "10b281de-36a8-5643-a2c6-75792a766fcf",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2024,
+        "shift": "2024-02-01_shift-1",
+        "paper_code": null,
+        "section_name": "Section A",
+        "question_number": "5",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Chemistry",
+        "chapter": "Atomic Structure",
+        "micro_concepts": [
+          "Electronic Configuration of Atoms"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "In case of isoelectronic species the size of F-, Ne and Na+ is affected by:",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "correct_option_labels": [
+          "D"
+        ]
+      },
+      "explanation": {
+        "solution_markdown": "Isoelectronic species ($F^-$, $Ne$, $Na^+$) all have $10$ electrons and the same principal quantum number ($n=2$). Their radii differ due to differing nuclear charges ($Z = 9, 10, 11$): higher nuclear charge pulls the electron cloud closer (from source solution).",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "easy",
+        "blooms_level": "understand",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 1
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "f2c5da59-02b6-5d0a-b3b0-ba816afce3cd",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+        "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+        "page_number": 4
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "Principal quantum number (n)"
+        },
+        {
+          "label": "B",
+          "text": "None of the factors because their size is the same"
+        },
+        {
+          "label": "C",
+          "text": "Electron-electron interaction in the outer orbitals"
+        },
+        {
+          "label": "D",
+          "text": "Nuclear charge (z)"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "ee0d9dec-76cf-50dd-8d82-e14ced13a986",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2024,
+        "shift": "2024-02-01_shift-1",
+        "paper_code": null,
+        "section_name": "Section A",
+        "question_number": "10",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Chemistry",
+        "chapter": "Organic Compounds Containing Nitrogen",
+        "micro_concepts": [
+          "Amines and Diazonium Salts"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "Given below are two statements :\nStatements (I) : Aminobenzene and aniline are same organic compounds.\nStatement (II) : Aminobenzene and aniline are different organic compounds.\nIn the light of the above statement, choose the most appropriate answer from the options given below :",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "correct_option_labels": [
+          "B"
+        ]
+      },
+      "explanation": {
+        "solution_markdown": "Aminobenzene and aniline both refer to the same compound, $C_6H_5NH_2$ (phenylamine). Hence Statement I is correct and Statement II is incorrect (matching source solution).",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "easy",
+        "blooms_level": "remember",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 1
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "f2c5da59-02b6-5d0a-b3b0-ba816afce3cd",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+        "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+        "page_number": 9
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "Both Statement I and Statement II correct"
+        },
+        {
+          "label": "B",
+          "text": "Statement I is correct but Statement II incorrect"
+        },
+        {
+          "label": "C",
+          "text": "Statement I is incorrect but Statement II correct"
+        },
+        {
+          "label": "D",
+          "text": "Both Statement I and Statement I are incorrect"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "5deabe38-bce7-51d1-89d0-ecbeadc11c8a",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2024,
+        "shift": "2024-02-01_shift-1",
+        "paper_code": null,
+        "section_name": "Section A",
+        "question_number": "13",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Chemistry",
+        "chapter": "Some Basic Principles of Organic Chemistry",
+        "micro_concepts": [
+          "Electronic Effects and Reaction Intermediates"
+        ]
+      },
+      "question_type": "mcq_single",
+      "language": "en",
+      "content": {
+        "stem": "Ionic reactions with organic compounds proceed through :\n(A) homolytic bond cleavage\n(B) heterolytic bond cleavage\n(C) free radical formation\n(D) primary free radical\n(E) secondary free radical\nChoose the correct answer from the options given below :",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "correct_option_labels": [
+          "C"
+        ]
+      },
+      "explanation": {
+        "solution_markdown": "Ionic reactions in organic chemistry proceed via heterolytic bond cleavage, where one fragment retains both bonding electrons to generate charged intermediates (carbocations/carbanions) rather than free radicals (matching source solution option 3).",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "easy",
+        "blooms_level": "remember",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 1
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "f2c5da59-02b6-5d0a-b3b0-ba816afce3cd",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+        "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+        "page_number": 11
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "(A) only"
+        },
+        {
+          "label": "B",
+          "text": "(C) only"
+        },
+        {
+          "label": "C",
+          "text": "(B) only"
+        },
+        {
+          "label": "D",
+          "text": "(D) and (E) only"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "question_id": "59a8fd47-ef7d-54e2-bc17-09b8a2574301",
+      "context_id": null,
+      "exam_context": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2024,
+        "shift": "2024-02-01_shift-1",
+        "paper_code": null,
+        "section_name": "Section B",
+        "question_number": "21",
+        "internal_choice_group": null
+      },
+      "taxonomy": {
+        "subject": "Chemistry",
+        "chapter": "Some Basic Principles of Organic Chemistry",
+        "micro_concepts": [
+          "Stereoisomerism and Conformations"
+        ]
+      },
+      "question_type": "numerical",
+      "language": "en",
+      "content": {
+        "stem": "Number of optical isomers possible for 2-chlorobutane",
+        "has_latex": false
+      },
+      "answer": {
+        "is_dropped": false,
+        "numerical": {
+          "exact_value": 2,
+          "min_value": 2,
+          "max_value": 2
+        }
+      },
+      "explanation": {
+        "solution_markdown": "2-chlorobutane ($\\text{CH}_3\\text{-C}^*\\text{H(Cl)-CH}_2\\text{CH}_3$) contains 1 asymmetric (chiral) carbon center at C-2, so it exists as $2^1 = 2$ optically active stereoisomers: (+)/(R)-2-chlorobutane and (-)/(S)-2-chlorobutane.",
+        "provenance": "subject_expert"
+      },
+      "metadata": {
+        "difficulty": "easy",
+        "blooms_level": "apply",
+        "marking_scheme": {
+          "positive_marks": 4,
+          "negative_marks": 0
+        }
+      },
+      "source_reference": {
+        "raw_file_id": "f2c5da59-02b6-5d0a-b3b0-ba816afce3cd",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+        "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985",
+        "page_number": 18
+      },
+      "validation": {
+        "status": "verified",
+        "confidence_score": 0.99,
+        "issues": []
+      }
+    }
+  ],
+  "shared_contexts": [],
+  "answer_keys": [
+    {
+      "schema_version": "1.0.0",
+      "answer_key_id": "6009cb98-2366-5cec-926c-8d5bdd49f812",
+      "exam_name": "jee-main",
+      "year": 2024,
+      "paper_code": null,
+      "shift": "2024-02-01_shift-1",
+      "key_type": "expert_reviewed",
+      "is_canonical": true,
+      "published_date": null,
+      "source_reference": {
+        "raw_file_id": "f2c5da59-02b6-5d0a-b3b0-ba816afce3cd",
+        "s3_bucket": "exam-prep-datalake-c259b675",
+        "s3_key": "raw/college_entrance/jee-main/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+        "raw_sha256": "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985"
+      },
+      "entries": [
+        {
+          "question_id": "10b281de-36a8-5643-a2c6-75792a766fcf",
+          "question_number": "5",
+          "is_dropped": false,
+          "correct_option_labels": [
+            "D"
+          ],
+          "remarks": "DEMO-CHE-01: verified against PDF key & deterministic check."
+        },
+        {
+          "question_id": "ee0d9dec-76cf-50dd-8d82-e14ced13a986",
+          "question_number": "10",
+          "is_dropped": false,
+          "correct_option_labels": [
+            "B"
+          ],
+          "remarks": "DEMO-CHE-02: verified against PDF key & deterministic check."
+        },
+        {
+          "question_id": "5deabe38-bce7-51d1-89d0-ecbeadc11c8a",
+          "question_number": "13",
+          "is_dropped": false,
+          "correct_option_labels": [
+            "C"
+          ],
+          "remarks": "DEMO-CHE-03: verified against PDF key & deterministic check."
+        },
+        {
+          "question_id": "59a8fd47-ef7d-54e2-bc17-09b8a2574301",
+          "question_number": "21",
+          "is_dropped": false,
+          "numerical_answer": {
+            "exact_value": 2,
+            "min_value": 2,
+            "max_value": 2
+          },
+          "remarks": "DEMO-CHE-04: verified against PDF key & deterministic check."
+        }
+      ]
+    }
+  ],
+  "critic_verifications": [
+    {
+      "question_id": "10b281de-36a8-5643-a2c6-75792a766fcf",
+      "independent_answer": "D",
+      "extracted_answer": "D",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "F- (Z=9), Ne (Z=10), Na+ (Z=11) all have 10 electrons; size decreases as nuclear charge Z increases == Option D.",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "ee0d9dec-76cf-50dd-8d82-e14ced13a986",
+      "independent_answer": "B",
+      "extracted_answer": "B",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "C6H5NH2 is both aminobenzene and aniline -> Statement I true, Statement II false == Option B.",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "5deabe38-bce7-51d1-89d0-ecbeadc11c8a",
+      "independent_answer": "C",
+      "extracted_answer": "C",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "Heterolytic cleavage produces ionic intermediates (not homolytic radical cleavage) == Option C ((B) only).",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    },
+    {
+      "question_id": "59a8fd47-ef7d-54e2-bc17-09b8a2574301",
+      "independent_answer": "2",
+      "extracted_answer": "2",
+      "answers_match": true,
+      "deterministic_math_check_passed": true,
+      "verification_status": "verified",
+      "reasoning_summary": "2-chlorobutane has n=1 chiral center -> 2^1 = 2 optical isomers == Correct Answer 2 in PDF.",
+      "identified_issues": [],
+      "confidence_score": 0.99,
+      "requires_human_review": false,
+      "attempts": 1,
+      "agent_available": true
+    }
+  ],
+  "rejected_items": [],
+  "uncertainty_flags": [],
+  "extraction_mode": "deterministic_fallback",
+  "status": "success",
+  "warnings": [],
+  "errors": []
+}

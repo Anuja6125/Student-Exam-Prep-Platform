@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "question_id": "44444444-4444-4444-8444-444444444401",
+  "context_id": null,
+  "exam_context": {
+    "exam_category": "state_govt",
+    "exam_name": "mpsc-rajyaseva",
+    "exam_stage": "prelims",
+    "year": 2023,
+    "shift": "paper-1",
+    "paper_code": "Set-C",
+    "section_name": "Maharashtra Geography",
+    "question_number": "42",
+    "internal_choice_group": null
+  },
+  "taxonomy": {
+    "subject": "Maharashtra Geography",
+    "chapter": "Rivers and Dams of Maharashtra",
+    "micro_concepts": [
+      "Major Hydroelectric Projects in Maharashtra",
+      "Godavari and Krishna River Basins"
+    ]
+  },
+  "question_type": "match_following",
+  "language": "mr",
+  "content": {
+    "stem": "खालील धरणे आणि त्या संबंधित नद्या यांच्या योग्य जोड्या जुळवा:",
+    "has_latex": false
+  },
+  "format_data": {
+    "match_columns": {
+      "list_1_title": "धरण (Dam)",
+      "list_2_title": "नदी (River)",
+      "list_1": [
+        { "key": "a", "text": "जायकवाडी" },
+        { "key": "b", "text": "कोयना" },
+        { "key": "c", "text": "उजनी" },
+        { "key": "d", "text": "भंडारदरा" }
+      ],
+      "list_2": [
+        { "key": "1", "text": "भीमा" },
+        { "key": "2", "text": "गोदावरी" },
+        { "key": "3", "text": "प्रवरा" },
+        { "key": "4", "text": "कोयना" }
+      ]
+    }
+  },
+  "options": [
+    { "label": "1", "text": "a-2, b-4, c-1, d-3" },
+    { "label": "2", "text": "a-1, b-4, c-2, d-3" },
+    { "label": "3", "text": "a-2, b-3, c-1, d-4" },
+    { "label": "4", "text": "a-3, b-4, c-1, d-2" }
+  ],
+  "answer": {
+    "is_dropped": false,
+    "correct_option_labels": ["1"],
+    "answer_key_ref": {
+      "key_type": "official_final",
+      "source_file_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbb004"
+    }
+  },
+  "explanation": {
+    "solution_markdown": "जायकवाडी (गोदावरी), कोयना (कोयना), उजनी (भीमा), आणि भंडारदरा (प्रवरा) या योग्य जोड्या आहेत.",
+    "shortcut_method": null,
+    "provenance": "subject_expert"
+  },
+  "metadata": {
+    "difficulty": "easy",
+    "blooms_level": "remember",
+    "estimated_time_seconds": 45,
+    "marking_scheme": {
+      "positive_marks": 2,
+      "negative_marks": 0.5,
+      "unattempted_marks": 0,
+      "partial_marking": false,
+      "partial_marking_rule": null
+    }
+  },
+  "translations": [
+    {
+      "language": "en",
+      "stem": "Match the following dams with their corresponding rivers in Maharashtra:",
+      "options": [
+        { "label": "1", "text": "a-2, b-4, c-1, d-3" },
+        { "label": "2", "text": "a-1, b-4, c-2, d-3" },
+        { "label": "3", "text": "a-2, b-3, c-1, d-4" },
+        { "label": "4", "text": "a-3, b-4, c-1, d-2" }
+      ],
+      "explanation_markdown": "Jayakwadi is on Godavari, Koyna on Koyna, Ujani on Bhima, and Bhandardara on Pravara."
+    }
+  ],
+  "source_reference": {
+    "raw_file_id": "cccccccc-cccc-4ccc-8ccc-ccccccccc004",
+    "s3_bucket": "exam-prep-datalake-c259b675",
+    "s3_key": "raw/state-govt/mpsc-rajyaseva/2023/gs-paper-1/set-c/7c2a91e4f0b3_mpsc-prelims-2023-gs1.pdf",
+    "s3_version_id": null,
+    "raw_sha256": "7c2a91e4f0b31234567890abcdef1234567890abcdef1234567890abcdef1234",
+    "page_number": 14,
+    "extracted_json_file_id": "dddddddd-dddd-4ddd-8ddd-ddddddddd004"
+  },
+  "validation": {
+    "status": "verified",
+    "confidence_score": 0.97,
+    "issues": []
+  }
+}

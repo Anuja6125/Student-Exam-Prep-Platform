@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sepp.internal/schemas/processed/shared-context.schema.json",
+  "title": "SEPP Shared Question Context (Passage / Case Study / DI Set)",
+  "description": "Standalone JSON schema for passages, case studies, and Data Interpretation stimuli shared by multiple questions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "context_id",
+    "context_type",
+    "language",
+    "body_markdown",
+    "has_latex",
+    "source_reference"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "context_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "context_type": {
+      "type": "string",
+      "enum": ["reading_passage", "case_study", "data_interpretation", "shared_diagram", "legal_passage"]
+    },
+    "title": { "type": ["string", "null"] },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "body_markdown": { "type": "string", "minLength": 1 },
+    "has_latex": { "type": "boolean" },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["headers", "rows"],
+        "properties": {
+          "caption": { "type": ["string", "null"] },
+          "headers": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "rows": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file_id", "s3_bucket", "s3_key", "role", "mime_type"],
+        "properties": {
+          "file_id": { "type": "string", "format": "uuid" },
+          "s3_bucket": { "type": "string", "minLength": 1 },
+          "s3_key": { "type": "string", "minLength": 1 },
+          "s3_version_id": { "type": ["string", "null"] },
+          "role": { "type": "string", "enum": ["passage_chart", "stem_diagram"] },
+          "mime_type": { "type": "string", "minLength": 1 },
+          "alt_text": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "translations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["language", "body_markdown"],
+        "properties": {
+          "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+          "title": { "type": ["string", "null"] },
+          "body_markdown": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "source_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw_file_id", "s3_bucket", "s3_key", "raw_sha256"],
+      "properties": {
+        "raw_file_id": { "type": "string", "format": "uuid" },
+        "s3_bucket": { "type": "string", "minLength": 1 },
+        "s3_key": { "type": "string", "minLength": 1 },
+        "s3_version_id": { "type": ["string", "null"] },
+        "raw_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "page_number": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    }
+  }
+}

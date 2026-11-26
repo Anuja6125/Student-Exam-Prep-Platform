@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "context_id": "99999999-9999-4999-8999-999999999901",
+  "context_type": "case_study",
+  "title": "Optical Fibres in High-Speed Communication",
+  "language": "en",
+  "body_markdown": "Optical fibres transmit light signals over long distances with minimal loss using the principle of **Total Internal Reflection (TIR)**. A standard step-index fibre consists of a high-refractive-index glass core surrounded by a lower-refractive-index cladding.",
+  "has_latex": false,
+  "tables": [
+    {
+      "caption": "Step-Index Optical Fibre Specifications",
+      "headers": ["Layer", "Material", "Refractive Index"],
+      "rows": [
+        ["Core", "Doped Silica ($n_1$)", "1.48"],
+        ["Cladding", "Pure Silica ($n_2$)", "1.44"]
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "file_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaa009",
+      "s3_bucket": "exam-prep-datalake-c259b675",
+      "s3_key": "processed/school-board/cbse-class-12/2024/physics/set-1/9d4e71b20c8a/v1.0/assets/q29-optical-fibre.png",
+      "s3_version_id": null,
+      "role": "passage_chart",
+      "mime_type": "image/png",
+      "alt_text": "Cross-section of an optical fibre showing light ray undergoing total internal reflection inside the core."
+    }
+  ],
+  "source_reference": {
+    "raw_file_id": "cccccccc-cccc-4ccc-8ccc-ccccccccc003",
+    "s3_bucket": "exam-prep-datalake-c259b675",
+    "s3_key": "raw/school-board/cbse-class-12/2024/physics/set-1/9d4e71b20c8a_cbse-12-physics-2024.pdf",
+    "s3_version_id": null,
+    "raw_sha256": "9d4e71b20c8a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef012345",
+    "page_number": 11
+  }
+}

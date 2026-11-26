@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "answer_key_id": "eeeeeeee-eeee-4eee-8eee-eeeeeeeee001",
+  "exam_name": "upsc-cse",
+  "year": 2024,
+  "paper_code": "Set-A",
+  "shift": "gs-paper-1",
+  "key_type": "official_final",
+  "is_canonical": true,
+  "published_date": "2025-04-28",
+  "source_reference": {
+    "raw_file_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbb002",
+    "s3_bucket": "exam-prep-datalake-c259b675",
+    "s3_key": "raw/central-govt/upsc-cse/2024/gs-paper-1/set-a/f1e2d3c4b5a6_upsc-2024-final-key-gs1.pdf",
+    "s3_version_id": null,
+    "raw_sha256": "f1e2d3c4b5a60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0"
+  },
+  "entries": [
+    {
+      "question_id": "22222222-2222-4222-8222-222222222201",
+      "question_number": "17",
+      "is_dropped": false,
+      "correct_option_labels": ["B"],
+      "numerical_answer": null,
+      "remarks": null
+    },
+    {
+      "question_id": null,
+      "question_number": "63",
+      "is_dropped": true,
+      "correct_option_labels": [],
+      "numerical_answer": null,
+      "remarks": "Question dropped by UPSC in final answer key."
+    }
+  ]
+}
