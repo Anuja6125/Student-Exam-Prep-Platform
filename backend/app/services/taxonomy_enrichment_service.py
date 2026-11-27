@@ -105,18 +105,131 @@ class TaxonomyEnrichmentService:
         api_key: str | None = None,
         model_name: str | None = None,
         genai_client: Any | None = None,
-        enable_gemini_fallback: bool = True,
+        enable_gemini_fallback: bool | None = None,
+        provider: Literal["local", "gemini", "hybrid"] | None = None,
     ) -> None:
         settings = get_settings()
         self.min_confidence = min_confidence
         self._api_key = api_key if api_key is not None else settings.gemini_api_key
         self.model_name = model_name or settings.gemini_model
         self._client = genai_client
-        self.enable_gemini_fallback = enable_gemini_fallback
+        if provider is not None:
+            self.provider = provider
+        elif genai_client is not None or api_key is not None:
+            self.provider = "gemini"
+        elif enable_gemini_fallback is True:
+            self.provider = "hybrid"
+        elif enable_gemini_fallback is False:
+            self.provider = "local"
+        else:
+            self.provider = settings.taxonomy_provider
+
+        if enable_gemini_fallback is None:
+            self.enable_gemini_fallback = self.provider != "local"
+        else:
+            self.enable_gemini_fallback = enable_gemini_fallback
 
     def is_gemini_available(self) -> bool:
+        if self.provider == "local":
+            return False
         return self.enable_gemini_fallback and (
             self._client is not None or bool(self._api_key and self._api_key.strip())
+        )
+
+    def classify_question_dict(
+        self,
+        question: dict[str, Any],
+        subject_name: str | None = None,
+    ) -> QuestionTaxonomyProposal:
+        """Classify an in-memory question dict using deterministic rules (and optional Gemini if configured)."""
+        ec = question.get("exam_context") if isinstance(question.get("exam_context"), dict) else {}
+        tax = question.get("taxonomy") if isinstance(question.get("taxonomy"), dict) else {}
+        content = question.get("content") if isinstance(question.get("content"), dict) else {}
+        format_data = question.get("format_data") if isinstance(question.get("format_data"), dict) else {}
+        options = question.get("options") if isinstance(question.get("options"), list) else []
+        exp = question.get("explanation") if isinstance(question.get("explanation"), dict) else {}
+
+        subj = (subject_name or str(tax.get("subject") or "General")).strip()
+        q_num = str(ec.get("question_number") or "?")
+        try:
+            q_id = uuid.UUID(str(question.get("question_id")))
+        except (ValueError, TypeError):
+            q_id = uuid.uuid4()
+
+        stem_text = " ".join(
+            str(x)
+            for x in (
+                content.get("stem") or "",
+                format_data.get("assertion") or "",
+                format_data.get("reason") or "",
+            )
+            if x
+        )
+        options_text = " ".join(
+            f"{o.get('label', '')}: {o.get('text', '')}"
+            for o in options
+            if isinstance(o, dict)
+        )
+        reasoning_corpus = str(exp.get("solution_markdown") or "").strip()
+
+        det_chapter, det_concepts, det_conf, det_signals, det_reason = (
+            self._score_deterministic_signatures(
+                subject_name=subj,
+                stem_text=stem_text,
+                options_text=options_text,
+                reasoning_corpus=reasoning_corpus,
+            )
+        )
+        if det_chapter and det_conf >= self.min_confidence:
+            return QuestionTaxonomyProposal(
+                question_id=q_id,
+                question_number=q_num,
+                subject_name=subj,
+                proposed_chapter=det_chapter,
+                proposed_micro_concepts=det_concepts,
+                confidence=det_conf,
+                classification_method="deterministic",
+                matched_signals=det_signals,
+                reasoning=det_reason,
+                requires_human_review=False,
+                status="proposed",
+            )
+
+        if self.is_gemini_available():
+            dummy_q = Question(
+                question_id=q_id,
+                subject_id=uuid.uuid4(),
+                question_type=str(question.get("question_type") or "mcq_single"),
+                stem_markdown=stem_text or "question",
+                content_hash="0" * 64,
+                raw_file_id=uuid.uuid4(),
+            )
+            gem_prop = self._classify_with_gemini(
+                q_model=dummy_q,
+                subject_name=subj,
+                q_num=q_num,
+                stem_text=stem_text,
+                options_text=options_text,
+                reasoning_corpus=reasoning_corpus,
+            )
+            if gem_prop is not None:
+                return gem_prop
+
+        return QuestionTaxonomyProposal(
+            question_id=q_id,
+            question_number=q_num,
+            subject_name=subj,
+            proposed_chapter=None,
+            proposed_micro_concepts=[],
+            confidence=det_conf,
+            classification_method="unclassified",
+            matched_signals=det_signals,
+            reasoning=(
+                f"Insufficient multi-signal evidence (confidence={det_conf:.2f} < "
+                f"threshold={self.min_confidence:.2f}). {det_reason}"
+            ),
+            requires_human_review=True,
+            status="requires_human_review",
         )
 
     def _get_client(self) -> Any:
@@ -410,7 +523,7 @@ class TaxonomyEnrichmentService:
         subj_code = subject_name.strip().lower()
         scored: list[tuple[float, MicroConceptSignature, list[str]]] = []
 
-        combined_math_target = f"{stem_text} {options_text}"
+        combined_math_target = f"{stem_text} {options_text} {reasoning_corpus}"
 
         for sig in DETERMINISTIC_SIGNATURES:
             if sig.subject_code != subj_code:
@@ -442,9 +555,12 @@ class TaxonomyEnrichmentService:
             reason_hits = [
                 p.pattern for p in sig.reasoning_patterns if p.search(reasoning_corpus)
             ]
-            if reason_hits:
+            if len(reason_hits) >= 1:
                 score += 0.15
                 signals.append(f"reasoning:{reason_hits[0][:36]}")
+            if len(reason_hits) >= 2:
+                score += 0.15
+                signals.append(f"reasoning_2:{reason_hits[1][:36]}")
 
             # Require at least 2 distinct supporting signals (never classify on a single keyword)
             if len(signals) < 2:

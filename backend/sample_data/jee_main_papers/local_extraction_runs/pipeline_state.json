@@ -1,0 +1,986 @@
+{
+  "extracted_files": {
+    "1a221d1dac007fc840902d240275b5fa64c8df20a93a8b7775e10ed0752c879c": {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-2/JEE_Main_2022_24_June_2nd_shift_Chemistry_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\1a221d1dac007fc8_JEE_Main_2022_24_June_2nd_shift_Chemistry_Question_Paper_text_all.json",
+      "bundles_count": 2,
+      "questions_count": 30
+    },
+    "0d791a13f877c35214133d5f3ddebc5fe3a01edf8a47da550c050d5e6a3d97d0": {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Chemistry_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\0d791a13f877c352_JEE_Main_2023_10_April_1st_shift_Chemistry_Question_Paper_text_all.json",
+      "bundles_count": 2,
+      "questions_count": 31
+    },
+    "fa118659df056886d43ec0f3dc064f19e8403840334eed9549001f813f946988": {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-2/JEE_Main_2023_10_April_2nd_shift_Chemistry_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\fa118659df056886_JEE_Main_2023_10_April_2nd_shift_Chemistry_Question_Paper_text_all.json",
+      "bundles_count": 2,
+      "questions_count": 31
+    },
+    "7ee70800a44bd19d600eaa80d60197cb66e5dcca773977b001eb3ca0012bba0f": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-2/JEE_Main_2024_1_Feb_2nd_shift_Chemistry_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\7ee70800a44bd19d_JEE_Main_2024_1_Feb_2nd_shift_Chemistry_Question_Paper_text_all.json",
+      "bundles_count": 2,
+      "questions_count": 30
+    },
+    "9a516ff2b421f85418914d8e07eb3b93795d79991f7981a5771840d12d0351b9": {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Chemistry_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\9a516ff2b421f854_JEE_Main_2022_24_June_1st_shift_Chemistry_Question_Paper_text_all.json",
+      "bundles_count": 2,
+      "questions_count": 31
+    },
+    "51da1f17d8f940924c46b5eaca300e5f7d3103bb42e825134bae80ad8d954d39": {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Physics_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\51da1f17d8f94092_JEE_Main_2023_10_April_1st_shift_Physics_Question_Paper_text_all.json",
+      "bundles_count": 1,
+      "questions_count": 30
+    },
+    "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\a2685cf5c11369b5_JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper_text_all.json",
+      "bundles_count": 1,
+      "questions_count": 29
+    },
+    "fe8caa443afcc8e553f7a5a0177f71ff737cb9182a6650a481326c6f219ee4b3": {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Maths_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\fe8caa443afcc8e5_JEE_Main_2022_24_June_1st_shift_Maths_Question_Paper_text_all.json",
+      "bundles_count": 1,
+      "questions_count": 27
+    },
+    "f9593fcecb053918cfca353566db6ec7b197f0a55a00c7977362a7b430b9eb9e": {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-2/JEE_Main_2022_24_June_2nd_shift_Physics_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\f9593fcecb053918_JEE_Main_2022_24_June_2nd_shift_Physics_Question_Paper_text_all.json",
+      "bundles_count": 2,
+      "questions_count": 30
+    },
+    "ff5c70fccad91a942f1a5f6a121b15a1223ec609ab73499767bc1d6950915965": {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-2/JEE_Main_2022_24_June_2nd_shift_Maths_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\ff5c70fccad91a94_JEE_Main_2022_24_June_2nd_shift_Maths_Question_Paper_text_all.json",
+      "bundles_count": 1,
+      "questions_count": 28
+    },
+    "6371c3d09aa8d4abdd82792d119c35b9ecdd9c97750b87ee6238b0369541e524": {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-2/JEE_Main_2023_10_April_2nd_shift_Physics_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\6371c3d09aa8d4ab_JEE_Main_2023_10_April_2nd_shift_Physics_Question_Paper_text_all.json",
+      "bundles_count": 2,
+      "questions_count": 31
+    },
+    "aa40f2bc0fdde44741bb811bf4fd58618000bd9d9a7691ff16033fd3cd676f8a": {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Physics_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\aa40f2bc0fdde447_JEE_Main_2022_24_June_1st_shift_Physics_Question_Paper_text_all.json",
+      "bundles_count": 2,
+      "questions_count": 31
+    },
+    "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\98aadf570da3acd4_JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper_text_all.json",
+      "bundles_count": 1,
+      "questions_count": 30
+    },
+    "b4d09d33338f0223e210b7747963e6f547c33ca74f4bf43c3c9a653662ac3857": {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-2/JEE_Main_2023_10_April_2nd_shift_Maths_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\b4d09d33338f0223_JEE_Main_2023_10_April_2nd_shift_Maths_Question_Paper_text_all.json",
+      "bundles_count": 1,
+      "questions_count": 30
+    },
+    "e1d829bf26c0c8427fa60178ca23b4c85c013d514f4235192a5b0299b96ff50d": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-2/JEE_Main_2024_1_Feb_2nd_shift_Physics_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\e1d829bf26c0c842_JEE_Main_2024_1_Feb_2nd_shift_Physics_Question_Paper_text_all.json",
+      "bundles_count": 1,
+      "questions_count": 30
+    },
+    "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa": {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\6c96474dcbd8403a_JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper_text_all.json",
+      "bundles_count": 1,
+      "questions_count": 29
+    },
+    "241de2e63ca6c83adddfc30d1f29723c38b97ee859685c2be5b0b38e13d2caeb": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-2/JEE_Main_2024_1_Feb_2nd_shift_Maths_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\241de2e63ca6c83a_JEE_Main_2024_1_Feb_2nd_shift_Maths_Question_Paper_text_all.json",
+      "bundles_count": 1,
+      "questions_count": 30
+    },
+    "e919a612c5cdf25c4711ee8db33ff9fa224e2c4ac4a47172458678ca9e584d85": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Maths_Question_Paper.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\e919a612c5cdf25c_JEE_Main_2024_1_Feb_1st_shift_Maths_Question_Paper_text_all.json",
+      "bundles_count": 1,
+      "questions_count": 30
+    },
+    "9c2f7bddffc1ee3acb29ac5bfbddca92e1927d850cdcffc4a63494491577b61d": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-06_shift-2/JEE-Main-April-6-Evening-Shift-Questions-with-detailed-solution.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\9c2f7bddffc1ee3a_JEE-Main-April-6-Evening-Shift-Questions-with-detailed-solut_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 88
+    },
+    "aff29cf0565a093449fef659c8bbe9ea8604344dc9de6c441a625f142adba769": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-01-29_shift-2/29_Jan_shift_2.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\aff29cf0565a0934_29_Jan_shift_2_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 88
+    },
+    "0ce28f0f43ac43e6d64080556c9c054ea22684b7c19edbc3d15aedfb8f3483b8": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-04_shift-1/JEE-Main-April-4-Morning-Shift-Questions-with-detailed-solution.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\0ce28f0f43ac43e6_JEE-Main-April-4-Morning-Shift-Questions-with-detailed-solut_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 90
+    },
+    "435179fc50a66d18e8f4c714010f123bb5bcc7fdf95c4e34a56ad19f98c0daf8": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-01-27_shift-2/27_Jan_Shift_2_2024.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\435179fc50a66d18_27_Jan_Shift_2_2024_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 90
+    },
+    "66ad06845e2056ac7ae1ae5f641b29cb64e2b32cb3190a01bed351629b31db5c": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-01-29_shift-1/29_Jan_Morning_Shift.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\66ad06845e2056ac_29_Jan_Morning_Shift_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 89
+    },
+    "9b848affa3d415937608f6fffe3573d91769641d3ff7c0ff5626100a002ef48f": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-08_shift-1/JEE-Main-April-8-Morning-Shift-Questions-with-detailed-solution.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\9b848affa3d41593_JEE-Main-April-8-Morning-Shift-Questions-with-detailed-solut_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 90
+    },
+    "f7a117ed32b63c28b44170852b21b738e17f5ac03b6bb93d6ca20e1361f38ce0": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-04_shift-2/JEE-Main-April-4-Evening-Shift-Questions-with-detailed-solution.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\f7a117ed32b63c28_JEE-Main-April-4-Evening-Shift-Questions-with-detailed-solut_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 89
+    },
+    "ba091630db8b4cbbb807b3e46a5817ac7d04dc9f00c1de5e1b7e21b2b080ae30": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-05_shift-2/JEE-Main-April-5-Evening-Shift-Questions-with-detailed-solution.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\ba091630db8b4cbb_JEE-Main-April-5-Evening-Shift-Questions-with-detailed-solut_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 88
+    },
+    "8dad7d06387501245e5f00a47432b52230ac4871e4a392765b68a5f0d8a7e6ae": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-05_shift-1/JEE-Main-April-5-Morning-Shift-Questions-with-detailed-solution.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\8dad7d0638750124_JEE-Main-April-5-Morning-Shift-Questions-with-detailed-solut_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 88
+    },
+    "f8cfc2c4c98f5085bcba6d0384c239b015b77befaa378c4dfb3eaf092551ad84": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-08_shift-2/JEE-Main-April-8-Evening-Shift-Questions-with-detailed-solution.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\f8cfc2c4c98f5085_JEE-Main-April-8-Evening-Shift-Questions-with-detailed-solut_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 86
+    },
+    "e5fc2e1a0a7d803eb84d3ad51c4ca1144a2eac3759f4531efa8ff86bc062932b": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-09_shift-1/JEE-Main-April-9-Morning-Shift-Questions-with-detailed-solution.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\e5fc2e1a0a7d803e_JEE-Main-April-9-Morning-Shift-Questions-with-detailed-solut_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 87
+    },
+    "d49bee560da49b94201d0ede338cd6367ffd273feee8c2a25f7457d57ecc0d17": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-09_shift-2/JEE-Main-April-9-Evening-Shift-Questions-with-detailed-solution.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\d49bee560da49b94_JEE-Main-April-9-Evening-Shift-Questions-with-detailed-solut_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 87
+    },
+    "db007688212f45471fcea3a848af427d4a439a7e6f85116843c894f0b3b51af4": {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-06_shift-1/JEE-Main-April-6-Morning-Shift-Questions-with-detailed-solution.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\db007688212f4547_JEE-Main-April-6-Morning-Shift-Questions-with-detailed-solut_text_all.json",
+      "bundles_count": 3,
+      "questions_count": 87
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821": {
+      "local_path": "sample_data/jee_main_papers/2021/2021-02-24_to_26_all-shifts/JEE-Main-February-2021-Official-Question-Papers_cp1xZN2.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\2d2c01e5e38574c0_JEE-Main-February-2021-Official-Question-Papers_cp1xZN2_text_all.json",
+      "bundles_count": 18,
+      "questions_count": 539
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883": {
+      "local_path": "sample_data/jee_main_papers/2021/2021-03-16_to_18_all-shifts/JEE-Main-March-2021-Official-Question-Papers.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\172cd5b34564a8cd_JEE-Main-March-2021-Official-Question-Papers_text_all.json",
+      "bundles_count": 18,
+      "questions_count": 540
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493": {
+      "local_path": "sample_data/jee_main_papers/2025/2025-01-22_to_29_all-shifts/ilovepdf_merged_3.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\af47f0fff667a679_ilovepdf_merged_3_text_all.json",
+      "bundles_count": 24,
+      "questions_count": 598
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa": {
+      "local_path": "sample_data/jee_main_papers/2025/2025-04-02_to_08_all-shifts/JEE_Main_2025_-_April_Session_Question_Paper_with_Solution.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\53f43f41bbc7b552_JEE_Main_2025_-_April_Session_Question_Paper_with_Solution_text_all.json",
+      "bundles_count": 24,
+      "questions_count": 648
+    },
+    "b24c5b88824e3fd9fc0217119db3aaea094a4b63eb0709adacf9dd71f679030c": {
+      "local_path": "sample_data/jee_main_papers/2021/2021-03-16_shift-1/16_march_2021_shift_1.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\b24c5b88824e3fd9_16_march_2021_shift_1_ocr_2.json",
+      "bundles_count": 1,
+      "questions_count": 2
+    },
+    "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5": {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-2/24-06-2022_shift_2.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\02a9ce9725dbae07_24-06-2022_shift_2_ocr_2.json",
+      "bundles_count": 1,
+      "questions_count": 6
+    },
+    "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a": {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-25_shift-2/25-06-2022_shift_2.pdf",
+      "cache_file": "sample_data\\jee_main_papers\\local_extraction_runs\\bundles\\e4bfea639d1e6435_25-06-2022_shift_2_ocr_2.json",
+      "bundles_count": 1,
+      "questions_count": 8
+    }
+  },
+  "committed_files": {
+    "1a221d1dac007fc840902d240275b5fa64c8df20a93a8b7775e10ed0752c879c:2022-06-24_shift-2:Chemistry": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "e63451d7-160e-4399-a30e-669174e0b88a"
+    },
+    "1a221d1dac007fc840902d240275b5fa64c8df20a93a8b7775e10ed0752c879c:2022-06-24_shift-2:Mathematics": {
+      "inserted_questions": 1,
+      "skipped_questions": 0,
+      "paper_id": "ff49c43d-6cc3-4a9c-9efe-7c6288db53ca"
+    },
+    "0d791a13f877c35214133d5f3ddebc5fe3a01edf8a47da550c050d5e6a3d97d0:2023-04-10_shift-1:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "879f1e5b-b1d0-49ef-950d-e86618396232"
+    },
+    "0d791a13f877c35214133d5f3ddebc5fe3a01edf8a47da550c050d5e6a3d97d0:2023-04-10_shift-1:Mathematics": {
+      "inserted_questions": 1,
+      "skipped_questions": 0,
+      "paper_id": "87e06fc5-06ed-4315-ab1b-2e6b47e30b22"
+    },
+    "fa118659df056886d43ec0f3dc064f19e8403840334eed9549001f813f946988:2023-04-10_shift-2:Chemistry": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "b76f0543-22a0-4ab9-89ea-a12d8e26c9fe"
+    },
+    "fa118659df056886d43ec0f3dc064f19e8403840334eed9549001f813f946988:2023-04-10_shift-2:Mathematics": {
+      "inserted_questions": 1,
+      "skipped_questions": 0,
+      "paper_id": "0fcac283-ceec-4dde-9bae-710136fd34ba"
+    },
+    "7ee70800a44bd19d600eaa80d60197cb66e5dcca773977b001eb3ca0012bba0f:2024-02-01_shift-2:Chemistry": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "80e94ffe-44d8-4142-a724-e5265964af1b"
+    },
+    "7ee70800a44bd19d600eaa80d60197cb66e5dcca773977b001eb3ca0012bba0f:2024-02-01_shift-2:Mathematics": {
+      "inserted_questions": 1,
+      "skipped_questions": 0,
+      "paper_id": "823e91e0-eeb6-4dd0-af07-d588022113f3"
+    },
+    "9a516ff2b421f85418914d8e07eb3b93795d79991f7981a5771840d12d0351b9:2022-06-24_shift-1:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "323ecf00-f4d8-402d-821a-ee286b4fc6bd"
+    },
+    "9a516ff2b421f85418914d8e07eb3b93795d79991f7981a5771840d12d0351b9:2022-06-24_shift-1:Mathematics": {
+      "inserted_questions": 1,
+      "skipped_questions": 0,
+      "paper_id": "681703cb-36b1-4484-8337-ec25f596b84a"
+    },
+    "51da1f17d8f940924c46b5eaca300e5f7d3103bb42e825134bae80ad8d954d39:apr-10_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "2617b945-3d99-40f0-bb94-1d588981be25"
+    },
+    "a2685cf5c11369b58a2160dd30a1902965ca1a658338a479eb89a6d82dc7d985:2024-02-01_shift-1:Chemistry": {
+      "inserted_questions": 27,
+      "skipped_questions": 0,
+      "paper_id": "e4bb5612-a217-4d6c-9c22-873281af0f03"
+    },
+    "fe8caa443afcc8e553f7a5a0177f71ff737cb9182a6650a481326c6f219ee4b3:2022-06-24_shift-1:Mathematics": {
+      "inserted_questions": 26,
+      "skipped_questions": 0,
+      "paper_id": "c8fc1d52-5a09-479c-b2cf-9978a1b9ce2f"
+    },
+    "f9593fcecb053918cfca353566db6ec7b197f0a55a00c7977362a7b430b9eb9e:jun-24_shift-2:Physics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "683329cc-a4f3-44f7-8e99-87ead6988363"
+    },
+    "ff5c70fccad91a942f1a5f6a121b15a1223ec609ab73499767bc1d6950915965:2022-06-24_shift-2:Mathematics": {
+      "inserted_questions": 27,
+      "skipped_questions": 0,
+      "paper_id": "c5150be0-cb26-404a-a8f4-a248afbd99aa"
+    },
+    "6371c3d09aa8d4abdd82792d119c35b9ecdd9c97750b87ee6238b0369541e524:apr-10_shift-2:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "12e5e146-2963-45a9-ac18-245c1c740eb4"
+    },
+    "aa40f2bc0fdde44741bb811bf4fd58618000bd9d9a7691ff16033fd3cd676f8a:jun-24_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "8cde6834-b2b8-4386-98e4-b6ba17cb9fb7"
+    },
+    "98aadf570da3acd4baf74973452ae489f8bb96d25511eed222eaf08ffbb36262:feb-01_shift-1:Physics": {
+      "inserted_questions": 27,
+      "skipped_questions": 0,
+      "paper_id": "87946e32-e9d0-4bbb-a2c0-2940b83d402c"
+    },
+    "b4d09d33338f0223e210b7747963e6f547c33ca74f4bf43c3c9a653662ac3857:2023-04-10_shift-2:Mathematics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "b4c783fb-6eae-4fbd-a5dd-6c12c287b3ea"
+    },
+    "e1d829bf26c0c8427fa60178ca23b4c85c013d514f4235192a5b0299b96ff50d:feb-01_shift-2:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "995200ba-781a-4474-8233-272240b96f63"
+    },
+    "6c96474dcbd8403a887bf7f19d86f2ab8796e5c3cc18c06615cf9918b07220aa:2023-04-10_shift-1:Mathematics": {
+      "inserted_questions": 28,
+      "skipped_questions": 0,
+      "paper_id": "cfe169c0-41e6-4a24-b56f-34f5662c5256"
+    },
+    "241de2e63ca6c83adddfc30d1f29723c38b97ee859685c2be5b0b38e13d2caeb:2024-02-01_shift-2:Mathematics": {
+      "inserted_questions": 28,
+      "skipped_questions": 0,
+      "paper_id": "127f5c79-286c-4b00-b48d-05fc7ad00e16"
+    },
+    "e919a612c5cdf25c4711ee8db33ff9fa224e2c4ac4a47172458678ca9e584d85:2024-02-01_shift-1:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "c21876c3-0401-4b74-a70c-d563fce224cb"
+    },
+    "9c2f7bddffc1ee3acb29ac5bfbddca92e1927d850cdcffc4a63494491577b61d:apr-06_shift-2:Physics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "1d2dfa94-e228-4f76-a9ae-8e80550d5875"
+    },
+    "9c2f7bddffc1ee3acb29ac5bfbddca92e1927d850cdcffc4a63494491577b61d:apr-06_shift-2:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "f3fee500-7629-4438-b921-b44610ab93bc"
+    },
+    "9c2f7bddffc1ee3acb29ac5bfbddca92e1927d850cdcffc4a63494491577b61d:apr-06_shift-2:Mathematics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "e128f0a7-0eb4-44ea-a4da-9478a83a29d0"
+    },
+    "aff29cf0565a093449fef659c8bbe9ea8604344dc9de6c441a625f142adba769:jan-29_shift-2:Physics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "1d87f704-cf54-4ce5-ba55-01c3939b5fb4"
+    },
+    "aff29cf0565a093449fef659c8bbe9ea8604344dc9de6c441a625f142adba769:jan-29_shift-2:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "ff2ad110-e7f9-4be4-9dd6-9a6d278e2039"
+    },
+    "aff29cf0565a093449fef659c8bbe9ea8604344dc9de6c441a625f142adba769:jan-29_shift-2:Mathematics": {
+      "inserted_questions": 28,
+      "skipped_questions": 0,
+      "paper_id": "e42122cb-ef1b-4f34-8422-6debdf099afd"
+    },
+    "0ce28f0f43ac43e6d64080556c9c054ea22684b7c19edbc3d15aedfb8f3483b8:apr-04_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "7b7d1738-7c03-457e-a545-823a3caff848"
+    },
+    "0ce28f0f43ac43e6d64080556c9c054ea22684b7c19edbc3d15aedfb8f3483b8:apr-04_shift-1:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "54e236d6-f3e4-4d0c-8686-3671d9ff912c"
+    },
+    "0ce28f0f43ac43e6d64080556c9c054ea22684b7c19edbc3d15aedfb8f3483b8:apr-04_shift-1:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "fc847701-1645-463e-aa0c-e4306d1ffeba"
+    },
+    "435179fc50a66d18e8f4c714010f123bb5bcc7fdf95c4e34a56ad19f98c0daf8:jan-27_shift-2:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "b7b67d17-9194-45fb-82ed-700a920932c1"
+    },
+    "435179fc50a66d18e8f4c714010f123bb5bcc7fdf95c4e34a56ad19f98c0daf8:jan-27_shift-2:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "993e0cdc-f782-4575-a2bf-1fa408e3fc64"
+    },
+    "435179fc50a66d18e8f4c714010f123bb5bcc7fdf95c4e34a56ad19f98c0daf8:jan-27_shift-2:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "a4999f56-9684-4c0a-8d74-cbb97b237ea8"
+    },
+    "66ad06845e2056ac7ae1ae5f641b29cb64e2b32cb3190a01bed351629b31db5c:jan-29_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "0b66bb05-6321-4b55-92e5-cb0666edd5f6"
+    },
+    "66ad06845e2056ac7ae1ae5f641b29cb64e2b32cb3190a01bed351629b31db5c:jan-29_shift-1:Chemistry": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "beb78eec-1191-4d96-8baf-51c4f2be93ad"
+    },
+    "66ad06845e2056ac7ae1ae5f641b29cb64e2b32cb3190a01bed351629b31db5c:jan-29_shift-1:Mathematics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "043f173f-d5aa-4ddf-9d9b-a1edbe9b4578"
+    },
+    "9b848affa3d415937608f6fffe3573d91769641d3ff7c0ff5626100a002ef48f:apr-08_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "050354dd-911c-4cb7-820b-d52956da7c1b"
+    },
+    "9b848affa3d415937608f6fffe3573d91769641d3ff7c0ff5626100a002ef48f:apr-08_shift-1:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "8fa17856-824e-48be-b6f9-ea9ccdf8ef82"
+    },
+    "9b848affa3d415937608f6fffe3573d91769641d3ff7c0ff5626100a002ef48f:apr-08_shift-1:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "8a839576-3b47-4dfa-b474-66436e05bc69"
+    },
+    "f7a117ed32b63c28b44170852b21b738e17f5ac03b6bb93d6ca20e1361f38ce0:apr-04_shift-2:Physics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "f3934d46-c310-452e-9839-009ab1bf9f16"
+    },
+    "f7a117ed32b63c28b44170852b21b738e17f5ac03b6bb93d6ca20e1361f38ce0:apr-04_shift-2:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "6c3d768b-3501-4c2b-8a85-09215697ea43"
+    },
+    "f7a117ed32b63c28b44170852b21b738e17f5ac03b6bb93d6ca20e1361f38ce0:apr-04_shift-2:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "d0513d3b-31b4-4274-aeb8-f88a4edc4a69"
+    },
+    "ba091630db8b4cbbb807b3e46a5817ac7d04dc9f00c1de5e1b7e21b2b080ae30:apr-05_shift-2:Physics": {
+      "inserted_questions": 28,
+      "skipped_questions": 0,
+      "paper_id": "dd107b3d-853f-4345-86b7-ef13897c92a0"
+    },
+    "ba091630db8b4cbbb807b3e46a5817ac7d04dc9f00c1de5e1b7e21b2b080ae30:apr-05_shift-2:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "efa3a9f0-8862-4c81-950d-0389a52e10f3"
+    },
+    "ba091630db8b4cbbb807b3e46a5817ac7d04dc9f00c1de5e1b7e21b2b080ae30:apr-05_shift-2:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "2ea43b45-6f0a-4aab-825b-e82f693b3818"
+    },
+    "8dad7d06387501245e5f00a47432b52230ac4871e4a392765b68a5f0d8a7e6ae:apr-05_shift-1:Physics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "7df86ab2-fc2a-45aa-a326-6ca715c9c26b"
+    },
+    "8dad7d06387501245e5f00a47432b52230ac4871e4a392765b68a5f0d8a7e6ae:apr-05_shift-1:Chemistry": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "eb981d93-7c13-4b44-bb60-d11022710e30"
+    },
+    "8dad7d06387501245e5f00a47432b52230ac4871e4a392765b68a5f0d8a7e6ae:apr-05_shift-1:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "75074fb9-fe06-46e3-b5d7-a4e289e6bf6e"
+    },
+    "f8cfc2c4c98f5085bcba6d0384c239b015b77befaa378c4dfb3eaf092551ad84:apr-08_shift-2:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "16afce52-7b45-48ca-812d-78d66d450121"
+    },
+    "f8cfc2c4c98f5085bcba6d0384c239b015b77befaa378c4dfb3eaf092551ad84:apr-08_shift-2:Chemistry": {
+      "inserted_questions": 27,
+      "skipped_questions": 0,
+      "paper_id": "53d4e843-c3ee-4d5a-bd12-2b4921fa3773"
+    },
+    "f8cfc2c4c98f5085bcba6d0384c239b015b77befaa378c4dfb3eaf092551ad84:apr-08_shift-2:Mathematics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "5519756f-706b-4c52-ada0-9c875efcff0b"
+    },
+    "e5fc2e1a0a7d803eb84d3ad51c4ca1144a2eac3759f4531efa8ff86bc062932b:apr-09_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "70fb9e60-003c-4c6c-b42e-fe3bc2f700ab"
+    },
+    "e5fc2e1a0a7d803eb84d3ad51c4ca1144a2eac3759f4531efa8ff86bc062932b:apr-09_shift-1:Chemistry": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "8ec66448-25a8-4fd5-a3a5-04e621e4b54a"
+    },
+    "e5fc2e1a0a7d803eb84d3ad51c4ca1144a2eac3759f4531efa8ff86bc062932b:apr-09_shift-1:Mathematics": {
+      "inserted_questions": 28,
+      "skipped_questions": 0,
+      "paper_id": "1c8c07b8-bd07-4b1d-8fea-98d9c1976f75"
+    },
+    "d49bee560da49b94201d0ede338cd6367ffd273feee8c2a25f7457d57ecc0d17:apr-09_shift-2:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "6b359bf2-b154-45d0-bc83-154082016cfc"
+    },
+    "d49bee560da49b94201d0ede338cd6367ffd273feee8c2a25f7457d57ecc0d17:apr-09_shift-2:Chemistry": {
+      "inserted_questions": 28,
+      "skipped_questions": 0,
+      "paper_id": "d362aa5f-2345-4875-b533-d69e49780051"
+    },
+    "d49bee560da49b94201d0ede338cd6367ffd273feee8c2a25f7457d57ecc0d17:apr-09_shift-2:Mathematics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "784f77cc-2d83-4202-b3a1-45e7b96cd700"
+    },
+    "db007688212f45471fcea3a848af427d4a439a7e6f85116843c894f0b3b51af4:apr-06_shift-1:Physics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "a1a787fd-9b88-456b-bdf5-9110c470d5d1"
+    },
+    "db007688212f45471fcea3a848af427d4a439a7e6f85116843c894f0b3b51af4:apr-06_shift-1:Chemistry": {
+      "inserted_questions": 28,
+      "skipped_questions": 0,
+      "paper_id": "1aaa0afc-ba6c-4694-9736-d4b6c98b432c"
+    },
+    "db007688212f45471fcea3a848af427d4a439a7e6f85116843c894f0b3b51af4:apr-06_shift-1:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "a15ecf83-4731-4606-8891-bebca137681f"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-24_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "45d85e4a-085c-479e-99fc-2fe77424e996"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-24_shift-1:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "a2224ef0-c947-4c9d-a477-48ccbd9b454c"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-24_shift-1:Mathematics": {
+      "inserted_questions": 28,
+      "skipped_questions": 0,
+      "paper_id": "e424d2b8-a9ce-4569-aaa3-609e7ef5f29b"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-24_shift-2:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "dfef6bbb-8551-4fca-9515-e3aaada86617"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-24_shift-2:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "593b9df8-e511-4a44-ad00-4d682a4842b4"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-24_shift-2:Mathematics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "b696eadf-d0bd-4b9d-b6e0-8225f6ab10e4"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-25_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "dc5962a5-8320-4e95-86d9-4e5dd41e897f"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-25_shift-1:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "6fe5a65d-7e99-4052-836a-33dd7e5198f2"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-25_shift-1:Mathematics": {
+      "inserted_questions": 28,
+      "skipped_questions": 0,
+      "paper_id": "4e702e70-4823-4236-b596-21f553ba9656"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-25_shift-2:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "7183d769-e9f8-4da3-a0ba-0bc6a0ea0fe2"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-25_shift-2:Chemistry": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "1bdf7abe-63b2-4d03-b2a3-96d85990e1d6"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-25_shift-2:Mathematics": {
+      "inserted_questions": 26,
+      "skipped_questions": 0,
+      "paper_id": "6770b35c-605d-415a-9937-433a100bfa24"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-26_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "97bb628f-1649-4a08-a2e2-e4779083aa3d"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-26_shift-1:Chemistry": {
+      "inserted_questions": 28,
+      "skipped_questions": 0,
+      "paper_id": "e85ff8d7-74f0-42e6-9ed0-57d6914ab1d5"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-26_shift-1:Mathematics": {
+      "inserted_questions": 27,
+      "skipped_questions": 0,
+      "paper_id": "d3c5773e-947f-4ebd-8fa4-34ca3b224471"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-26_shift-2:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "83f936dc-e53a-4b43-8a59-e1461f307ba9"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-26_shift-2:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "32375b21-2e7b-4766-870a-36858ad3e55c"
+    },
+    "2d2c01e5e38574c0899d1983204e2a8dc35f57c3ee501b089d64a59767033821:feb-26_shift-2:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "6a56829c-f093-4b7a-9b60-ae29f1f08ce1"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-16_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "ea84cc18-4e72-4612-a88d-21423a77865d"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-16_shift-1:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "99706512-cede-4be4-84b4-85d0fc210b89"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-16_shift-1:Mathematics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "afd83c2a-bc5f-4ce8-ab33-5c145896d829"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-16_shift-2:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "6baab1f3-86c5-4b09-b37f-3a541b05cafa"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-16_shift-2:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "0be92d21-4ae0-4f4b-9fcc-65a6adf2322f"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-16_shift-2:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "a397fe10-628a-4df0-b8c9-7b4132c3eab3"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-17_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "475c7afe-9590-48a4-912d-86bdcf7825fe"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-17_shift-1:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "fa0983fc-218f-4530-bbe4-8894f14b4aba"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-17_shift-1:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "6ea26288-b45a-4999-be49-aaf640c55c26"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-17_shift-2:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "8b3b1b49-b40d-41eb-ad1d-74b0c10625c3"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-17_shift-2:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "7ab4b2c7-bb10-4d79-97d8-c1d858a74bfd"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-17_shift-2:Mathematics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "1d06d922-b60b-4a67-bf0c-3a8009d8e5b0"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-18_shift-1:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "3170e43e-6361-4efe-a416-a5475bf2ace2"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-18_shift-1:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "d19305c1-d3e3-4684-8e6c-e29277c626dc"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-18_shift-1:Mathematics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "d48a2939-526a-44a9-a763-867567312e44"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-18_shift-2:Physics": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "07812098-a975-4c41-a658-cf6c616d8ff1"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-18_shift-2:Chemistry": {
+      "inserted_questions": 30,
+      "skipped_questions": 0,
+      "paper_id": "ac000238-f4c4-4695-bdbf-213b607c4664"
+    },
+    "172cd5b34564a8cd6186ddbc3f3260bdda365369805bbca1676d9216000b7883:mar-18_shift-2:Mathematics": {
+      "inserted_questions": 29,
+      "skipped_questions": 0,
+      "paper_id": "325876e4-5721-43ce-ae48-db68e7f56c43"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "68e864af-42b4-440d-a33d-0edcb912dac6"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts:Chemistry": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "f99f4aae-94dd-448a-8255-0395ea672ef1"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts:Mathematics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "27c52d9b-a67d-4040-9b9e-daa8900457d2"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-2:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "18cb1824-5926-4307-8a0b-a5b424ecf163"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-2:Chemistry": {
+      "inserted_questions": 23,
+      "skipped_questions": 0,
+      "paper_id": "2f2aa53d-f00d-4385-8d33-e3e7be773aaf"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-2:Mathematics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "4781623a-72bd-497b-a396-0928537b7e4d"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-3:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "47e72769-f837-49df-a6df-53ab85166d9e"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-3:Chemistry": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "87384a7b-9bed-47c1-849d-afbe6732454b"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-3:Mathematics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "db45261f-df24-403f-9a76-b2e19cc6ec6e"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-4:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "dda659a0-049b-4716-8e49-eed47b1bf9ce"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-4:Chemistry": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "ce0e6e1b-080a-4d78-a92c-c25df7415dea"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-4:Mathematics": {
+      "inserted_questions": 24,
+      "skipped_questions": 0,
+      "paper_id": "ffb8266c-5f34-4309-a56c-44e51787d5ef"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-5:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "da98c191-390c-4554-9d72-4c622922350e"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-5:Chemistry": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "20050667-09e1-43fb-8255-7eeb62f46671"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-5:Mathematics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "c465993c-ec44-48c3-b966-287d641720d0"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-6:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "73d140ff-af69-4259-a86f-567674414ace"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-6:Chemistry": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "6e5cef55-1aaa-4bb7-98aa-857ffa12edcc"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-6:Mathematics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "d22dc0e5-b3fa-42a2-a42d-1bcdf556d352"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-7:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "6e7cd840-0101-4387-aa19-827c59c7b0a4"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-7:Chemistry": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "e682e1ab-0e6c-4ad8-9148-67b46fad9c5a"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-7:Mathematics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "bdec756f-cd00-4ee8-bdc8-69e64e6f372d"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-8:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "2b3cda63-b31c-49f4-a660-bff5578f4c43"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-8:Chemistry": {
+      "inserted_questions": 24,
+      "skipped_questions": 0,
+      "paper_id": "069e8629-a822-4cf6-b86a-def91c81b4f5"
+    },
+    "af47f0fff667a679c7bf27ccef7a23756b4083cc74d0c5d0c8587a13fb775493:all-shifts-paper-8:Mathematics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "2153c3e0-53c8-4554-8cea-6f3f5eb30690"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-02_shift-2:Physics": {
+      "inserted_questions": 49,
+      "skipped_questions": 0,
+      "paper_id": "037a1d21-abd0-4e5e-9840-311ecd3d7c65"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-02_shift-2:Chemistry": {
+      "inserted_questions": 50,
+      "skipped_questions": 0,
+      "paper_id": "0a0c632c-a61a-41bb-a38f-907df70ca217"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-02_shift-2:Mathematics": {
+      "inserted_questions": 46,
+      "skipped_questions": 0,
+      "paper_id": "7499538a-a88f-4f75-a0cb-4a2b6f59c5d4"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-03_shift-1:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "0cee5da7-2e08-4b1d-b7df-f5a9787e497a"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-03_shift-1:Chemistry": {
+      "inserted_questions": 24,
+      "skipped_questions": 0,
+      "paper_id": "3c86fc88-bfa9-43a6-be59-62e92d819d25"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-03_shift-1:Mathematics": {
+      "inserted_questions": 21,
+      "skipped_questions": 0,
+      "paper_id": "e63933ac-a860-4c1a-907b-7710e3a2e69e"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-03_shift-2:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "215c79ad-91e0-4f37-b378-06c1e56a262b"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-03_shift-2:Chemistry": {
+      "inserted_questions": 23,
+      "skipped_questions": 0,
+      "paper_id": "2a35fcb4-c676-4fcf-90f1-dfed36b3cad0"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-03_shift-2:Mathematics": {
+      "inserted_questions": 21,
+      "skipped_questions": 0,
+      "paper_id": "63bcbd7f-9b11-4ff5-852f-3cc94b14920b"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-04_shift-1:Physics": {
+      "inserted_questions": 22,
+      "skipped_questions": 0,
+      "paper_id": "dfdbda6b-563f-4757-97d3-547b477923e7"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-04_shift-1:Chemistry": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "a5970bb1-c56d-4842-9815-d1f291a66f8a"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-04_shift-1:Mathematics": {
+      "inserted_questions": 24,
+      "skipped_questions": 0,
+      "paper_id": "6105933f-38bd-42c1-a060-74b946b1614a"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-04_shift-2:Physics": {
+      "inserted_questions": 24,
+      "skipped_questions": 0,
+      "paper_id": "b7556b38-575b-4b05-ac7d-9fd8429a0f34"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-04_shift-2:Chemistry": {
+      "inserted_questions": 24,
+      "skipped_questions": 0,
+      "paper_id": "8eb115e5-0dc1-4653-930e-e7a8a4672e26"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-04_shift-2:Mathematics": {
+      "inserted_questions": 23,
+      "skipped_questions": 0,
+      "paper_id": "6c83ea55-e180-4659-a523-4b137976c27b"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-07_shift-1:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "d69304e4-9666-4c52-b653-11579e40da1a"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-07_shift-1:Chemistry": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "a84f0f9e-6213-4393-82c9-8d8655e69701"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-07_shift-1:Mathematics": {
+      "inserted_questions": 24,
+      "skipped_questions": 0,
+      "paper_id": "48d6fc9a-c782-4639-b1db-1a41ee39dc34"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-07_shift-2:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "6101b4d5-e9d7-4326-8faa-482748ac5f47"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-07_shift-2:Chemistry": {
+      "inserted_questions": 24,
+      "skipped_questions": 0,
+      "paper_id": "3e079ddd-afca-4bb2-afa5-7c11c02d4456"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-07_shift-2:Mathematics": {
+      "inserted_questions": 24,
+      "skipped_questions": 0,
+      "paper_id": "4f9134ce-c24c-496d-9d06-ebff5a6486aa"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-08_shift-2:Physics": {
+      "inserted_questions": 25,
+      "skipped_questions": 0,
+      "paper_id": "e2a527ce-b847-4423-822c-8033ffa74dde"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-08_shift-2:Chemistry": {
+      "inserted_questions": 24,
+      "skipped_questions": 0,
+      "paper_id": "d9030599-f4f5-4d0f-bbd9-95a973367430"
+    },
+    "53f43f41bbc7b5525eb4ecaf08751606d2732f295cafa7305485129998373aaa:apr-08_shift-2:Mathematics": {
+      "inserted_questions": 23,
+      "skipped_questions": 0,
+      "paper_id": "1d0c72d0-8168-42bb-a892-f4bb8971584e"
+    },
+    "b24c5b88824e3fd9fc0217119db3aaea094a4b63eb0709adacf9dd71f679030c:2021-03-16_shift-1:Physics": {
+      "inserted_questions": 2,
+      "skipped_questions": 0,
+      "paper_id": "97f64d7d-0c82-4949-882e-31aecfc50c57"
+    },
+    "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5:2022-06-24_shift-2:Mathematics": {
+      "inserted_questions": 6,
+      "skipped_questions": 0,
+      "paper_id": "ccce20e8-e876-4bf8-bdb1-12c66f99d278"
+    },
+    "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a:2022-06-25_shift-2:Mathematics": {
+      "inserted_questions": 8,
+      "skipped_questions": 0,
+      "paper_id": "b05a2010-cfe5-4d23-8542-20ceefe61656"
+    }
+  },
+  "errors": {
+    "1a221d1dac007fc840902d240275b5fa64c8df20a93a8b7775e10ed0752c879c": "Extraction failed for sample_data/jee_main_papers/2022/2022-06-24_shift-2/JEE_Main_2022_24_June_2nd_shift_Chemistry_Question_Paper.pdf: ValidationError: 1 validation error for DataExtractionResult\nextraction_mode\n  Input should be 'gemini_transformer', 'deterministic_fallback', 'empty' or 'error' [type=literal_error, input_value='local_pymupdf', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+    "0d791a13f877c35214133d5f3ddebc5fe3a01edf8a47da550c050d5e6a3d97d0": "Extraction failed for sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Chemistry_Question_Paper.pdf: ValidationError: 1 validation error for DataExtractionResult\nextraction_mode\n  Input should be 'gemini_transformer', 'deterministic_fallback', 'empty' or 'error' [type=literal_error, input_value='local_pymupdf', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+    "fa118659df056886d43ec0f3dc064f19e8403840334eed9549001f813f946988": "Extraction failed for sample_data/jee_main_papers/2023/2023-04-10_shift-2/JEE_Main_2023_10_April_2nd_shift_Chemistry_Question_Paper.pdf: ValidationError: 1 validation error for DataExtractionResult\nextraction_mode\n  Input should be 'gemini_transformer', 'deterministic_fallback', 'empty' or 'error' [type=literal_error, input_value='local_pymupdf', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+    "7ee70800a44bd19d600eaa80d60197cb66e5dcca773977b001eb3ca0012bba0f": "Extraction failed for sample_data/jee_main_papers/2024/2024-02-01_shift-2/JEE_Main_2024_1_Feb_2nd_shift_Chemistry_Question_Paper.pdf: ValidationError: 1 validation error for DataExtractionResult\nextraction_mode\n  Input should be 'gemini_transformer', 'deterministic_fallback', 'empty' or 'error' [type=literal_error, input_value='local_pymupdf', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+  },
+  "last_updated": "2026-11-27T11:43:51.894904+00:00"
+}

@@ -1,0 +1,333 @@
+{
+  "provider_config": {
+    "extraction_provider": "local",
+    "critic_provider": "local",
+    "taxonomy_provider": "local",
+    "ollama_enabled": false
+  },
+  "audit": {
+    "generated_at": "2026-11-27T10:42:14.431194+00:00",
+    "total_verified_pdfs": 118,
+    "existing_on_disk": 118,
+    "by_content_format": {
+      "official_nta_metadata_text_with_embedded_question_images": 82,
+      "native_digital_text_questions": 35,
+      "scanned_image_pdf_requires_ocr": 1
+    },
+    "by_paper_category": {
+      "shift_combined_paper_1": 96,
+      "session_native_text_bundle_paper_1": 4,
+      "subject_wise_native_text_paper_1": 18
+    },
+    "native_digital_text_count": 35,
+    "embedded_image_pdfs_count": 82,
+    "scanned_pdfs_count": 1
+  },
+  "mode": "native",
+  "commit_to_supabase": false,
+  "target_pdfs_count": 35,
+  "pdfs_extracted_now": 31,
+  "pdfs_resumed_from_cache": 4,
+  "pdfs_failed": 0,
+  "total_bundles_produced": 119,
+  "total_valid_questions": 3967,
+  "total_rejected_items": 0,
+  "total_duplicates_skipped": 43,
+  "total_answered_questions": 3585,
+  "total_classified_questions": 67,
+  "total_pending_classification": 3900,
+  "total_inserted_questions_supabase": 0,
+  "total_skipped_questions_supabase": 0,
+  "per_file_results": [
+    {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-2/JEE_Main_2022_24_June_2nd_shift_Chemistry_Question_Paper.pdf",
+      "year": 2022,
+      "valid_questions": 30,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Chemistry_Question_Paper.pdf",
+      "year": 2023,
+      "valid_questions": 31,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-2/JEE_Main_2023_10_April_2nd_shift_Chemistry_Question_Paper.pdf",
+      "year": 2023,
+      "valid_questions": 30,
+      "rejected_items": 0,
+      "duplicates_skipped": 1,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-2/JEE_Main_2024_1_Feb_2nd_shift_Chemistry_Question_Paper.pdf",
+      "year": 2024,
+      "valid_questions": 30,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Chemistry_Question_Paper.pdf",
+      "year": 2022,
+      "valid_questions": 31,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Physics_Question_Paper.pdf",
+      "year": 2023,
+      "valid_questions": 30,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Chemistry_Question_Paper.pdf",
+      "year": 2024,
+      "valid_questions": 27,
+      "rejected_items": 0,
+      "duplicates_skipped": 2,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Maths_Question_Paper.pdf",
+      "year": 2022,
+      "valid_questions": 26,
+      "rejected_items": 0,
+      "duplicates_skipped": 1,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-2/JEE_Main_2022_24_June_2nd_shift_Physics_Question_Paper.pdf",
+      "year": 2022,
+      "valid_questions": 29,
+      "rejected_items": 0,
+      "duplicates_skipped": 1,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-2/JEE_Main_2022_24_June_2nd_shift_Maths_Question_Paper.pdf",
+      "year": 2022,
+      "valid_questions": 27,
+      "rejected_items": 0,
+      "duplicates_skipped": 1,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-2/JEE_Main_2023_10_April_2nd_shift_Physics_Question_Paper.pdf",
+      "year": 2023,
+      "valid_questions": 30,
+      "rejected_items": 0,
+      "duplicates_skipped": 1,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-1/JEE_Main_2022_24_June_1st_shift_Physics_Question_Paper.pdf",
+      "year": 2022,
+      "valid_questions": 30,
+      "rejected_items": 0,
+      "duplicates_skipped": 1,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Physics_Question_Paper.pdf",
+      "year": 2024,
+      "valid_questions": 27,
+      "rejected_items": 0,
+      "duplicates_skipped": 3,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-2/JEE_Main_2023_10_April_2nd_shift_Maths_Question_Paper.pdf",
+      "year": 2023,
+      "valid_questions": 29,
+      "rejected_items": 0,
+      "duplicates_skipped": 1,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-2/JEE_Main_2024_1_Feb_2nd_shift_Physics_Question_Paper.pdf",
+      "year": 2024,
+      "valid_questions": 30,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2023/2023-04-10_shift-1/JEE_Main_2023_10_April_1st_shift_Maths_Question_Paper.pdf",
+      "year": 2023,
+      "valid_questions": 28,
+      "rejected_items": 0,
+      "duplicates_skipped": 1,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-2/JEE_Main_2024_1_Feb_2nd_shift_Maths_Question_Paper.pdf",
+      "year": 2024,
+      "valid_questions": 28,
+      "rejected_items": 0,
+      "duplicates_skipped": 2,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-02-01_shift-1/JEE_Main_2024_1_Feb_1st_shift_Maths_Question_Paper.pdf",
+      "year": 2024,
+      "valid_questions": 30,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-06_shift-2/JEE-Main-April-6-Evening-Shift-Questions-with-detailed-solution.pdf",
+      "year": 2024,
+      "valid_questions": 88,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-01-29_shift-2/29_Jan_shift_2.pdf",
+      "year": 2024,
+      "valid_questions": 87,
+      "rejected_items": 0,
+      "duplicates_skipped": 1,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-04_shift-1/JEE-Main-April-4-Morning-Shift-Questions-with-detailed-solution.pdf",
+      "year": 2024,
+      "valid_questions": 90,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-01-27_shift-2/27_Jan_Shift_2_2024.pdf",
+      "year": 2024,
+      "valid_questions": 90,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-01-29_shift-1/29_Jan_Morning_Shift.pdf",
+      "year": 2024,
+      "valid_questions": 88,
+      "rejected_items": 0,
+      "duplicates_skipped": 1,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-08_shift-1/JEE-Main-April-8-Morning-Shift-Questions-with-detailed-solution.pdf",
+      "year": 2024,
+      "valid_questions": 90,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-04_shift-2/JEE-Main-April-4-Evening-Shift-Questions-with-detailed-solution.pdf",
+      "year": 2024,
+      "valid_questions": 89,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-05_shift-2/JEE-Main-April-5-Evening-Shift-Questions-with-detailed-solution.pdf",
+      "year": 2024,
+      "valid_questions": 88,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-05_shift-1/JEE-Main-April-5-Morning-Shift-Questions-with-detailed-solution.pdf",
+      "year": 2024,
+      "valid_questions": 88,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-08_shift-2/JEE-Main-April-8-Evening-Shift-Questions-with-detailed-solution.pdf",
+      "year": 2024,
+      "valid_questions": 86,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-09_shift-1/JEE-Main-April-9-Morning-Shift-Questions-with-detailed-solution.pdf",
+      "year": 2024,
+      "valid_questions": 87,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-09_shift-2/JEE-Main-April-9-Evening-Shift-Questions-with-detailed-solution.pdf",
+      "year": 2024,
+      "valid_questions": 87,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2024/2024-04-06_shift-1/JEE-Main-April-6-Morning-Shift-Questions-with-detailed-solution.pdf",
+      "year": 2024,
+      "valid_questions": 87,
+      "rejected_items": 0,
+      "duplicates_skipped": 0,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2021/2021-02-24_to_26_all-shifts/JEE-Main-February-2021-Official-Question-Papers_cp1xZN2.pdf",
+      "year": 2021,
+      "valid_questions": 525,
+      "rejected_items": 0,
+      "duplicates_skipped": 14,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2021/2021-03-16_to_18_all-shifts/JEE-Main-March-2021-Official-Question-Papers.pdf",
+      "year": 2021,
+      "valid_questions": 533,
+      "rejected_items": 0,
+      "duplicates_skipped": 7,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2025/2025-01-22_to_29_all-shifts/ilovepdf_merged_3.pdf",
+      "year": 2025,
+      "valid_questions": 596,
+      "rejected_items": 0,
+      "duplicates_skipped": 2,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2025/2025-04-02_to_08_all-shifts/JEE_Main_2025_-_April_Session_Question_Paper_with_Solution.pdf",
+      "year": 2025,
+      "valid_questions": 645,
+      "rejected_items": 0,
+      "duplicates_skipped": 3,
+      "inserted_to_supabase": 0
+    }
+  ],
+  "db_before": {
+    "exam_papers": 6,
+    "questions": 19,
+    "answer_key_entries": 12
+  },
+  "db_after": {
+    "exam_papers": 6,
+    "questions": 19,
+    "answer_key_entries": 12
+  }
+}

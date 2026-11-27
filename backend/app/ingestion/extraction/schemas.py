@@ -79,7 +79,15 @@ class DataExtractionResult(BaseModel):
     critic_verifications: list[CriticVerificationResult] = Field(default_factory=list)
     rejected_items: list[ValidationFailureRecord] = Field(default_factory=list)
     uncertainty_flags: list[str] = Field(default_factory=list)
-    extraction_mode: Literal["gemini_transformer", "deterministic_fallback", "empty", "error"]
+    extraction_mode: Literal[
+        "gemini_transformer",
+        "deterministic_fallback",
+        "local_pymupdf",
+        "local_paddleocr",
+        "local_ollama",
+        "empty",
+        "error",
+    ]
     status: Literal["success", "partial", "empty", "error"]
     warnings: list[str] = Field(default_factory=list)
     errors: list[str] = Field(default_factory=list)

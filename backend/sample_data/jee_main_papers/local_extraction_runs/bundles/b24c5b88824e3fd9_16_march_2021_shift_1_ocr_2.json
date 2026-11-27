@@ -1,0 +1,366 @@
+{
+  "extractor_version": "1.0.0",
+  "sha256": "b24c5b88824e3fd9fc0217119db3aaea094a4b63eb0709adacf9dd71f679030c",
+  "local_path": "sample_data/jee_main_papers/2021/2021-03-16_shift-1/16_march_2021_shift_1.pdf",
+  "content_format": "scanned_image_pdf_requires_ocr",
+  "use_ocr": true,
+  "bundles": [
+    {
+      "original_source": "16_march_2021_shift_1.pdf",
+      "route_taken": "paddleocr_pdf",
+      "metadata_result": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2021,
+        "shift": "2021-03-16_shift-1",
+        "paper_code": null,
+        "subject": "Physics",
+        "section_headings": [],
+        "marking_scheme": {
+          "positive_marks": 4.0,
+          "negative_marks": 1.0,
+          "raw_text": null
+        },
+        "field_provenance": {},
+        "conflicts": [],
+        "uncertainty_flags": [],
+        "confidence_score": 0.0,
+        "transformation_input": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2021,
+          "shift": "2021-03-16_shift-1",
+          "paper_code": null,
+          "subject": "Physics",
+          "language": "en",
+          "raw_file_id": "1c8000b8-81fe-5571-ae6f-81dcd4a1a5ec",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2021/2021-03-16-shift-1/16_march_2021_shift_1.pdf",
+          "s3_version_id": null,
+          "raw_sha256": "b24c5b88824e3fd9fc0217119db3aaea094a4b63eb0709adacf9dd71f679030c",
+          "extracted_json_file_id": null
+        }
+      },
+      "transformation_result": {
+        "original_source": "16_march_2021_shift_1.pdf",
+        "questions": [
+          {
+            "schema_version": "1.0.0",
+            "question_id": "329209ba-5092-52a0-b374-b58a03adfddb",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2021,
+              "shift": "2021-03-16_shift-1",
+              "paper_code": null,
+              "section_name": "Physics Section A",
+              "question_number": "1",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Physics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "For an electromagnetic wave travelling in free space, the relation between average energy\ndensities due to electric (U) and magnetic (Um) fields is :",
+              "has_latex": false
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "1c8000b8-81fe-5571-ae6f-81dcd4a1a5ec",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2021/2021-03-16-shift-1/16_march_2021_shift_1.pdf",
+              "raw_sha256": "b24c5b88824e3fd9fc0217119db3aaea094a4b63eb0709adacf9dd71f679030c",
+              "page_number": 2
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.55,
+              "issues": [
+                "OCR-extracted from scanned PDF page via PaddleOCR; no official answer key in source.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Electromagnetic Waves' -> micro-concept 'Displacement Current and Characteristics of EM Waves'."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "Ue = Um"
+              },
+              {
+                "label": "B",
+                "text": "Ue ≠ Um"
+              },
+              {
+                "label": "C",
+                "text": "Ue > Um"
+              },
+              {
+                "label": "D",
+                "text": "Ue < Um\nm"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "85198f2b-3296-5248-bf96-b304c3454943",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2021,
+              "shift": "2021-03-16_shift-1",
+              "paper_code": null,
+              "section_name": "Physics Section A",
+              "question_number": "2",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Physics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "The volume V of an enclosure contains a mixture of three gases, 16 g of oxygen, 28 g of\nnitrogen and 44 g of carbon dioxide at absolute temperature T. Consider R as universal gas\nconstant. The pressure of the mixture of gases is :",
+              "has_latex": false
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "1c8000b8-81fe-5571-ae6f-81dcd4a1a5ec",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2021/2021-03-16-shift-1/16_march_2021_shift_1.pdf",
+              "raw_sha256": "b24c5b88824e3fd9fc0217119db3aaea094a4b63eb0709adacf9dd71f679030c",
+              "page_number": 2
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.55,
+              "issues": [
+                "OCR-extracted from scanned PDF page via PaddleOCR; no official answer key in source.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.20 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Atoms and Nuclei' -> micro-concept 'Bohr Model and Atomic Spectral Transitions'."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "5-2\nRT\nV"
+              },
+              {
+                "label": "B",
+                "text": "3RT\nV"
+              },
+              {
+                "label": "C",
+                "text": "4RT\nV"
+              },
+              {
+                "label": "D",
+                "text": "88RT\nV"
+              }
+            ]
+          }
+        ],
+        "shared_contexts": [],
+        "answer_keys": [],
+        "rejected_items": [],
+        "unmatched_answer_entries": [],
+        "uncertainty_flags": [],
+        "agent_used": false,
+        "agent_available": false,
+        "status": "success",
+        "warnings": [],
+        "errors": []
+      },
+      "questions": [
+        {
+          "schema_version": "1.0.0",
+          "question_id": "329209ba-5092-52a0-b374-b58a03adfddb",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2021,
+            "shift": "2021-03-16_shift-1",
+            "paper_code": null,
+            "section_name": "Physics Section A",
+            "question_number": "1",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Physics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "For an electromagnetic wave travelling in free space, the relation between average energy\ndensities due to electric (U) and magnetic (Um) fields is :",
+            "has_latex": false
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "1c8000b8-81fe-5571-ae6f-81dcd4a1a5ec",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2021/2021-03-16-shift-1/16_march_2021_shift_1.pdf",
+            "raw_sha256": "b24c5b88824e3fd9fc0217119db3aaea094a4b63eb0709adacf9dd71f679030c",
+            "page_number": 2
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.55,
+            "issues": [
+              "OCR-extracted from scanned PDF page via PaddleOCR; no official answer key in source.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Electromagnetic Waves' -> micro-concept 'Displacement Current and Characteristics of EM Waves'."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "Ue = Um"
+            },
+            {
+              "label": "B",
+              "text": "Ue ≠ Um"
+            },
+            {
+              "label": "C",
+              "text": "Ue > Um"
+            },
+            {
+              "label": "D",
+              "text": "Ue < Um\nm"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "85198f2b-3296-5248-bf96-b304c3454943",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2021,
+            "shift": "2021-03-16_shift-1",
+            "paper_code": null,
+            "section_name": "Physics Section A",
+            "question_number": "2",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Physics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "The volume V of an enclosure contains a mixture of three gases, 16 g of oxygen, 28 g of\nnitrogen and 44 g of carbon dioxide at absolute temperature T. Consider R as universal gas\nconstant. The pressure of the mixture of gases is :",
+            "has_latex": false
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "1c8000b8-81fe-5571-ae6f-81dcd4a1a5ec",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2021/2021-03-16-shift-1/16_march_2021_shift_1.pdf",
+            "raw_sha256": "b24c5b88824e3fd9fc0217119db3aaea094a4b63eb0709adacf9dd71f679030c",
+            "page_number": 2
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.55,
+            "issues": [
+              "OCR-extracted from scanned PDF page via PaddleOCR; no official answer key in source.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.20 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Atoms and Nuclei' -> micro-concept 'Bohr Model and Atomic Spectral Transitions'."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "5-2\nRT\nV"
+            },
+            {
+              "label": "B",
+              "text": "3RT\nV"
+            },
+            {
+              "label": "C",
+              "text": "4RT\nV"
+            },
+            {
+              "label": "D",
+              "text": "88RT\nV"
+            }
+          ]
+        }
+      ],
+      "shared_contexts": [],
+      "answer_keys": [],
+      "critic_verifications": [],
+      "rejected_items": [],
+      "uncertainty_flags": [],
+      "extraction_mode": "local_paddleocr",
+      "status": "success",
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

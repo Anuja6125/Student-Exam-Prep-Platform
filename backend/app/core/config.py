@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 from urllib.parse import quote
 
 from pydantic import field_validator
@@ -79,6 +79,18 @@ class Settings(BaseSettings):
     # File Ingestion Limits
     max_upload_file_size_bytes: int = 50 * 1024 * 1024  # 50 MB
     ingestion_max_retries: int = 2
+
+    # Extraction, Classification, OCR, and Optional Local LLM Providers
+    extraction_provider: Literal["local", "gemini", "hybrid"] = "local"
+    critic_provider: Literal["local", "gemini", "disabled"] = "local"
+    taxonomy_provider: Literal["local", "gemini", "hybrid"] = "local"
+    ocr_enabled: bool = True
+    ocr_dpi: int = 150
+
+    ollama_enabled: bool = False
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen2.5:3b"
+    ollama_timeout_seconds: float = 20.0
 
     # Google Gemini (AI Ingestion Agent)
     gemini_api_key: str | None = None

@@ -1,7 +1,7 @@
 """Question Structuring & Transformation Agent powered by Google Gemini."""
 
 import json
-from typing import Any
+from typing import Any, Literal
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
@@ -42,15 +42,24 @@ class QuestionTransformationAgent:
         model_name: str | None = None,
         genai_client: Any | None = None,
         validator: SEPPSchemaValidator | None = None,
+        provider: Literal["local", "gemini", "hybrid"] | None = None,
     ) -> None:
         settings = get_settings()
         self._api_key = api_key if api_key is not None else settings.gemini_api_key
         self.model_name = model_name or settings.gemini_model
         self._client = genai_client
         self._validator = validator or get_schema_validator()
+        if provider is not None:
+            self.provider = provider
+        elif genai_client is not None or api_key is not None:
+            self.provider = "gemini"
+        else:
+            self.provider = settings.extraction_provider
 
     def is_available(self) -> bool:
-        """Return True only when a Gemini client or API key is configured."""
+        """Return True only when Gemini is enabled by provider config and credentials exist."""
+        if self.provider == "local":
+            return False
         return self._client is not None or bool(self._api_key and self._api_key.strip())
 
     def _get_client(self) -> Any:

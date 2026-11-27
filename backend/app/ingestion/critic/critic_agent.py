@@ -1,7 +1,7 @@
 """Independent Critic/Solver Agent powered by Google Gemini + deterministic math checks."""
 
 import json
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import ValidationError
 
@@ -89,6 +89,7 @@ class CriticSolverAgent:
         genai_client: Any | None = None,
         max_retries: int | None = None,
         min_confidence: float = 0.75,
+        provider: Literal["local", "gemini", "disabled"] | None = None,
     ) -> None:
         settings = get_settings()
         self._api_key = api_key if api_key is not None else settings.gemini_api_key
@@ -100,8 +101,16 @@ class CriticSolverAgent:
             else max(0, settings.ingestion_max_retries)
         )
         self.min_confidence = min_confidence
+        if provider is not None:
+            self.provider = provider
+        elif genai_client is not None or api_key is not None:
+            self.provider = "gemini"
+        else:
+            self.provider = settings.critic_provider
 
     def is_available(self) -> bool:
+        if self.provider in {"local", "disabled"}:
+            return False
         return self._client is not None or bool(self._api_key and self._api_key.strip())
 
     def _get_client(self) -> Any:

@@ -1,0 +1,77 @@
+{
+  "provider_config": {
+    "extraction_provider": "local",
+    "critic_provider": "local",
+    "taxonomy_provider": "local",
+    "ollama_enabled": false
+  },
+  "audit": {
+    "generated_at": "2026-11-27T11:44:09.724738+00:00",
+    "total_verified_pdfs": 118,
+    "existing_on_disk": 118,
+    "by_content_format": {
+      "official_nta_metadata_text_with_embedded_question_images": 82,
+      "native_digital_text_questions": 35,
+      "scanned_image_pdf_requires_ocr": 1
+    },
+    "by_paper_category": {
+      "shift_combined_paper_1": 96,
+      "session_native_text_bundle_paper_1": 4,
+      "subject_wise_native_text_paper_1": 18
+    },
+    "native_digital_text_count": 35,
+    "embedded_image_pdfs_count": 82,
+    "scanned_pdfs_count": 1
+  },
+  "mode": "ocr",
+  "commit_to_supabase": true,
+  "target_pdfs_count": 3,
+  "pdfs_extracted_now": 0,
+  "pdfs_resumed_from_cache": 3,
+  "pdfs_failed": 0,
+  "total_bundles_produced": 3,
+  "total_valid_questions": 0,
+  "total_rejected_items": 0,
+  "total_duplicates_skipped": 16,
+  "total_answered_questions": 0,
+  "total_classified_questions": 0,
+  "total_pending_classification": 0,
+  "total_inserted_questions_supabase": 0,
+  "total_skipped_questions_supabase": 0,
+  "per_file_results": [
+    {
+      "local_path": "sample_data/jee_main_papers/2021/2021-03-16_shift-1/16_march_2021_shift_1.pdf",
+      "year": 2021,
+      "valid_questions": 0,
+      "rejected_items": 0,
+      "duplicates_skipped": 2,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-2/24-06-2022_shift_2.pdf",
+      "year": 2022,
+      "valid_questions": 0,
+      "rejected_items": 0,
+      "duplicates_skipped": 6,
+      "inserted_to_supabase": 0
+    },
+    {
+      "local_path": "sample_data/jee_main_papers/2022/2022-06-25_shift-2/25-06-2022_shift_2.pdf",
+      "year": 2022,
+      "valid_questions": 0,
+      "rejected_items": 0,
+      "duplicates_skipped": 8,
+      "inserted_to_supabase": 0
+    }
+  ],
+  "db_before": {
+    "exam_papers": 155,
+    "questions": 4002,
+    "answer_key_entries": 3597
+  },
+  "db_after": {
+    "exam_papers": 155,
+    "questions": 4002,
+    "answer_key_entries": 3597
+  }
+}

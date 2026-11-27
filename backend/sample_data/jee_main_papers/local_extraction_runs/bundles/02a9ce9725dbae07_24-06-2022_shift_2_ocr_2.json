@@ -1,0 +1,894 @@
+{
+  "extractor_version": "1.0.0",
+  "sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+  "local_path": "sample_data/jee_main_papers/2022/2022-06-24_shift-2/24-06-2022_shift_2.pdf",
+  "content_format": "official_nta_metadata_text_with_embedded_question_images",
+  "use_ocr": true,
+  "bundles": [
+    {
+      "original_source": "24-06-2022_shift_2.pdf",
+      "route_taken": "paddleocr_pdf",
+      "metadata_result": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2022,
+        "shift": "2022-06-24_shift-2",
+        "paper_code": null,
+        "subject": "Mathematics",
+        "section_headings": [],
+        "marking_scheme": {
+          "positive_marks": 4.0,
+          "negative_marks": 1.0,
+          "raw_text": null
+        },
+        "field_provenance": {},
+        "conflicts": [],
+        "uncertainty_flags": [],
+        "confidence_score": 0.0,
+        "transformation_input": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2022,
+          "shift": "2022-06-24_shift-2",
+          "paper_code": null,
+          "subject": "Mathematics",
+          "language": "en",
+          "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+          "s3_version_id": null,
+          "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+          "extracted_json_file_id": null
+        }
+      },
+      "transformation_result": {
+        "original_source": "24-06-2022_shift_2.pdf",
+        "questions": [
+          {
+            "schema_version": "1.0.0",
+            "question_id": "7796bd83-6035-57f5-9582-9aecaef1cf66",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-24_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "1",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "Let x*y = x2 + y3 and (x×1)*1 = x*(1×1).\nx4+x2-2\nis\nThen a value of 2sin\nx4+x2+2\nQuestion:\nπ14",
+              "has_latex": true
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+              "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+              "page_number": 1
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.00 < threshold=0.75). No deterministic multi-signal signature matched."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "π3"
+              },
+              {
+                "label": "B",
+                "text": "π|2"
+              },
+              {
+                "label": "C",
+                "text": "π-6"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "eed70a13-86c9-541c-9fbd-13276ea7f235",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-24_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "2",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "The sum of all the real roots of the equation (e2x –4) (6e2x – 5ex + 1) = 0 is\nQuestion:\nloge3",
+              "has_latex": false
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+              "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+              "page_number": 1
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Complex Numbers and Quadratic Equations' -> micro-concept 'Roots of Quadratic Equations'."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "−loge3"
+              },
+              {
+                "label": "B",
+                "text": "loge6"
+              },
+              {
+                "label": "C",
+                "text": "−loge6"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "bbff7235-b4b5-5be1-95be-1359f94a53cd",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-24_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "3",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "Let the system of linear equations\nx + y + az = 2\n3x+y+z=4\nx + 2z = 1\nhave a unique solution (x*, y*, z*). If (α, x*), (y*, α) and (x*, −y*) are collinear\nQuestion: points, then the sum of absolute values of all possible values of α is",
+              "has_latex": true
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+              "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+              "page_number": 1
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Matrices and Determinants' -> micro-concept 'Properties of Determinants and System of Linear Equations'."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "4"
+              },
+              {
+                "label": "B",
+                "text": "2"
+              },
+              {
+                "label": "C",
+                "text": "D"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "eb018afe-3d25-5b92-a24f-1ee5aea52732",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-24_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "4",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": ": Let x, y > 0. If x3y2 = 215, then the least value of 3x + 2y is\nQuestion:\n30",
+              "has_latex": false
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+              "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+              "page_number": 1
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.00 < threshold=0.75). No deterministic multi-signal signature matched."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "32"
+              },
+              {
+                "label": "B",
+                "text": "36"
+              },
+              {
+                "label": "C",
+                "text": "40"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "5df450cc-dde1-58aa-b609-2c7079de3d7c",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-24_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section B",
+              "question_number": "6",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "numerical",
+            "language": "en",
+            "content": {
+              "stem": "The value of the integral\nπ/2\ndx\n∫\nis equal to\nQuestion:\nA\n2π\n0\nB\nC\nπ\nπ|2\nD",
+              "has_latex": true
+            },
+            "answer": {
+              "is_dropped": false,
+              "numerical": {
+                "exact_value": null,
+                "min_value": null,
+                "max_value": null,
+                "unit": null
+              }
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 0.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+              "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+              "page_number": 2
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.60 < threshold=0.75). Matched 2 evidence signal(s) for chapter 'Integral Calculus' -> micro-concept 'Indefinite and Definite Integrals'."
+              ]
+            }
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "9c1845b9-0f85-5415-b618-e612a6605480",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-24_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "7",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "n2\nn2\nn2\nn2\nlim\n+\n+..+\n+\n(n2+1)(n+1)\nn2\n(n2+n2)(n+n)\n(n2+9)(n+3)\n2+4)(n+2)\nn→∞\nQuestion:is equal to",
+              "has_latex": false
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+              "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+              "page_number": 2
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Limit, Continuity and Differentiability' -> micro-concept 'Limits and Continuity of Functions'."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "π"
+              },
+              {
+                "label": "B",
+                "text": "loge2"
+              },
+              {
+                "label": "C",
+                "text": "π"
+              },
+              {
+                "label": "D",
+                "text": "8"
+              }
+            ]
+          }
+        ],
+        "shared_contexts": [],
+        "answer_keys": [],
+        "rejected_items": [],
+        "unmatched_answer_entries": [],
+        "uncertainty_flags": [],
+        "agent_used": false,
+        "agent_available": false,
+        "status": "success",
+        "warnings": [],
+        "errors": []
+      },
+      "questions": [
+        {
+          "schema_version": "1.0.0",
+          "question_id": "7796bd83-6035-57f5-9582-9aecaef1cf66",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-24_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "1",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "Let x*y = x2 + y3 and (x×1)*1 = x*(1×1).\nx4+x2-2\nis\nThen a value of 2sin\nx4+x2+2\nQuestion:\nπ14",
+            "has_latex": true
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+            "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+            "page_number": 1
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.00 < threshold=0.75). No deterministic multi-signal signature matched."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "π3"
+            },
+            {
+              "label": "B",
+              "text": "π|2"
+            },
+            {
+              "label": "C",
+              "text": "π-6"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "eed70a13-86c9-541c-9fbd-13276ea7f235",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-24_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "2",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "The sum of all the real roots of the equation (e2x –4) (6e2x – 5ex + 1) = 0 is\nQuestion:\nloge3",
+            "has_latex": false
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+            "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+            "page_number": 1
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Complex Numbers and Quadratic Equations' -> micro-concept 'Roots of Quadratic Equations'."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "−loge3"
+            },
+            {
+              "label": "B",
+              "text": "loge6"
+            },
+            {
+              "label": "C",
+              "text": "−loge6"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "bbff7235-b4b5-5be1-95be-1359f94a53cd",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-24_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "3",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "Let the system of linear equations\nx + y + az = 2\n3x+y+z=4\nx + 2z = 1\nhave a unique solution (x*, y*, z*). If (α, x*), (y*, α) and (x*, −y*) are collinear\nQuestion: points, then the sum of absolute values of all possible values of α is",
+            "has_latex": true
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+            "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+            "page_number": 1
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Matrices and Determinants' -> micro-concept 'Properties of Determinants and System of Linear Equations'."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "4"
+            },
+            {
+              "label": "B",
+              "text": "2"
+            },
+            {
+              "label": "C",
+              "text": "D"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "eb018afe-3d25-5b92-a24f-1ee5aea52732",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-24_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "4",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": ": Let x, y > 0. If x3y2 = 215, then the least value of 3x + 2y is\nQuestion:\n30",
+            "has_latex": false
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+            "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+            "page_number": 1
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.00 < threshold=0.75). No deterministic multi-signal signature matched."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "32"
+            },
+            {
+              "label": "B",
+              "text": "36"
+            },
+            {
+              "label": "C",
+              "text": "40"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "5df450cc-dde1-58aa-b609-2c7079de3d7c",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-24_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section B",
+            "question_number": "6",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "numerical",
+          "language": "en",
+          "content": {
+            "stem": "The value of the integral\nπ/2\ndx\n∫\nis equal to\nQuestion:\nA\n2π\n0\nB\nC\nπ\nπ|2\nD",
+            "has_latex": true
+          },
+          "answer": {
+            "is_dropped": false,
+            "numerical": {
+              "exact_value": null,
+              "min_value": null,
+              "max_value": null,
+              "unit": null
+            }
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 0.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+            "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+            "page_number": 2
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.60 < threshold=0.75). Matched 2 evidence signal(s) for chapter 'Integral Calculus' -> micro-concept 'Indefinite and Definite Integrals'."
+            ]
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "9c1845b9-0f85-5415-b618-e612a6605480",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-24_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "7",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "n2\nn2\nn2\nn2\nlim\n+\n+..+\n+\n(n2+1)(n+1)\nn2\n(n2+n2)(n+n)\n(n2+9)(n+3)\n2+4)(n+2)\nn→∞\nQuestion:is equal to",
+            "has_latex": false
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "a02ea6ec-264e-5d99-9783-23eb11966735",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-24-shift-2/24-06-2022_shift_2.pdf",
+            "raw_sha256": "02a9ce9725dbae07d2d646d2b95238d5b18457fb7f1cfa877eabf5ff8b501ee5",
+            "page_number": 2
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Limit, Continuity and Differentiability' -> micro-concept 'Limits and Continuity of Functions'."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "π"
+            },
+            {
+              "label": "B",
+              "text": "loge2"
+            },
+            {
+              "label": "C",
+              "text": "π"
+            },
+            {
+              "label": "D",
+              "text": "8"
+            }
+          ]
+        }
+      ],
+      "shared_contexts": [],
+      "answer_keys": [],
+      "critic_verifications": [],
+      "rejected_items": [],
+      "uncertainty_flags": [],
+      "extraction_mode": "local_paddleocr",
+      "status": "success",
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-11-27T11:51:17.983465+00:00",
+  "total_verified_pdfs": 118,
+  "existing_on_disk": 118,
+  "by_content_format": {
+    "official_nta_metadata_text_with_embedded_question_images": 82,
+    "native_digital_text_questions": 35,
+    "scanned_image_pdf_requires_ocr": 1
+  },
+  "by_paper_category": {
+    "shift_combined_paper_1": 96,
+    "session_native_text_bundle_paper_1": 4,
+    "subject_wise_native_text_paper_1": 18
+  },
+  "native_digital_text_count": 35,
+  "embedded_image_pdfs_count": 82,
+  "scanned_pdfs_count": 1
+}

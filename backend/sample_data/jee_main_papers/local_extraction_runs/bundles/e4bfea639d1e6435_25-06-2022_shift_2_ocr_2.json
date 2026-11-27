@@ -1,0 +1,1210 @@
+{
+  "extractor_version": "1.0.0",
+  "sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+  "local_path": "sample_data/jee_main_papers/2022/2022-06-25_shift-2/25-06-2022_shift_2.pdf",
+  "content_format": "official_nta_metadata_text_with_embedded_question_images",
+  "use_ocr": true,
+  "bundles": [
+    {
+      "original_source": "25-06-2022_shift_2.pdf",
+      "route_taken": "paddleocr_pdf",
+      "metadata_result": {
+        "exam_category": "college_entrance",
+        "exam_name": "jee-main",
+        "exam_stage": "paper-1",
+        "year": 2022,
+        "shift": "2022-06-25_shift-2",
+        "paper_code": null,
+        "subject": "Mathematics",
+        "section_headings": [],
+        "marking_scheme": {
+          "positive_marks": 4.0,
+          "negative_marks": 1.0,
+          "raw_text": null
+        },
+        "field_provenance": {},
+        "conflicts": [],
+        "uncertainty_flags": [],
+        "confidence_score": 0.0,
+        "transformation_input": {
+          "exam_category": "college_entrance",
+          "exam_name": "jee-main",
+          "exam_stage": "paper-1",
+          "year": 2022,
+          "shift": "2022-06-25_shift-2",
+          "paper_code": null,
+          "subject": "Mathematics",
+          "language": "en",
+          "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+          "s3_bucket": "exam-prep-datalake-c259b675",
+          "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+          "s3_version_id": null,
+          "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+          "extracted_json_file_id": null
+        }
+      },
+      "transformation_result": {
+        "original_source": "25-06-2022_shift_2.pdf",
+        "questions": [
+          {
+            "schema_version": "1.0.0",
+            "question_id": "7b331f7d-1964-5776-8511-22b8db4f4e01",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-25_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "1",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "Let A = {x ∈ R : | x + 1 | < 2} and B = {x ∈ R : | x −1 | ≥ 2}. Then which one of\nQuestion:the following statements is NOT true?",
+              "has_latex": true
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+              "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+              "page_number": 1
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.00 < threshold=0.75). No deterministic multi-signal signature matched."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "−B=(−1, 1)"
+              },
+              {
+                "label": "B",
+                "text": "A∩B=(−3,−1]"
+              },
+              {
+                "label": "C",
+                "text": "A∪B=R-[1,3)"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "eb5fabb2-3f57-56e6-b7ea-c0e928c43b78",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-25_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "2",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "Let a, b ∈ R be such that the equation ax²2 – 2bx + 15 = 0 has a repeated root α.\nQuestion: If α and β are the roots of the equation x2 – 2bx + 21 = 0, then α2 + β2 is equal to:\n37",
+              "has_latex": true
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+              "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+              "page_number": 1
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Complex Numbers and Quadratic Equations' -> micro-concept 'Roots of Quadratic Equations'."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "58"
+              },
+              {
+                "label": "B",
+                "text": "68"
+              },
+              {
+                "label": "C",
+                "text": "92"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "d385d102-6117-5247-b379-dc9bd0844ec5",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-25_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "3",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "z1\n= π . Then\nLet z1 and z2 be two complex numbers such that z = iz, and arg\n32\nQuestion:\nπ\narg z2=",
+              "has_latex": true
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+              "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+              "page_number": 1
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.00 < threshold=0.75). No deterministic multi-signal signature matched."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "4"
+              },
+              {
+                "label": "B",
+                "text": "arg ²2"
+              },
+              {
+                "label": "C",
+                "text": "arg 21"
+              },
+              {
+                "label": "D",
+                "text": "arg z1 = -"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "4d6ea61d-2777-5934-8644-41a625a47741",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-25_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "4",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "The system of equations\n−kx+3y−14z=25\n−15x + 4y − kz = 3\n−4x + y + 3z = 4\nQuestion:is consistent for all k in the set\nR",
+              "has_latex": false
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+              "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+              "page_number": 1
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Matrices and Determinants' -> micro-concept 'Properties of Determinants and System of Linear Equations'."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "R − {−11, 13}"
+              },
+              {
+                "label": "B",
+                "text": "R − {13}"
+              },
+              {
+                "label": "C",
+                "text": "R − {−11, 11}"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "d1ec3218-8e31-5450-b882-4efb961ffb9f",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-25_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "5",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "1\ntan2x(2sin2x+3sinx+4)2-(sin2x+6sinx+2)2\nlim\nis equal to\nπ\nQuestion:\n2\n1",
+              "has_latex": true
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+              "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+              "page_number": 2
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Limit, Continuity and Differentiability' -> micro-concept 'Limits and Continuity of Functions'."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "12"
+              },
+              {
+                "label": "B",
+                "text": "18"
+              },
+              {
+                "label": "C",
+                "text": "12"
+              },
+              {
+                "label": "D",
+                "text": "6"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "04e8d5dd-eb33-5578-b7f0-56009171582f",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-25_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "6",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "The area of the region enclosed between the parabolas y2 = 2x - 1 and y2 = 4x - 3\nQuestion:is",
+              "has_latex": false
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+              "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+              "page_number": 2
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Integral Calculus' -> micro-concept 'Indefinite and Definite Integrals'."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "1"
+              },
+              {
+                "label": "B",
+                "text": "6"
+              },
+              {
+                "label": "C",
+                "text": "3"
+              },
+              {
+                "label": "D",
+                "text": "4"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "5338a4be-0ff4-5fc8-84fe-089197b1b27b",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-25_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "7",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "The coefficient of x101 in the expression\nQuestion:(5 + x)5 0+ + x( + x)4 9+ + +2( + x)4 +..... x50, > 0, is\n501C101 (5)399",
+              "has_latex": false
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+              "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+              "page_number": 2
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.25 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Permutations and Combinations' -> micro-concept 'Permutations and Combinations'."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "501C101 (5)400"
+              },
+              {
+                "label": "B",
+                "text": "501C100 (5)400"
+              },
+              {
+                "label": "C",
+                "text": "500C101 (5)399"
+              }
+            ]
+          },
+          {
+            "schema_version": "1.0.0",
+            "question_id": "b1b6732f-0e8f-57b0-87cb-4a22fca26e09",
+            "context_id": null,
+            "exam_context": {
+              "exam_category": "college_entrance",
+              "exam_name": "jee-main",
+              "exam_stage": "paper-1",
+              "year": 2022,
+              "shift": "2022-06-25_shift-2",
+              "paper_code": null,
+              "section_name": "Mathematics Section A",
+              "question_number": "8",
+              "internal_choice_group": null
+            },
+            "taxonomy": {
+              "subject": "Mathematics",
+              "chapter": null,
+              "micro_concepts": [
+                "unclassified"
+              ]
+            },
+            "question_type": "mcq_single",
+            "language": "en",
+            "content": {
+              "stem": "The sum 1 + 2 · 3 + 3· 3 + ... 0 · 3 is equa l to :\n2·312+10",
+              "has_latex": false
+            },
+            "answer": {
+              "is_dropped": false
+            },
+            "metadata": {
+              "difficulty": "medium",
+              "blooms_level": "understand",
+              "marking_scheme": {
+                "positive_marks": 4.0,
+                "negative_marks": 1.0
+              }
+            },
+            "source_reference": {
+              "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+              "s3_bucket": "exam-prep-datalake-c259b675",
+              "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+              "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+              "page_number": 2
+            },
+            "validation": {
+              "status": "unverified",
+              "confidence_score": 0.6,
+              "issues": [
+                "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+                "pending_classification: Insufficient multi-signal evidence (confidence=0.00 < threshold=0.75). No deterministic multi-signal signature matched."
+              ]
+            },
+            "options": [
+              {
+                "label": "A",
+                "text": "4"
+              },
+              {
+                "label": "B",
+                "text": "4"
+              },
+              {
+                "label": "C",
+                "text": "9.310+1"
+              },
+              {
+                "label": "D",
+                "text": "2"
+              }
+            ]
+          }
+        ],
+        "shared_contexts": [],
+        "answer_keys": [],
+        "rejected_items": [],
+        "unmatched_answer_entries": [],
+        "uncertainty_flags": [],
+        "agent_used": false,
+        "agent_available": false,
+        "status": "success",
+        "warnings": [],
+        "errors": []
+      },
+      "questions": [
+        {
+          "schema_version": "1.0.0",
+          "question_id": "7b331f7d-1964-5776-8511-22b8db4f4e01",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-25_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "1",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "Let A = {x ∈ R : | x + 1 | < 2} and B = {x ∈ R : | x −1 | ≥ 2}. Then which one of\nQuestion:the following statements is NOT true?",
+            "has_latex": true
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+            "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+            "page_number": 1
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.00 < threshold=0.75). No deterministic multi-signal signature matched."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "−B=(−1, 1)"
+            },
+            {
+              "label": "B",
+              "text": "A∩B=(−3,−1]"
+            },
+            {
+              "label": "C",
+              "text": "A∪B=R-[1,3)"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "eb5fabb2-3f57-56e6-b7ea-c0e928c43b78",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-25_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "2",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "Let a, b ∈ R be such that the equation ax²2 – 2bx + 15 = 0 has a repeated root α.\nQuestion: If α and β are the roots of the equation x2 – 2bx + 21 = 0, then α2 + β2 is equal to:\n37",
+            "has_latex": true
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+            "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+            "page_number": 1
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Complex Numbers and Quadratic Equations' -> micro-concept 'Roots of Quadratic Equations'."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "58"
+            },
+            {
+              "label": "B",
+              "text": "68"
+            },
+            {
+              "label": "C",
+              "text": "92"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "d385d102-6117-5247-b379-dc9bd0844ec5",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-25_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "3",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "z1\n= π . Then\nLet z1 and z2 be two complex numbers such that z = iz, and arg\n32\nQuestion:\nπ\narg z2=",
+            "has_latex": true
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+            "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+            "page_number": 1
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.00 < threshold=0.75). No deterministic multi-signal signature matched."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "4"
+            },
+            {
+              "label": "B",
+              "text": "arg ²2"
+            },
+            {
+              "label": "C",
+              "text": "arg 21"
+            },
+            {
+              "label": "D",
+              "text": "arg z1 = -"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "4d6ea61d-2777-5934-8644-41a625a47741",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-25_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "4",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "The system of equations\n−kx+3y−14z=25\n−15x + 4y − kz = 3\n−4x + y + 3z = 4\nQuestion:is consistent for all k in the set\nR",
+            "has_latex": false
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+            "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+            "page_number": 1
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Matrices and Determinants' -> micro-concept 'Properties of Determinants and System of Linear Equations'."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "R − {−11, 13}"
+            },
+            {
+              "label": "B",
+              "text": "R − {13}"
+            },
+            {
+              "label": "C",
+              "text": "R − {−11, 11}"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "d1ec3218-8e31-5450-b882-4efb961ffb9f",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-25_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "5",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "1\ntan2x(2sin2x+3sinx+4)2-(sin2x+6sinx+2)2\nlim\nis equal to\nπ\nQuestion:\n2\n1",
+            "has_latex": true
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+            "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+            "page_number": 2
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Limit, Continuity and Differentiability' -> micro-concept 'Limits and Continuity of Functions'."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "12"
+            },
+            {
+              "label": "B",
+              "text": "18"
+            },
+            {
+              "label": "C",
+              "text": "12"
+            },
+            {
+              "label": "D",
+              "text": "6"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "04e8d5dd-eb33-5578-b7f0-56009171582f",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-25_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "6",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "The area of the region enclosed between the parabolas y2 = 2x - 1 and y2 = 4x - 3\nQuestion:is",
+            "has_latex": false
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+            "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+            "page_number": 2
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.35 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Integral Calculus' -> micro-concept 'Indefinite and Definite Integrals'."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "1"
+            },
+            {
+              "label": "B",
+              "text": "6"
+            },
+            {
+              "label": "C",
+              "text": "3"
+            },
+            {
+              "label": "D",
+              "text": "4"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "5338a4be-0ff4-5fc8-84fe-089197b1b27b",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-25_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "7",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "The coefficient of x101 in the expression\nQuestion:(5 + x)5 0+ + x( + x)4 9+ + +2( + x)4 +..... x50, > 0, is\n501C101 (5)399",
+            "has_latex": false
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+            "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+            "page_number": 2
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.25 < threshold=0.75). Matched 1 evidence signal(s) for chapter 'Permutations and Combinations' -> micro-concept 'Permutations and Combinations'."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "501C101 (5)400"
+            },
+            {
+              "label": "B",
+              "text": "501C100 (5)400"
+            },
+            {
+              "label": "C",
+              "text": "500C101 (5)399"
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0.0",
+          "question_id": "b1b6732f-0e8f-57b0-87cb-4a22fca26e09",
+          "context_id": null,
+          "exam_context": {
+            "exam_category": "college_entrance",
+            "exam_name": "jee-main",
+            "exam_stage": "paper-1",
+            "year": 2022,
+            "shift": "2022-06-25_shift-2",
+            "paper_code": null,
+            "section_name": "Mathematics Section A",
+            "question_number": "8",
+            "internal_choice_group": null
+          },
+          "taxonomy": {
+            "subject": "Mathematics",
+            "chapter": null,
+            "micro_concepts": [
+              "unclassified"
+            ]
+          },
+          "question_type": "mcq_single",
+          "language": "en",
+          "content": {
+            "stem": "The sum 1 + 2 · 3 + 3· 3 + ... 0 · 3 is equa l to :\n2·312+10",
+            "has_latex": false
+          },
+          "answer": {
+            "is_dropped": false
+          },
+          "metadata": {
+            "difficulty": "medium",
+            "blooms_level": "understand",
+            "marking_scheme": {
+              "positive_marks": 4.0,
+              "negative_marks": 1.0
+            }
+          },
+          "source_reference": {
+            "raw_file_id": "0a9d1271-ad60-53a1-bc12-dd097da4ea51",
+            "s3_bucket": "exam-prep-datalake-c259b675",
+            "s3_key": "raw/college_entrance/jee-main/2022/2022-06-25-shift-2/25-06-2022_shift_2.pdf",
+            "raw_sha256": "e4bfea639d1e6435409f57920b29dce752117da2869911edfa875f612c056c5a",
+            "page_number": 2
+          },
+          "validation": {
+            "status": "unverified",
+            "confidence_score": 0.6,
+            "issues": [
+              "OCR-extracted from embedded NTA image; official answer key not present in source PDF.",
+              "pending_classification: Insufficient multi-signal evidence (confidence=0.00 < threshold=0.75). No deterministic multi-signal signature matched."
+            ]
+          },
+          "options": [
+            {
+              "label": "A",
+              "text": "4"
+            },
+            {
+              "label": "B",
+              "text": "4"
+            },
+            {
+              "label": "C",
+              "text": "9.310+1"
+            },
+            {
+              "label": "D",
+              "text": "2"
+            }
+          ]
+        }
+      ],
+      "shared_contexts": [],
+      "answer_keys": [],
+      "critic_verifications": [],
+      "rejected_items": [],
+      "uncertainty_flags": [],
+      "extraction_mode": "local_paddleocr",
+      "status": "success",
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

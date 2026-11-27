@@ -22,6 +22,7 @@ def get_engine() -> Engine:
         pool_size=5,
         max_overflow=10,
         echo=settings.debug,
+        connect_args={"prepare_threshold": None},
     )
 
 

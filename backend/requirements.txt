@@ -18,6 +18,7 @@ magika>=1.0.0
 
 # Document Parsing
 docling>=2.0.0
+pymupdf>=1.25.0
 
 # OCR Engine
 paddlepaddle>=3.0.0
