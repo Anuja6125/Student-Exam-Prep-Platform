@@ -1,0 +1,29 @@
+# Production dependencies for SEPP FastAPI Web Service (Render)
+# Excludes heavy offline ingestion/OCR/ML packages (paddlepaddle, paddleocr,
+# docling, crawl4ai, magika, pymupdf, pandas, google-genai) to keep builds
+# fast and within Render Starter RAM limits.
+
+# Core API Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+
+# Configuration & Validation
+pydantic-settings>=2.6.0
+
+# Database & Migrations (Supabase PostgreSQL)
+sqlalchemy>=2.0.36
+psycopg[binary]>=3.2.3
+alembic>=1.14.0
+
+# Syllabus Knowledge Graph
+networkx>=3.3
+
+# AWS S3 Storage
+boto3>=1.35.0
+
+# Lightweight HTTP & HTML Parsing
+httpx>=0.27.0
+beautifulsoup4>=4.12.0
+
+# Local PYQ Trend Analysis Engine (installed from repository root)
+./pyqs-main

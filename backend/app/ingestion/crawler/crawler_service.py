@@ -25,10 +25,7 @@ from app.ingestion.crawler.schemas import (
     DiscoveredResource,
     DocumentCategory,
 )
-from app.ingestion.extraction.local_jee_extractor import LocalJEEExtractor
-from app.ingestion.identifiers import get_file_identifier
 from app.models.storage import StorageSource, StoredFile
-from app.services.exam_data_service import ExtractionDatabaseLoader
 
 logger = get_logger(__name__)
 
@@ -63,9 +60,17 @@ class AutomatedWebCrawlerService:
             backend_dir / "sample_data" / "crawler_downloads"
         )
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        self.identifier = get_file_identifier()
+        self._identifier: Any | None = None
         self._s3_client: Any | None = None
         self._history: list[CrawlJobSummary] = []
+
+    @property
+    def identifier(self) -> Any:
+        """Lazily initialize the file identifier so heavy ML deps are not loaded at API startup."""
+        if self._identifier is None:
+            from app.ingestion.identifiers import get_file_identifier
+            self._identifier = get_file_identifier()
+        return self._identifier
 
     def _get_s3_client(self) -> Any | None:
         """Initialize S3 client if AWS credentials are provided."""
@@ -280,6 +285,7 @@ class AutomatedWebCrawlerService:
         # 9. If document is a Question Paper and pipeline trigger requested, run LocalJEEExtractor
         if trigger_ingestion and res.document_category == DocumentCategory.QUESTION_PAPER and res.exam_name == "jee-main":
             try:
+                from app.ingestion.extraction.local_jee_extractor import LocalJEEExtractor
                 extractor = LocalJEEExtractor()
                 bundles = extractor.extract_pdf(
                     target_path,

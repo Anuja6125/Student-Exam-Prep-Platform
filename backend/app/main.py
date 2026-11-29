@@ -16,6 +16,12 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Manage application startup and shutdown lifecycle."""
     settings = get_settings()
     logger = get_logger(__name__)
+    if settings.app_env.strip().lower() == "production":
+        if not (settings.supabase_db_uri or "").strip():
+            logger.error("Startup aborted: SUPABASE_DB_URI is not configured for production.")
+            raise RuntimeError(
+                "SUPABASE_DB_URI must be configured when APP_ENV is set to 'production'."
+            )
     logger.info("Starting %s v%s (%s)", settings.app_name, settings.app_version, settings.app_env)
     yield
     logger.info("Shutting down %s", settings.app_name)
@@ -36,6 +42,7 @@ def create_app() -> FastAPI:
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
+        allow_origin_regex=settings.cors_origin_regex,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],

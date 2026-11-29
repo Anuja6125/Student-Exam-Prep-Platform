@@ -161,38 +161,47 @@ def test_cycle_detection_identifies_circular_dependencies() -> None:
     assert set(cycles[0]) == {"A", "B", "C"}
 
 
-def test_knowledge_graph_api_endpoints() -> None:
+def test_knowledge_graph_api_endpoints(monkeypatch: pytest.MonkeyPatch) -> None:
     """FastAPI Knowledge Graph endpoints must return valid 200 responses with correct schemas."""
-    with TestClient(app) as client:
-        # 1. Overview
-        r1 = client.get("/api/v1/graph/overview")
-        assert r1.status_code == 200
-        assert r1.json()["status"] == "success"
-        assert r1.json()["total_nodes"] >= 94
+    from app.core.config import get_settings
 
-        # 2. Chapter concepts
-        r2 = client.get("/api/v1/graph/chapter/Optics/concepts")
-        assert r2.status_code == 200
-        assert r2.json()["status"] == "success"
-        assert len(r2.json()["concepts"]) >= 5
+    test_admin_key = "test-only-graph-admin-key"
+    monkeypatch.setenv("ADMIN_API_KEY", test_admin_key)
+    get_settings.cache_clear()
 
-        # 3. Prerequisites
-        r3 = client.get("/api/v1/graph/concept/Bohr Model and Quantum Numbers/prerequisites")
-        assert r3.status_code == 200
-        assert r3.json()["status"] == "success"
+    try:
+        with TestClient(app) as client:
+            # 1. Overview
+            r1 = client.get("/api/v1/graph/overview")
+            assert r1.status_code == 200
+            assert r1.json()["status"] == "success"
+            assert r1.json()["total_nodes"] >= 94
 
-        # 4. Interconnected topics
-        r4 = client.get("/api/v1/graph/topics/interconnected")
-        assert r4.status_code == 200
-        assert r4.json()["total_interconnected_chapters"] >= 5
+            # 2. Chapter concepts
+            r2 = client.get("/api/v1/graph/chapter/Optics/concepts")
+            assert r2.status_code == 200
+            assert r2.json()["status"] == "success"
+            assert len(r2.json()["concepts"]) >= 5
 
-        # 5. Revision path
-        r5 = client.get("/api/v1/graph/revision-path?target=Optics")
-        assert r5.status_code == 200
-        assert r5.json()["status"] == "success"
-        assert len(r5.json()["stages"]) >= 1
+            # 3. Prerequisites
+            r3 = client.get("/api/v1/graph/concept/Bohr Model and Quantum Numbers/prerequisites")
+            assert r3.status_code == 200
+            assert r3.json()["status"] == "success"
 
-        # 6. Validation
-        r6 = client.get("/api/v1/graph/validate")
-        assert r6.status_code == 200
-        assert r6.json()["is_valid_dag"] is True
+            # 4. Interconnected topics
+            r4 = client.get("/api/v1/graph/topics/interconnected")
+            assert r4.status_code == 200
+            assert r4.json()["total_interconnected_chapters"] >= 5
+
+            # 5. Revision path
+            r5 = client.get("/api/v1/graph/revision-path?target=Optics")
+            assert r5.status_code == 200
+            assert r5.json()["status"] == "success"
+            assert len(r5.json()["stages"]) >= 1
+
+            # 6. Validation (admin-protected)
+            r6 = client.get("/api/v1/graph/validate", headers={"X-Admin-Key": test_admin_key})
+            assert r6.status_code == 200
+            assert r6.json()["is_valid_dag"] is True
+    finally:
+        get_settings.cache_clear()

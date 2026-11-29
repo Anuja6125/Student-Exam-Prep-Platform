@@ -7,7 +7,7 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_db
+from app.api.deps import get_db, require_admin_api_key
 from app.schemas.mock_test import (
     AdaptiveQuizGenerateRequest,
     AdaptiveQuizResponse,
@@ -66,6 +66,7 @@ def generate_blueprint_mock_test(
     "/synthetic-twin",
     response_model=SyntheticTwinResponse,
     summary="Generate a synthetic question variation verified by CriticSolverAgent",
+    dependencies=[Depends(require_admin_api_key)],
 )
 def generate_synthetic_twin_question(
     payload: SyntheticTwinGenerateRequest,

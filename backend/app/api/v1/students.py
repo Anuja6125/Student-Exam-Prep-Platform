@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
 from sqlalchemy import desc, select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.db.session import get_db
 from app.models.exam_data import Question, QuestionOption
 from app.models.student_memory import StudentProfile, StudentTestAttempt
@@ -29,8 +30,28 @@ def verify_student_authorization(
     student_id: str,
     x_student_id: Annotated[str | None, Header(alias="X-Student-Id")] = None,
 ) -> None:
-    """Enforce strict student data isolation preventing cross-student access."""
-    if x_student_id and x_student_id.strip() != student_id.strip():
+    """Enforce student authorization without treating an unverified header as proof of identity.
+
+    - In production (`APP_ENV=production`), student-specific endpoints fail closed (401)
+      until cryptographic identity verification (e.g., Supabase Auth JWT) is integrated.
+    - In non-production environments, `X-Student-Id` is mandatory (missing header returns 401)
+      and must match the requested `student_id` (mismatch returns 403).
+    """
+    settings = get_settings()
+    if settings.app_env.strip().lower() == "production":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=(
+                "Student-specific endpoints require verified authentication (e.g., Supabase JWT). "
+                "Unverified X-Student-Id headers are not accepted in production."
+            ),
+        )
+    if not x_student_id or not x_student_id.strip():
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Missing X-Student-Id header.",
+        )
+    if x_student_id.strip() != student_id.strip():
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail=f"Forbidden: Cross-student data access is prohibited. Authenticated student is '{x_student_id}' but requested '{student_id}'.",

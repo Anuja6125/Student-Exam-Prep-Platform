@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_db
+from app.api.deps import get_db, require_admin_api_key
 from app.schemas.knowledge_graph import (
     ChapterConceptsResponse,
     ConceptQuestionsResponse,
@@ -60,7 +60,7 @@ def get_concept_prerequisites(
 )
 def get_questions_testing_concept(
     concept_name_or_id: str,
-    only_verified: bool = Query(default=False, description="Filter only to Critic-verified questions"),
+    only_verified: bool = Query(default=True, description="Filter only to Critic-verified questions"),
     db: Session = Depends(get_db),
 ) -> ConceptQuestionsResponse:
     """Query: Which questions test a particular concept?"""
@@ -103,6 +103,7 @@ def get_foundational_learning_path(
     "/validate",
     response_model=GraphValidationResponse,
     summary="Validate knowledge graph integrity",
+    dependencies=[Depends(require_admin_api_key)],
 )
 def validate_knowledge_graph(db: Session = Depends(get_db)) -> GraphValidationResponse:
     """Check relationship integrity, circular dependencies, and question mapping status."""

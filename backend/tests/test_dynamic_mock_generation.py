@@ -435,35 +435,45 @@ def test_synthetic_twin_corrupt_rejected_by_critic():
     assert result.synthetic_question.get("validation_status") != "verified"
 
 
-def test_synthetic_twin_api_endpoint():
+def test_synthetic_twin_api_endpoint(monkeypatch: pytest.MonkeyPatch):
     """Verify `POST /api/v1/mock-tests/synthetic-twin` endpoint returns verified and rejected states."""
-    client = TestClient(app)
+    from app.core.config import get_settings
 
-    # 1. Valid test
-    req_valid = {
-        "stem": "A straight wire of length 0.5 m carrying 2 A in 0.02 T magnetic field.",
-        "concept_name": "Magnetic Force",
-        "subject": "Physics",
-        "deliberately_corrupt_answer": False,
-    }
-    resp1 = client.post("/api/v1/mock-tests/synthetic-twin", json=req_valid)
-    assert resp1.status_code == 200
-    data1 = resp1.json()
-    assert data1["is_verified"] is True
-    assert data1["status"] == "verified"
+    test_admin_key = "test-only-synthetic-twin-admin-key"
+    monkeypatch.setenv("ADMIN_API_KEY", test_admin_key)
+    get_settings.cache_clear()
 
-    # 2. Corrupted test
-    req_corrupt = {
-        "stem": "A straight wire of length 0.5 m carrying 2 A in 0.02 T magnetic field.",
-        "concept_name": "Magnetic Force",
-        "subject": "Physics",
-        "deliberately_corrupt_answer": True,
-    }
-    resp2 = client.post("/api/v1/mock-tests/synthetic-twin", json=req_corrupt)
-    assert resp2.status_code == 200
-    data2 = resp2.json()
-    assert data2["is_verified"] is False
-    assert data2["status"] == "rejected_by_critic"
+    try:
+        client = TestClient(app)
+        headers = {"X-Admin-Key": test_admin_key}
+
+        # 1. Valid test
+        req_valid = {
+            "stem": "A straight wire of length 0.5 m carrying 2 A in 0.02 T magnetic field.",
+            "concept_name": "Magnetic Force",
+            "subject": "Physics",
+            "deliberately_corrupt_answer": False,
+        }
+        resp1 = client.post("/api/v1/mock-tests/synthetic-twin", json=req_valid, headers=headers)
+        assert resp1.status_code == 200
+        data1 = resp1.json()
+        assert data1["is_verified"] is True
+        assert data1["status"] == "verified"
+
+        # 2. Corrupted test
+        req_corrupt = {
+            "stem": "A straight wire of length 0.5 m carrying 2 A in 0.02 T magnetic field.",
+            "concept_name": "Magnetic Force",
+            "subject": "Physics",
+            "deliberately_corrupt_answer": True,
+        }
+        resp2 = client.post("/api/v1/mock-tests/synthetic-twin", json=req_corrupt, headers=headers)
+        assert resp2.status_code == 200
+        data2 = resp2.json()
+        assert data2["is_verified"] is False
+        assert data2["status"] == "rejected_by_critic"
+    finally:
+        get_settings.cache_clear()
 
 
 def test_adaptive_quiz_with_prerequisite_remediation(isolated_db_session: Session):

@@ -3,13 +3,18 @@
 import asyncio
 from typing import Any
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 
+from app.api.deps import require_admin_api_key
 from app.ingestion.crawler.adapters import PORTAL_ADAPTERS
 from app.ingestion.crawler.crawler_service import AutomatedWebCrawlerService
 from app.ingestion.crawler.schemas import CrawlJobRequest, CrawlJobSummary
 
-router = APIRouter(prefix="/crawler", tags=["Automated Web Crawler"])
+router = APIRouter(
+    prefix="/crawler",
+    tags=["Automated Web Crawler"],
+    dependencies=[Depends(require_admin_api_key)],
+)
 
 # Singleton service instance
 _crawler_service = AutomatedWebCrawlerService()

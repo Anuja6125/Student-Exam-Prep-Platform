@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from collections import Counter
+from collections import Counter, OrderedDict
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import math
 import threading
 from typing import Any
@@ -325,20 +325,70 @@ def evaluate_response(
     return "incorrect", display_resp, -neg_marks
 
 
-class InMemoryMockTestStore:
-    """Thread-safe temporary session store avoiding unapproved Supabase schema migrations."""
+DEFAULT_SESSION_TTL_SECONDS = 24 * 60 * 60  # 24 hours
+DEFAULT_MAX_SESSIONS = 500
 
-    def __init__(self) -> None:
+
+class InMemoryMockTestStore:
+    """Thread-safe bounded in-memory session store with 24-hour TTL for active sessions."""
+
+    def __init__(
+        self,
+        ttl_seconds: int = DEFAULT_SESSION_TTL_SECONDS,
+        max_sessions: int = DEFAULT_MAX_SESSIONS,
+    ) -> None:
         self._lock = threading.Lock()
-        self._sessions: dict[uuid.UUID, MockTestSessionState] = {}
+        self.ttl_seconds = ttl_seconds
+        self.max_sessions = max_sessions
+        self._sessions: OrderedDict[uuid.UUID, MockTestSessionState] = OrderedDict()
+
+    def _is_expired(self, state: MockTestSessionState, now: datetime) -> bool:
+        """Active (unsubmitted) sessions expire after ttl_seconds."""
+        if state.result is not None:
+            return False
+        started = state.started_at
+        if started.tzinfo is None:
+            started = started.replace(tzinfo=timezone.utc)
+        return (now - started) >= timedelta(seconds=self.ttl_seconds)
+
+    def _purge_expired_locked(self, now: datetime) -> None:
+        expired_ids = [
+            tid for tid, st in self._sessions.items() if self._is_expired(st, now)
+        ]
+        for tid in expired_ids:
+            self._sessions.pop(tid, None)
+
+    def _enforce_capacity_locked(self) -> None:
+        while len(self._sessions) > self.max_sessions:
+            # Prefer evicting the oldest active (unsubmitted) session first
+            evict_id = next(
+                (tid for tid, st in self._sessions.items() if st.result is None),
+                None,
+            )
+            if evict_id is not None:
+                self._sessions.pop(evict_id, None)
+            else:
+                self._sessions.popitem(last=False)
 
     def save(self, state: MockTestSessionState) -> None:
+        now = datetime.now(timezone.utc)
         with self._lock:
+            self._purge_expired_locked(now)
             self._sessions[state.test_id] = state
+            self._sessions.move_to_end(state.test_id)
+            self._enforce_capacity_locked()
 
     def get(self, test_id: uuid.UUID) -> MockTestSessionState | None:
+        now = datetime.now(timezone.utc)
         with self._lock:
-            return self._sessions.get(test_id)
+            self._purge_expired_locked(now)
+            state = self._sessions.get(test_id)
+            if state is None:
+                return None
+            if self._is_expired(state, now):
+                self._sessions.pop(test_id, None)
+                return None
+            return state
 
 
 @dataclass

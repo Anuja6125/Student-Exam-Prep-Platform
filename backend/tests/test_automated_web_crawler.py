@@ -116,22 +116,31 @@ async def test_crawler_service_duplicate_detection_and_safeguards(tmp_path: Path
     assert Path(res_new.local_filepath).exists()
 
 
-def test_crawler_api_endpoints():
+def test_crawler_api_endpoints(monkeypatch: pytest.MonkeyPatch):
     from fastapi.testclient import TestClient
+    from app.core.config import get_settings
     from app.main import app
 
-    client = TestClient(app)
+    test_admin_key = "test-only-crawler-admin-key"
+    monkeypatch.setenv("ADMIN_API_KEY", test_admin_key)
+    get_settings.cache_clear()
 
-    # 1. Portals list endpoint
-    resp = client.get("/api/v1/crawler/portals")
-    assert resp.status_code == 200
-    data = resp.json()
-    assert data["status"] == "success"
-    portal_ids = [p["portal_id"] for p in data["supported_portals"]]
-    assert "nta_jee" in portal_ids
-    assert "upsc_cse" in portal_ids
+    try:
+        client = TestClient(app)
+        headers = {"X-Admin-Key": test_admin_key}
 
-    # 2. History endpoint
-    resp_hist = client.get("/api/v1/crawler/history")
-    assert resp_hist.status_code == 200
-    assert isinstance(resp_hist.json(), list)
+        # 1. Portals list endpoint
+        resp = client.get("/api/v1/crawler/portals", headers=headers)
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["status"] == "success"
+        portal_ids = [p["portal_id"] for p in data["supported_portals"]]
+        assert "nta_jee" in portal_ids
+        assert "upsc_cse" in portal_ids
+
+        # 2. History endpoint
+        resp_hist = client.get("/api/v1/crawler/history", headers=headers)
+        assert resp_hist.status_code == 200
+        assert isinstance(resp_hist.json(), list)
+    finally:
+        get_settings.cache_clear()

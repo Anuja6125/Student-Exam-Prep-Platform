@@ -64,6 +64,10 @@ class Settings(BaseSettings):
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     ]
+    cors_origin_regex: str | None = None
+
+    # Admin API Authorization (must be set via environment variable in production)
+    admin_api_key: str | None = None
 
     # Supabase PostgreSQL
     supabase_db_uri: str | None = None
