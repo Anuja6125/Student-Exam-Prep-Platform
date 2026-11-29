@@ -35,3 +35,9 @@ terraform/*.tfvars
 .idea/
 .DS_Store
 Thumbs.db
+
+# Large data downloads & archives
+backend/sample_data/crawler_downloads/
+backend/data_lake/
+*.zip
+

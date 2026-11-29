@@ -135,6 +135,11 @@ class MicroConcept(Base):
         ForeignKey(f"{EXAM_DATA_SCHEMA}.chapters.chapter_id", ondelete="RESTRICT"),
         nullable=False,
     )
+    topic_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey(f"{EXAM_DATA_SCHEMA}.topics.topic_id", ondelete="SET NULL"),
+        nullable=True,
+    )
     name: Mapped[str] = mapped_column(Text, nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
@@ -431,3 +436,91 @@ class QuestionMicroConcept(Base):
         primary_key=True,
     )
     is_primary: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+
+
+class Topic(Base):
+    __tablename__ = "topics"
+    __table_args__ = (
+        UniqueConstraint("chapter_id", "name", name="uq_topics_chapter_name"),
+        {"schema": EXAM_DATA_SCHEMA},
+    )
+
+    topic_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    chapter_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey(f"{EXAM_DATA_SCHEMA}.chapters.chapter_id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    display_order: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=1)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class ConceptRelationship(Base):
+    __tablename__ = "concept_relationships"
+    __table_args__ = (
+        UniqueConstraint(
+            "source_concept_id",
+            "target_concept_id",
+            "relationship_type",
+            name="uq_concept_relationships_edge",
+        ),
+        {"schema": EXAM_DATA_SCHEMA},
+    )
+
+    relationship_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    source_concept_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey(f"{EXAM_DATA_SCHEMA}.micro_concepts.micro_concept_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    target_concept_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey(f"{EXAM_DATA_SCHEMA}.micro_concepts.micro_concept_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    relationship_type: Mapped[str] = mapped_column(String(32), nullable=False)  # 'prerequisite_of', 'related_to'
+    weight: Mapped[Decimal] = mapped_column(Numeric(3, 2), nullable=False, default=Decimal("1.00"))
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    is_cross_chapter: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class TopicRelationship(Base):
+    __tablename__ = "topic_relationships"
+    __table_args__ = (
+        UniqueConstraint(
+            "source_chapter_id",
+            "target_chapter_id",
+            "relationship_type",
+            name="uq_topic_relationships_edge",
+        ),
+        {"schema": EXAM_DATA_SCHEMA},
+    )
+
+    relationship_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    source_chapter_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey(f"{EXAM_DATA_SCHEMA}.chapters.chapter_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    target_chapter_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey(f"{EXAM_DATA_SCHEMA}.chapters.chapter_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    relationship_type: Mapped[str] = mapped_column(String(32), nullable=False, default="depends_on")
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )

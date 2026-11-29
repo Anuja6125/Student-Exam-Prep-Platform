@@ -6,7 +6,7 @@ import re
 from typing import Any
 import uuid
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.logging import get_logger
@@ -90,10 +90,12 @@ def _resolve_validation_status(
 ) -> str:
     if critic_res is None:
         return q_validation_status if q_validation_status in {
-            "unverified", "auto_validated", "human_reviewed", "verified", "rejected"
+            "unverified", "auto_validated", "human_reviewed", "verified", "rejected", "needs_review"
         } else "unverified"
-    if critic_res.verification_status == "verified":
+    if critic_res.normalized_status == "verified" or critic_res.verification_status == "verified":
         return "verified"
+    if critic_res.normalized_status == "rejected":
+        return "rejected"
     return "unverified"
 
 
@@ -800,12 +802,16 @@ class ExtractionDatabaseLoader:
     def _get_or_create_chapter(
         self, session: Session, subject_id: uuid.UUID, name: str
     ) -> Chapter:
+        clean_name = name.strip()
         row = session.execute(
-            select(Chapter).where(Chapter.subject_id == subject_id, Chapter.name == name)
-        ).scalar_one_or_none()
+            select(Chapter).where(
+                Chapter.subject_id == subject_id,
+                func.lower(func.trim(Chapter.name)) == clean_name.casefold(),
+            )
+        ).scalars().first()
         if row is not None:
             return row
-        row = Chapter(subject_id=subject_id, name=name)
+        row = Chapter(subject_id=subject_id, name=clean_name)
         session.add(row)
         session.flush()
         return row

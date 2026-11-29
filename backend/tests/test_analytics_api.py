@@ -346,6 +346,20 @@ def test_analytics_api_isolated_multi_year_drilldown_and_single_year_trends(
             assert multi_tr["distinct_years_found"] == [2024, 2025]
             assert multi_tr["trends"] is not None
             assert multi_tr["trends"]["years"] == [2024, 2025]
+            assert len(multi_tr["archetype_distribution"]) >= 1
+            assert multi_tr["high_yield_intelligence"] is not None
+            assert multi_tr["data_quality_safeguards"] is not None
+            assert multi_tr["data_quality_safeguards"]["is_critic_verified_only"] is True
+
+            # Dedicated Archetypes and High-Yield endpoints
+            arch_res = client.get(f"/api/v1/analytics/trends/archetypes?exam_code={iso_exam_multi}").json()
+            assert arch_res["status"] == "success"
+            assert len(arch_res["archetype_distribution"]) >= 1
+
+            hy_res = client.get(f"/api/v1/analytics/trends/high-yield?exam_code={iso_exam_multi}").json()
+            assert hy_res["status"] == "success"
+            assert hy_res["high_yield_intelligence"]["is_prediction"] is False
+            assert len(hy_res["high_yield_intelligence"]["ranked_topics"]) >= 1
     finally:
         app.dependency_overrides.clear()
 

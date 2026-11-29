@@ -28,15 +28,25 @@ from app.models.exam_data import (
 from app.schemas.mock_test import (
     ChapterAvailabilityItem,
     MockTestAvailabilityResponse,
+    MockTestGenerateBlueprintRequest,
     MockTestGenerateRequest,
     MockTestOptionPublic,
     MockTestQuestionPublic,
     MockTestResultResponse,
+    MockTestSectionPublic,
     MockTestSessionResponse,
     MockTestSharedContextPublic,
     MockTestSubmitRequest,
     QuestionResultFeedback,
+    SectionResultFeedback,
     SubjectAvailabilityItem,
+)
+from app.services.blueprint_service import (
+    AUTHENTIC_BLUEPRINTS,
+    ExamBlueprint,
+    get_blueprint,
+    make_chapter_diagnostic_blueprint,
+    make_jee_subject_blueprint,
 )
 
 SUPPORTED_MCQ_TYPES = {
@@ -82,6 +92,8 @@ class StoredTestQuestion:
     answer_spec: ValidatedAnswerSpec
     explanation_markdown: str | None
     explanation_provenance: str | None
+    section_id: str | None = None
+    section_name: str | None = None
 
 
 @dataclass
@@ -96,6 +108,10 @@ class MockTestSessionState:
     started_at: datetime
     notice: str | None
     questions: tuple[StoredTestQuestion, ...]
+    blueprint_id: str | None = None
+    blueprint_name: str | None = None
+    coverage_warning: str | None = None
+    sections: tuple[MockTestSectionPublic, ...] = ()
     submitted_at: datetime | None = None
     result: MockTestResultResponse | None = None
 
@@ -605,6 +621,162 @@ class MockTestService:
         self.store.save(state)
         return self._to_public_session(state)
 
+    def generate_blueprint_test(
+        self, session: Session, req: MockTestGenerateBlueprintRequest
+    ) -> MockTestSessionResponse:
+        """Create a full or section-level mock test strictly following an exam blueprint."""
+        bp: ExamBlueprint | None = None
+        if req.chapter:
+            bp = make_chapter_diagnostic_blueprint(
+                subject=req.subject or "Physics",
+                chapter=req.chapter,
+            )
+        elif req.subject and req.subject.casefold() not in {"all", "all subjects"}:
+            bp = make_jee_subject_blueprint(req.subject)
+        elif req.blueprint_id in AUTHENTIC_BLUEPRINTS:
+            bp = get_blueprint(req.blueprint_id)
+
+        if bp is None:
+            raise MockTestError(404, f"Blueprint '{req.blueprint_id}' not found.")
+
+        # Load all eligible rows across needed subjects
+        needed_subjects = {sec.subject for sec in bp.sections}
+        all_eval_rows: list[_LoadedQuestionRow] = []
+        for s in needed_subjects:
+            all_eval_rows.extend(self._load_evaluated_questions(session, subject=s))
+
+        eligible_pool = [r for r in all_eval_rows if r.answer_spec is not None]
+        if not eligible_pool:
+            raise MockTestError(
+                400,
+                f"Insufficient verified question pool: 0 verified questions found matching blueprint "
+                f"'{bp.display_name}'. Unverified questions will NOT be silently substituted.",
+            )
+
+        stored_questions: list[StoredTestQuestion] = []
+        picked_qids: set[uuid.UUID] = set()
+        warnings: list[str] = []
+        q_counter = 1
+
+        for sec in bp.sections:
+            sec_candidates = [
+                r
+                for r in eligible_pool
+                if r.subject_name.casefold() == sec.subject.casefold()
+                and r.question.question_id not in picked_qids
+                and (
+                    sec.chapter_filter is None
+                    or (r.chapter_name and r.chapter_name.casefold() == sec.chapter_filter.casefold())
+                )
+                and (r.question.question_type or "").strip().lower() in sec.allowed_question_types
+            ]
+
+            # High-yield prioritization: prioritize chapters with highest representation
+            chap_counts = Counter(r.chapter_name for r in eligible_pool if r.chapter_name)
+            sec_candidates.sort(key=lambda r: chap_counts.get(r.chapter_name, 0), reverse=True)
+
+            sec_selected = sec_candidates[: sec.question_count]
+            if len(sec_selected) < sec.question_count:
+                warnings.append(
+                    f"Section '{sec.section_name}': requested {sec.question_count} questions, "
+                    f"but only {len(sec_selected)} verified question(s) available in pool."
+                )
+
+            for row in sec_selected:
+                picked_qids.add(row.question.question_id)
+                q = row.question
+                assert row.answer_spec is not None
+                ctx_pub = (
+                    MockTestSharedContextPublic(
+                        title=row.shared_context.title,
+                        body_markdown=row.shared_context.body_markdown,
+                        has_latex=row.shared_context.has_latex,
+                    )
+                    if row.shared_context is not None
+                    else None
+                )
+                public_opts = tuple(
+                    MockTestOptionPublic(
+                        option_label=o.option_label.strip().upper(),
+                        option_text=o.option_text.strip(),
+                    )
+                    for o in row.options
+                )
+                fmt = dict(q.format_data or {}) if isinstance(q.format_data, dict) else {}
+                stored_questions.append(
+                    StoredTestQuestion(
+                        question_id=q.question_id,
+                        question_number=q_counter,
+                        question_type=(q.question_type or "").strip().lower(),
+                        subject=row.subject_name,
+                        chapter=row.chapter_name,
+                        stem_markdown=q.stem_markdown,
+                        has_latex=q.has_latex,
+                        format_data=fmt,
+                        shared_context=ctx_pub,
+                        positive_marks=sec.positive_marks,
+                        negative_marks=sec.negative_marks,
+                        options=public_opts,
+                        answer_spec=row.answer_spec,
+                        explanation_markdown=(
+                            row.explanation.solution_markdown if row.explanation else None
+                        ),
+                        explanation_provenance=(
+                            row.explanation.provenance if row.explanation else None
+                        ),
+                        section_id=sec.section_id,
+                        section_name=sec.section_name,
+                    )
+                )
+                q_counter += 1
+
+        if not stored_questions:
+            raise MockTestError(
+                400,
+                f"Insufficient verified question pool: 0 verified questions found matching blueprint "
+                f"'{bp.display_name}'. Unverified questions will NOT be silently substituted.",
+            )
+
+        coverage_warning = None
+        if warnings:
+            coverage_warning = (
+                f"Insufficient verified question pool for full blueprint: requested {bp.total_questions} "
+                f"questions across {len(bp.sections)} sections, but only {len(stored_questions)} verified "
+                f"questions currently available. Unverified questions were NOT substituted. "
+                + " ".join(warnings)
+            )
+
+        sec_public = tuple(
+            MockTestSectionPublic(
+                section_id=s.section_id,
+                section_name=s.section_name,
+                subject=s.subject,
+                question_count=s.question_count,
+                positive_marks=s.positive_marks,
+                negative_marks=s.negative_marks,
+                is_compulsory=s.is_compulsory,
+                attempt_limit=s.attempt_limit,
+            )
+            for s in bp.sections
+        )
+
+        state = MockTestSessionState(
+            test_id=uuid.uuid4(),
+            subject=bp.sections[0].subject if len(bp.sections) == 1 else "All Subjects",
+            chapter=req.chapter,
+            requested_question_count=bp.total_questions,
+            duration_seconds=bp.duration_minutes * 60,
+            started_at=datetime.now(timezone.utc),
+            notice=coverage_warning,
+            questions=tuple(stored_questions),
+            blueprint_id=bp.blueprint_id,
+            blueprint_name=bp.display_name,
+            coverage_warning=coverage_warning,
+            sections=sec_public,
+        )
+        self.store.save(state)
+        return self._to_public_session(state)
+
     def get_test(self, test_id: uuid.UUID) -> MockTestSessionResponse:
         """Return test questions with answers strictly stripped."""
         state = self.store.get(test_id)
@@ -613,7 +785,10 @@ class MockTestService:
         return self._to_public_session(state)
 
     def submit_test(
-        self, test_id: uuid.UUID, payload: MockTestSubmitRequest
+        self,
+        test_id: uuid.UUID,
+        payload: MockTestSubmitRequest,
+        session: Session | None = None,
     ) -> MockTestResultResponse:
         """Evaluate student responses idempotently; repeat submissions return frozen first result."""
         state = self.store.get(test_id)
@@ -656,6 +831,7 @@ class MockTestService:
                     question_type=q.question_type,
                     subject=q.subject,
                     chapter=q.chapter,
+                    section_id=q.section_id,
                     stem_markdown=q.stem_markdown,
                     options=list(q.options),
                     status=status,  # type: ignore[arg-type]
@@ -671,11 +847,60 @@ class MockTestService:
 
         attempted = correct_count + incorrect_count
         accuracy = round((correct_count / attempted) * 100.0, 1) if attempted > 0 else 0.0
+
+        # Section-wise aggregation
+        sec_buckets: dict[str, dict[str, Any]] = {}
+        for q, fb in zip(state.questions, feedback_items):
+            sec_id = q.section_id or "default_section"
+            sec_name = q.section_name or f"{q.subject} Section"
+            if sec_id not in sec_buckets:
+                sec_buckets[sec_id] = {
+                    "section_id": sec_id,
+                    "section_name": sec_name,
+                    "subject": q.subject,
+                    "total_questions": 0,
+                    "attempted_count": 0,
+                    "correct_count": 0,
+                    "incorrect_count": 0,
+                    "score": 0.0,
+                    "max_score": 0.0,
+                }
+            sb = sec_buckets[sec_id]
+            sb["total_questions"] += 1
+            sb["max_score"] += q.positive_marks
+            sb["score"] += fb.marks_awarded
+            if fb.status == "correct":
+                sb["correct_count"] += 1
+                sb["attempted_count"] += 1
+            elif fb.status == "incorrect":
+                sb["incorrect_count"] += 1
+                sb["attempted_count"] += 1
+
+        sec_feedbacks: list[SectionResultFeedback] = []
+        for sb in sec_buckets.values():
+            s_att = sb["attempted_count"]
+            s_acc = round((sb["correct_count"] / s_att) * 100.0, 1) if s_att > 0 else 0.0
+            sec_feedbacks.append(
+                SectionResultFeedback(
+                    section_id=sb["section_id"],
+                    section_name=sb["section_name"],
+                    subject=sb["subject"],
+                    total_questions=sb["total_questions"],
+                    attempted_count=sb["attempted_count"],
+                    correct_count=sb["correct_count"],
+                    incorrect_count=sb["incorrect_count"],
+                    score=round(sb["score"], 2),
+                    max_score=round(sb["max_score"], 2),
+                    accuracy_percent=s_acc,
+                )
+            )
+
         now_utc = datetime.now(timezone.utc)
         result = MockTestResultResponse(
             test_id=state.test_id,
             subject=state.subject,
             chapter=state.chapter,
+            blueprint_id=state.blueprint_id,
             submitted_at=now_utc,
             already_submitted=False,
             total_questions=len(state.questions),
@@ -686,11 +911,62 @@ class MockTestService:
             score=round(total_score, 2),
             max_score=round(max_score, 2),
             accuracy_percent=accuracy,
+            section_feedback=sec_feedbacks,
             question_feedback=feedback_items,
         )
         state.submitted_at = now_utc
         state.result = result
         self.store.save(state)
+
+        # Record student telemetry and longitudinal memory if student_id and session provided
+        if payload.student_id and session is not None:
+            try:
+                from app.services.telemetry_service import TelemetryService
+                eval_telemetry = []
+                for q, fb in zip(state.questions, feedback_items):
+                    ans_in = resp_map.get(q.question_id)
+                    eval_telemetry.append(
+                        {
+                            "question_id": q.question_id,
+                            "question_type": q.question_type,
+                            "subject": q.subject,
+                            "chapter": q.chapter,
+                            "concept_name": q.chapter or q.subject,
+                            "stem_markdown": q.stem_markdown,
+                            "is_correct": fb.status == "correct",
+                            "is_skipped": fb.status == "unanswered",
+                            "student_response": fb.student_response,
+                            "correct_answer": fb.correct_answer,
+                            "time_spent_seconds": ans_in.time_spent_seconds if ans_in else 0.0,
+                            "first_selected_answer": ans_in.first_selected_answer if ans_in else None,
+                            "final_submitted_answer": fb.student_response,
+                            "answer_change_count": ans_in.answer_change_count if ans_in else 0,
+                            "marked_for_review": ans_in.marked_for_review if ans_in else False,
+                            "answered_after_review": ans_in.answered_after_review if ans_in else False,
+                            "opened_at": ans_in.opened_at if ans_in else None,
+                            "first_answered_at": ans_in.first_answered_at if ans_in else None,
+                            "last_changed_at": ans_in.last_changed_at if ans_in else None,
+                            "positive_marks": q.positive_marks,
+                            "negative_marks": q.negative_marks,
+                            "marks_awarded": fb.marks_awarded,
+                        }
+                    )
+                TelemetryService().record_test_submission(
+                    db=session,
+                    student_id=payload.student_id,
+                    test_id=state.test_id,
+                    subject=state.subject,
+                    chapter=state.chapter,
+                    blueprint_id=state.blueprint_id,
+                    started_at=payload.started_at or state.started_at,
+                    submitted_at=now_utc,
+                    total_duration_seconds=payload.total_duration_seconds or state.duration_seconds,
+                    time_limit_seconds=state.duration_seconds,
+                    evaluated_questions=eval_telemetry,
+                )
+            except Exception:
+                pass
+
         return result
 
     def get_results(self, test_id: uuid.UUID) -> MockTestResultResponse:
@@ -710,12 +986,16 @@ class MockTestService:
             test_id=state.test_id,
             subject=state.subject,
             chapter=state.chapter,
+            blueprint_id=state.blueprint_id,
+            blueprint_name=state.blueprint_name,
+            coverage_warning=state.coverage_warning,
             requested_question_count=state.requested_question_count,
             question_count=len(state.questions),
             duration_seconds=state.duration_seconds,
             started_at=state.started_at,
             submitted=state.result is not None,
             notice=state.notice,
+            sections=list(state.sections),
             questions=[
                 MockTestQuestionPublic(
                     question_id=q.question_id,
@@ -723,6 +1003,8 @@ class MockTestService:
                     question_type=q.question_type,
                     subject=q.subject,
                     chapter=q.chapter,
+                    section_id=q.section_id,
+                    section_name=q.section_name,
                     stem_markdown=q.stem_markdown,
                     has_latex=q.has_latex,
                     format_data=q.format_data,

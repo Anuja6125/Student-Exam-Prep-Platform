@@ -138,6 +138,7 @@ class SEPPTopyqsAdapter:
         exam_code: str | None = None,
         years: Sequence[int] | None = None,
         paper_ids: Sequence[uuid.UUID | str] | None = None,
+        only_verified: bool = False,
     ) -> list[Paper]:
         """Load and reconstruct `pyqs.models.Paper` instances using read-only SELECT queries."""
         stmt = (
@@ -180,10 +181,40 @@ class SEPPTopyqsAdapter:
                 exam=exam,
                 exam_category=exam_category,
                 stored_file=stored_file,
+                only_verified=only_verified,
             )
-            papers.append(paper_obj)
+            if paper_obj is not None and len(paper_obj.questions) > 0:
+                papers.append(paper_obj)
 
         return papers
+
+    def count_questions_by_status(
+        self,
+        session: Session,
+        exam_code: str | None = None,
+        years: Sequence[int] | None = None,
+    ) -> dict[str, int]:
+        """Count questions grouped by validation_status in the requested scope."""
+        from sqlalchemy import func
+
+        stmt = (
+            select(QuestionModel.validation_status, func.count(QuestionModel.question_id))
+            .join(PaperQuestion, PaperQuestion.question_id == QuestionModel.question_id)
+            .join(ExamPaper, ExamPaper.paper_id == PaperQuestion.paper_id)
+            .join(ExamSession, ExamSession.session_id == ExamPaper.session_id)
+            .join(Exam, Exam.exam_id == ExamSession.exam_id)
+            .group_by(QuestionModel.validation_status)
+        )
+        if exam_code and exam_code.strip():
+            stmt = stmt.where(Exam.code == exam_code.strip().lower())
+        if years is not None:
+            stmt = stmt.where(ExamSession.exam_year.in_([int(y) for y in years]))
+
+        counts: dict[str, int] = {}
+        for status, cnt in session.execute(stmt).all():
+            st_key = str(status) if status is not None else "unverified"
+            counts[st_key] = int(cnt or 0)
+        return counts
 
     def _reconstruct_single_paper(
         self,
@@ -193,7 +224,8 @@ class SEPPTopyqsAdapter:
         exam: Exam,
         exam_category: ExamCategory,
         stored_file: StoredFile,
-    ) -> Paper:
+        only_verified: bool = False,
+    ) -> Paper | None:
         # Query ordered paper questions with their sections, subjects, and optional chapters
         pq_stmt = (
             select(PaperQuestion, QuestionModel, PaperSection, Subject, Chapter)
@@ -204,6 +236,8 @@ class SEPPTopyqsAdapter:
             .where(PaperQuestion.paper_id == exam_paper.paper_id)
             .order_by(PaperQuestion.display_order.asc(), PaperQuestion.question_number.asc())
         )
+        if only_verified:
+            pq_stmt = pq_stmt.where(QuestionModel.validation_status == "verified")
         pq_rows = session.execute(pq_stmt).all()
 
         question_ids = [q.question_id for _, q, _, _, _ in pq_rows]
@@ -344,6 +378,8 @@ class SEPPTopyqsAdapter:
                 "validation_status": q_model.validation_status,
                 "negative_marks": _format_number(neg_marks),
             }
+            if q_model.format_data and isinstance(q_model.format_data, dict):
+                extra["format_data"] = q_model.format_data
             if section is not None and section.section_name:
                 extra["section_name"] = section.section_name
             if q_model.source_page_number is not None:
@@ -374,5 +410,8 @@ class SEPPTopyqsAdapter:
 
             # Attach via Paper.add() to populate question.source, question.year, and question.paper_id
             paper.add(pyqs_question)
+
+        if only_verified and len(paper.questions) == 0:
+            return None
 
         return paper

@@ -395,6 +395,9 @@ class AnalyticsDashboardService:
         subject: str | None = None,
         exam_code: str | None = None,
         window_years: int = 5,
+        start_year: int | None = None,
+        end_year: int | None = None,
+        only_verified: bool = True,
     ) -> HistoricalTrendsResponse:
         """Return year-wise topic trends only when >= 2 distinct years exist."""
         clean_subject = subject.strip() if subject and subject.strip() else None
@@ -408,7 +411,13 @@ class AnalyticsDashboardService:
             )
         )
         report = effective_trend.analyze(
-            session=session, exam_code=clean_exam, subject=clean_subject
+            session=session,
+            exam_code=clean_exam,
+            subject=clean_subject,
+            window_years=window_years,
+            start_year=start_year,
+            end_year=end_year,
+            only_verified=only_verified,
         )
         trends = report.yearly_topic_trends
         return HistoricalTrendsResponse(
@@ -421,4 +430,10 @@ class AnalyticsDashboardService:
             rolling_window=report.rolling_window,
             reason=trends.reason,
             trends=trends.report if trends.available else None,
+            archetype_distribution=report.archetype_distribution,
+            topic_recurrence=report.topic_recurrence,
+            yoy_topic_changes=report.yoy_topic_changes,
+            difficulty_distribution=report.difficulty_distribution,
+            high_yield_intelligence=report.high_yield_intelligence,
+            data_quality_safeguards=report.data_quality_safeguards,
         )

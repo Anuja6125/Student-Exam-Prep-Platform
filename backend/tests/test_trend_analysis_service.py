@@ -294,3 +294,126 @@ def test_empty_subject_returns_empty_report_gracefully(rollback_session: Session
     )
     assert missing_report.status == "empty"
     assert missing_report.total_questions == 0
+
+
+def test_phase2_archetypes_and_high_yield_intelligence_in_report(
+    rollback_session: Session,
+) -> None:
+    """Verify Phase 2 archetype clustering, recurrence, YoY changes, and high-yield intelligence."""
+    iso_exam = _create_isolated_exam(rollback_session, "p2-intel")
+    _seed_physics_paper(
+        rollback_session,
+        exam=iso_exam,
+        year=2023,
+        questions_spec=[
+            ("Optics", "Total Internal Reflection and Critical Angle", 2),
+            ("Current Electricity", "Electrical Resistance and Resistivity", 1),
+        ],
+    )
+    _seed_physics_paper(
+        rollback_session,
+        exam=iso_exam,
+        year=2024,
+        questions_spec=[
+            ("Optics", "Total Internal Reflection and Critical Angle", 4),
+            ("Current Electricity", "Electrical Resistance and Resistivity", 2),
+            ("Atoms and Nuclei", "Bohr Model and Atomic Spectral Transitions", 1),
+        ],
+    )
+
+    service = TrendAnalysisService(default_window_years=5)
+    report = service.analyze(rollback_session, exam_code=iso_exam.code, subject="Physics")
+
+    assert report.status == "success"
+    assert report.total_papers == 2
+    assert report.total_questions == 10
+
+    # 1. Archetype distribution
+    assert len(report.archetype_distribution) >= 1
+    conceptual = next((a for a in report.archetype_distribution if a.archetype == "conceptual"), None)
+    assert conceptual is not None
+    assert conceptual.total_questions == 10
+
+    # 2. Topic recurrence intervals
+    assert len(report.topic_recurrence) == 3
+    optics_rec = next(r for r in report.topic_recurrence if r.topic == "Optics")
+    assert optics_rec.total_questions == 6
+    assert optics_rec.years_active == [2023, 2024]
+    assert optics_rec.recurrence_rate == 1.0
+    assert optics_rec.current_streak_years == 2
+
+    # 3. YoY changes
+    assert len(report.yoy_topic_changes) >= 2
+    optics_yoy = next(y for y in report.yoy_topic_changes if y.topic == "Optics")
+    assert optics_yoy.from_year == 2023
+    assert optics_yoy.to_year == 2024
+    assert optics_yoy.delta == 2
+    assert optics_yoy.trajectory == "rising"
+
+    atoms_yoy = next(y for y in report.yoy_topic_changes if y.topic == "Atoms and Nuclei")
+    assert atoms_yoy.trajectory == "new_entry"
+
+    # 4. High-yield topic intelligence
+    hy = report.high_yield_intelligence
+    assert hy is not None
+    assert hy.is_prediction is False
+    assert "Historical pattern" in hy.disclaimer
+    assert len(hy.ranked_topics) == 3
+    assert hy.ranked_topics[0].topic == "Optics"
+    assert "Tier 1" in hy.ranked_topics[0].yield_tier
+
+    # 5. Data quality safeguards
+    safeguards = report.data_quality_safeguards
+    assert safeguards is not None
+    assert safeguards.is_critic_verified_only is True
+    assert safeguards.available_years_found == [2023, 2024]
+
+
+def test_verified_only_safeguard_excludes_unverified_questions(
+    rollback_session: Session,
+) -> None:
+    """Questions not marked 'verified' must be held out under only_verified=True."""
+    from sqlalchemy import select
+
+    iso_exam = _create_isolated_exam(rollback_session, "verify-gate")
+    subj = rollback_session.execute(select(Subject).where(Subject.code == "physics")).scalar_one()
+
+    # Seed one verified paper with 2 questions
+    _seed_physics_paper(
+        rollback_session,
+        exam=iso_exam,
+        year=2024,
+        questions_spec=[("Optics", "Total Internal Reflection and Critical Angle", 2)],
+    )
+
+    # Update one of iso_exam's questions to 'auto_validated'
+    q_to_modify = rollback_session.execute(
+        select(Question)
+        .join(PaperQuestion, PaperQuestion.question_id == Question.question_id)
+        .join(ExamPaper, ExamPaper.paper_id == PaperQuestion.paper_id)
+        .join(ExamSession, ExamSession.session_id == ExamPaper.session_id)
+        .where(ExamSession.exam_id == iso_exam.exam_id)
+    ).scalars().first()
+    assert q_to_modify is not None
+    q_to_modify.validation_status = "auto_validated"
+    rollback_session.flush()
+
+    service = TrendAnalysisService()
+
+    # With only_verified=True (default)
+    report_verified = service.analyze(
+        rollback_session, exam_code=iso_exam.code, only_verified=True
+    )
+    # The auto_validated question should be held out
+    assert report_verified.data_quality_safeguards is not None
+    assert report_verified.data_quality_safeguards.is_critic_verified_only is True
+    assert report_verified.data_quality_safeguards.total_unverified_questions_held_out == 1
+    assert report_verified.total_questions == 1
+
+    # With only_verified=False (exploratory)
+    report_all = service.analyze(
+        rollback_session, exam_code=iso_exam.code, only_verified=False
+    )
+    assert report_all.data_quality_safeguards is not None
+    assert report_all.data_quality_safeguards.is_critic_verified_only is False
+    assert report_all.total_questions == 2

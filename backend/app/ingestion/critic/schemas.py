@@ -1,11 +1,14 @@
-"""Structured Pydantic schemas for the Phase 12 Independent Critic/Solver Agent."""
+"""Structured Pydantic schemas for the Independent Critic/Solver Agent."""
 
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
+# Supported outcomes: verified (all passed), needs_review (ambiguous/uncertain/mismatch), rejected (malformed/unusable)
 CriticVerificationStatus = Literal[
     "verified",
+    "needs_review",
+    "rejected",
     "answer_mismatch",
     "ambiguous",
     "incomplete",
@@ -16,7 +19,7 @@ CriticVerificationStatus = Literal[
 
 
 class IndependentSolveOutput(BaseModel):
-    """Structured blind-solve output produced by Gemini without seeing the answer key."""
+    """Structured blind-solve output produced by the Critic without seeing the answer key."""
 
     solvable: bool = Field(..., description="Whether the question contains enough information to solve.")
     missing_context_or_diagram: bool = Field(
@@ -57,6 +60,7 @@ class CriticVerificationResult(BaseModel):
     answers_match: bool | None = None
     deterministic_math_check_passed: bool | None = None
     verification_status: CriticVerificationStatus
+    normalized_status: Literal["verified", "needs_review", "rejected"] = "needs_review"
     reasoning_summary: str
     identified_issues: list[str] = Field(default_factory=list)
     confidence_score: float | None = Field(default=None, ge=0.0, le=1.0)

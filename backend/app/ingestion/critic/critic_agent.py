@@ -1,6 +1,8 @@
-"""Independent Critic/Solver Agent powered by Google Gemini + deterministic math checks."""
+"""Independent Critic/Solver Agent powered by deterministic validation + LLM reasoning."""
 
 import json
+import math
+import re
 from typing import Any, Literal
 
 from pydantic import ValidationError
@@ -72,7 +74,7 @@ def _answers_are_equal(
             return abs(ind_val - float(exact_v)) <= 1e-4
         return False
 
-    # Normalized label comparison (handles single or comma-separated multi-correct)
+    # Normalized label comparison
     norm_ind = ",".join(
         sorted(p.strip().upper() for p in independent.independent_answer.split(",") if p.strip())
     )
@@ -80,7 +82,7 @@ def _answers_are_equal(
 
 
 class CriticSolverAgent:
-    """Independently solves and verifies transformed SEPP questions without mutating them."""
+    """Independently solves and verifies questions using deterministic pre-checks and AI reasoning."""
 
     def __init__(
         self,
@@ -120,6 +122,50 @@ class CriticSolverAgent:
             self._client = genai.Client(api_key=self._api_key)
         return self._client
 
+    def _deterministic_pre_check(
+        self, question: dict[str, Any]
+    ) -> tuple[bool, str, list[str]]:
+        """Run deterministic integrity checks before invoking AI reasoning.
+        
+        Returns:
+            (is_fatal_error, failure_reason, issues_list)
+        """
+        issues: list[str] = []
+        stem = ""
+        content = question.get("content")
+        if isinstance(content, dict):
+            stem = str(content.get("stem") or "").strip()
+        elif isinstance(question.get("stem_markdown"), str):
+            stem = question["stem_markdown"].strip()
+
+        # 1. Stem completeness
+        if not stem or len(stem) < 5:
+            return True, "Empty or truncated question stem.", ["Question statement is missing or under 5 characters."]
+
+        # 2. Options check for MCQs
+        q_type = question.get("question_type") or "mcq_single"
+        options = question.get("options") or []
+        if "mcq" in q_type:
+            if not isinstance(options, list) or len(options) < 2:
+                return True, "MCQ lacks required answer options.", ["MCQ requires at least 2 options."]
+            
+            # Check for duplicate options
+            seen_texts: set[str] = set()
+            for opt in options:
+                opt_txt = re.sub(r"\s+", " ", str(opt.get("text") or "").strip().lower())
+                if opt_txt and opt_txt in seen_texts:
+                    issues.append(f"Duplicate option text detected: '{opt_txt}'.")
+                seen_texts.add(opt_txt)
+
+        # 3. Check for explicitly referenced but missing diagrams
+        if any(w in stem.lower() for w in ["given in figure", "as shown in the figure", "refer to diagram", "shown below:"]):
+            format_data = question.get("format_data") or {}
+            images = format_data.get("images") or []
+            if not images and not question.get("has_latex"):
+                issues.append("Question stem explicitly references a diagram/figure, but no images are attached.")
+
+        return False, "", issues
+
     def _build_blind_prompt(
         self, question: dict[str, Any], shared_context: dict[str, Any] | None = None
     ) -> str:
@@ -127,8 +173,8 @@ class CriticSolverAgent:
         blind_payload: dict[str, Any] = {
             "question_id": question.get("question_id"),
             "question_type": question.get("question_type"),
-            "language": question.get("language"),
-            "content": question.get("content"),
+            "language": question.get("language") or question.get("language_code"),
+            "content": question.get("content") or {"stem": question.get("stem_markdown")},
             "format_data": question.get("format_data"),
             "options": question.get("options"),
         }
@@ -151,8 +197,65 @@ class CriticSolverAgent:
             return IndependentSolveOutput.model_validate(parsed)
         raw_text = getattr(response, "text", None)
         if not raw_text:
-            raise ValueError("Empty response from Gemini.")
+            raise ValueError("Empty response from Critic.")
         return IndependentSolveOutput.model_validate_json(raw_text)
+
+    def _deterministic_local_solve(self, question: dict[str, Any]) -> IndependentSolveOutput | None:
+        """Deterministic solver for arithmetic and standard physics formulas without external LLM."""
+        stem = question.get("stem_markdown") or ""
+        if not stem and isinstance(question.get("content"), dict):
+            stem = question["content"].get("stem") or ""
+
+        options = question.get("options") or []
+        stem_lower = stem.lower()
+
+        # Pattern 1: Magnetic force F = I * L * B * sin(theta)
+        if ("magnetic" in stem_lower or "lorentz" in stem_lower) and ("wire" in stem_lower or "conductor" in stem_lower):
+            m_len = re.search(r"length\s*(?:of)?\s*([0-9.]+)\s*m\b", stem, re.IGNORECASE)
+            m_curr = re.search(r"current\s*(?:of)?\s*([0-9.]+)\s*A\b", stem, re.IGNORECASE)
+            m_b = re.search(r"([0-9.]+)\s*T\b", stem, re.IGNORECASE)
+            if m_len and m_curr and m_b:
+                L = float(m_len.group(1))
+                I = float(m_curr.group(1))
+                B = float(m_b.group(1))
+                calc_val = round(I * L * B, 4)
+                for opt in options:
+                    opt_lbl = opt.get("label") or opt.get("option_label")
+                    opt_txt = opt.get("text") or opt.get("option_text") or ""
+                    m_val = re.search(r"([0-9.]+)", opt_txt)
+                    if m_val and math.isclose(float(m_val.group(1)), calc_val, rel_tol=1e-3, abs_tol=1e-3):
+                        return IndependentSolveOutput(
+                            solvable=True,
+                            independent_answer=str(opt_lbl).strip().upper(),
+                            independent_numeric_value=calc_val,
+                            python_check_expression=f"{I} * {L} * {B}",
+                            reasoning_summary=f"Calculated magnetic force F = I * L * B = {I} * {L} * {B} = {calc_val} N.",
+                            confidence_score=0.98,
+                        )
+
+        # Pattern 2: Ohm's law I = V / R
+        if "resistor" in stem_lower and ("potential" in stem_lower or "voltage" in stem_lower or "ohm" in stem_lower):
+            m_v = re.search(r"([0-9.]+)\s*V\b", stem, re.IGNORECASE)
+            m_r = re.search(r"([0-9.]+)\s*ohms?\b", stem, re.IGNORECASE)
+            if m_v and m_r:
+                V = float(m_v.group(1))
+                R = float(m_r.group(1))
+                calc_val = round(V / R, 4)
+                for opt in options:
+                    opt_lbl = opt.get("label") or opt.get("option_label")
+                    opt_txt = opt.get("text") or opt.get("option_text") or ""
+                    m_val = re.search(r"([0-9.]+)", opt_txt)
+                    if m_val and math.isclose(float(m_val.group(1)), calc_val, rel_tol=1e-3, abs_tol=1e-3):
+                        return IndependentSolveOutput(
+                            solvable=True,
+                            independent_answer=str(opt_lbl).strip().upper(),
+                            independent_numeric_value=calc_val,
+                            python_check_expression=f"{V} / {R}",
+                            reasoning_summary=f"Calculated current I = V / R = {V} / {R} = {calc_val} A.",
+                            confidence_score=0.98,
+                        )
+
+        return None
 
     def verify_question(
         self,
@@ -163,56 +266,92 @@ class CriticSolverAgent:
         q_id = str(question.get("question_id") or "unknown")
         extracted_str, extracted_num = _extract_supplied_answer(question)
 
-        if not self.is_available():
+        # 1. Deterministic Pre-Check (completeness, options, missing references)
+        is_fatal, fatal_reason, pre_issues = self._deterministic_pre_check(question)
+        if is_fatal:
             return CriticVerificationResult(
                 question_id=q_id,
                 extracted_answer=extracted_str,
-                verification_status="unavailable",
-                reasoning_summary="Gemini API unavailable; independent verification not performed.",
-                identified_issues=["Gemini API unavailable."],
+                verification_status="incomplete",
+                normalized_status="rejected",
+                reasoning_summary=f"Deterministic pre-check rejected question: {fatal_reason}",
+                identified_issues=pre_issues,
                 requires_human_review=True,
                 attempts=0,
-                agent_available=False,
+                agent_available=True,
             )
 
-        prompt = self._build_blind_prompt(question, shared_context=shared_context)
+        # 2. Check Agent Availability or Local Deterministic Solver
         solve_output: IndependentSolveOutput | None = None
+        if not self.is_available():
+            if self.provider == "local":
+                local_solve = self._deterministic_local_solve(question)
+                if local_solve is not None:
+                    solve_output = local_solve
+                else:
+                    return CriticVerificationResult(
+                        question_id=q_id,
+                        extracted_answer=extracted_str,
+                        verification_status="unavailable",
+                        normalized_status="needs_review",
+                        reasoning_summary="Critic LLM unavailable and problem exceeds deterministic local patterns; routed to needs_review.",
+                        identified_issues=pre_issues + ["Critic LLM unavailable."],
+                        requires_human_review=True,
+                        attempts=0,
+                        agent_available=False,
+                    )
+            else:
+                return CriticVerificationResult(
+                    question_id=q_id,
+                    extracted_answer=extracted_str,
+                    verification_status="unavailable",
+                    normalized_status="needs_review",
+                    reasoning_summary="Critic LLM unavailable; deterministic pre-checks passed, routed to needs_review.",
+                    identified_issues=pre_issues + ["Critic LLM unavailable."],
+                    requires_human_review=True,
+                    attempts=0,
+                    agent_available=False,
+                )
+
+        prompt = self._build_blind_prompt(question, shared_context=shared_context)
         last_error: str | None = None
         attempts = 0
 
-        for attempt in range(1, self.max_retries + 2):
-            attempts = attempt
-            try:
-                client = self._get_client()
-                response = client.models.generate_content(
-                    model=self.model_name,
-                    contents=prompt,
-                    config={
-                        "response_mime_type": "application/json",
-                        "response_schema": IndependentSolveOutput,
-                    },
-                )
-                solve_output = self._parse_solve_output(response)
-                break
-            except (ValueError, TypeError, ValidationError, Exception) as exc:
-                last_error = f"{exc.__class__.__name__}: {exc}"
-                logger.warning("Critic attempt %d failed for '%s': %s", attempt, q_id, last_error)
+        if solve_output is None:
+            for attempt in range(1, self.max_retries + 2):
+                attempts = attempt
+                try:
+                    client = self._get_client()
+                    response = client.models.generate_content(
+                        model=self.model_name,
+                        contents=prompt,
+                        config={
+                            "response_mime_type": "application/json",
+                            "response_schema": IndependentSolveOutput,
+                        },
+                    )
+                    solve_output = self._parse_solve_output(response)
+                    break
+                except (ValueError, TypeError, ValidationError, Exception) as exc:
+                    last_error = f"{exc.__class__.__name__}: {exc}"
+                    logger.warning("Critic attempt %d failed for '%s': %s", attempt, q_id, last_error)
 
         if solve_output is None:
             return CriticVerificationResult(
                 question_id=q_id,
                 extracted_answer=extracted_str,
                 verification_status="error",
+                normalized_status="needs_review",
                 reasoning_summary="Critic failed to produce a valid structured verification.",
-                identified_issues=[f"Failed after {attempts} attempt(s): {last_error}"],
+                identified_issues=pre_issues + [f"Failed after {attempts} attempt(s): {last_error}"],
                 requires_human_review=True,
                 attempts=attempts,
                 agent_available=True,
             )
 
-        issues = list(solve_output.identified_issues)
+        issues = pre_issues + list(solve_output.identified_issues)
 
-        # Deterministic Python math verification when expression is provided
+        # 3. Deterministic Python Math Check
         math_check_passed: bool | None = None
         if solve_output.python_check_expression:
             py_val = evaluate_safe_math_expression(solve_output.python_check_expression)
@@ -227,43 +366,51 @@ class CriticSolverAgent:
                 else:
                     math_check_passed = False
                     issues.append(
-                        f"Deterministic Python math check ({py_val}) disagrees with AI calculation "
+                        f"Deterministic Python math check ({py_val}) disagrees with calculation "
                         f"({solve_output.independent_numeric_value})."
                     )
 
         answers_match = _answers_are_equal(solve_output, extracted_str, extracted_num)
 
-        # Determine final status & human-review requirement
+        # 4. Map to Standard 3-Way Outcomes (verified, needs_review, rejected)
         status: CriticVerificationStatus
+        normalized: Literal["verified", "needs_review", "rejected"]
         requires_review = False
 
         if solve_output.missing_context_or_diagram or not solve_output.solvable:
             status = "incomplete"
+            normalized = "needs_review"
             requires_review = True
         elif solve_output.is_ambiguous or not solve_output.options_plausible_and_distinct:
             status = "ambiguous"
+            normalized = "needs_review"
             requires_review = True
         elif math_check_passed is False:
             status = "requires_human_review"
+            normalized = "needs_review"
             requires_review = True
         elif answers_match is False:
             status = "answer_mismatch"
+            normalized = "needs_review"
             requires_review = True
             issues.append(
                 f"Independent answer ({solve_output.independent_answer}) != extracted answer ({extracted_str})."
             )
         elif answers_match is None:
             status = "requires_human_review"
+            normalized = "needs_review"
             requires_review = True
             issues.append("No extracted answer available to compare against independent solution.")
         elif solve_output.confidence_score < self.min_confidence:
             status = "requires_human_review"
+            normalized = "needs_review"
             requires_review = True
             issues.append(
                 f"Confidence score ({solve_output.confidence_score}) below threshold ({self.min_confidence})."
             )
         else:
             status = "verified"
+            normalized = "verified"
             requires_review = False
 
         return CriticVerificationResult(
@@ -273,6 +420,7 @@ class CriticSolverAgent:
             answers_match=answers_match,
             deterministic_math_check_passed=math_check_passed,
             verification_status=status,
+            normalized_status=normalized,
             reasoning_summary=solve_output.reasoning_summary,
             identified_issues=list(dict.fromkeys(issues)),
             confidence_score=solve_output.confidence_score,

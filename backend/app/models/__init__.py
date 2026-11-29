@@ -18,13 +18,23 @@ from app.models.exam_data import (
     QuestionOption,
     SharedContext,
     Subject,
+    Topic,
+    ConceptRelationship,
+    TopicRelationship,
 )
 from app.models.storage import STORAGE_SCHEMA, StorageSource, StoredFile
+from app.models.student_memory import (
+    StudentProfile,
+    StudentTestAttempt,
+    StudentQuestionAttempt,
+    StudentConceptMastery,
+)
 
 __all__ = [
     "AnswerKey",
     "AnswerKeyEntry",
     "Chapter",
+    "ConceptRelationship",
     "EXAM_DATA_SCHEMA",
     "Exam",
     "ExamCategory",
@@ -41,5 +51,11 @@ __all__ = [
     "SharedContext",
     "StorageSource",
     "StoredFile",
+    "StudentConceptMastery",
+    "StudentProfile",
+    "StudentQuestionAttempt",
+    "StudentTestAttempt",
     "Subject",
+    "Topic",
+    "TopicRelationship",
 ]

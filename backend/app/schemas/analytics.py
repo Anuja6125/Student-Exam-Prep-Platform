@@ -1,4 +1,4 @@
-"""Pydantic response schemas for the SEPP MVP Trend Analysis Engine."""
+"""Pydantic response schemas for the SEPP 5-Year Trend & Pattern Intelligence Engine."""
 
 from typing import Any, Literal
 
@@ -35,6 +35,107 @@ class YearlyTrendSection(BaseModel):
     report: dict[str, Any] | None = None
 
 
+# --- Phase 2 Schemas ---
+
+
+class ArchetypeItem(BaseModel):
+    """Canonical question archetype frequency and distribution metrics."""
+
+    archetype: str
+    display_name: str
+    total_questions: int = 0
+    question_share: float = 0.0
+    total_marks: float = 0.0
+    marks_share: float = 0.0
+    yearly_counts: dict[int, int] = Field(default_factory=dict)
+    trend_direction: str = "stable"
+
+
+class TopicRecurrenceItem(BaseModel):
+    """Topic recurrence intervals and streak analysis."""
+
+    topic: str
+    subject: str
+    total_questions: int = 0
+    total_marks: float = 0.0
+    question_share: float = 0.0
+    marks_share: float = 0.0
+    years_active: list[int] = Field(default_factory=list)
+    recurrence_rate: float = 0.0
+    avg_interval_years: float = 1.0
+    max_gap_years: int = 0
+    current_streak_years: int = 0
+    yearly_counts: dict[int, int] = Field(default_factory=dict)
+
+
+class YoYTopicChangeItem(BaseModel):
+    """Year-over-Year frequency change and trajectory for a topic."""
+
+    topic: str
+    from_year: int
+    to_year: int
+    from_count: int
+    to_count: int
+    delta: int
+    pct_change: float | None = None
+    trajectory: str  # "rising", "falling", "stable", "new_entry", "dormant"
+
+
+class DifficultyItem(BaseModel):
+    """Difficulty distribution statistics."""
+
+    difficulty: str
+    questions: int = 0
+    question_share: float = 0.0
+    marks: float = 0.0
+    marks_share: float = 0.0
+    yearly_counts: dict[int, int] = Field(default_factory=dict)
+
+
+class HighYieldTopicItem(BaseModel):
+    """Ranked high-yield topic intelligence."""
+
+    rank: int
+    topic: str
+    subject: str
+    high_yield_score: float  # 0 to 100
+    yield_tier: str  # "Tier 1: High Yield (Core Focus)", "Tier 2: Moderate Yield", "Tier 3: Low Yield"
+    recurrence_rate: float
+    total_questions: int
+    question_share: float
+    total_marks: float
+    marks_share: float
+    momentum: str
+    recommended_focus: str
+
+
+class HighYieldIntelligenceReportSchema(BaseModel):
+    """High-yield topic ranking report with explicit non-predictive disclaimers."""
+
+    is_prediction: bool = False
+    disclaimer: str
+    total_topics_evaluated: int = 0
+    tier_1_count: int = 0
+    tier_2_count: int = 0
+    tier_3_count: int = 0
+    ranked_topics: list[HighYieldTopicItem] = Field(default_factory=list)
+    held_out_validation_correlation: float | None = None
+    validation_note: str | None = None
+
+
+class DataQualitySafeguardsSchema(BaseModel):
+    """Data quality and historical coverage audit findings."""
+
+    is_critic_verified_only: bool = True
+    total_verified_questions_evaluated: int = 0
+    total_unverified_questions_held_out: int = 0
+    sample_size_assessment: str = "insufficient"
+    available_years_found: list[int] = Field(default_factory=list)
+    expected_window_years: list[int] = Field(default_factory=list)
+    missing_years: list[int] = Field(default_factory=list)
+    coverage_warnings: list[str] = Field(default_factory=list)
+
+
 class TrendAnalysisReport(BaseModel):
     """Structured JSON analytics produced by TrendAnalysisService."""
 
@@ -52,6 +153,12 @@ class TrendAnalysisReport(BaseModel):
     question_type_distribution: dict[str, Any] | None = None
     marks_distribution: dict[str, Any] | None = None
     yearly_topic_trends: YearlyTrendSection
+    archetype_distribution: list[ArchetypeItem] = Field(default_factory=list)
+    topic_recurrence: list[TopicRecurrenceItem] = Field(default_factory=list)
+    yoy_topic_changes: list[YoYTopicChangeItem] = Field(default_factory=list)
+    difficulty_distribution: list[DifficultyItem] = Field(default_factory=list)
+    high_yield_intelligence: HighYieldIntelligenceReportSchema | None = None
+    data_quality_safeguards: DataQualitySafeguardsSchema | None = None
     warnings: list[str] = Field(default_factory=list)
 
 
@@ -157,3 +264,9 @@ class HistoricalTrendsResponse(BaseModel):
     rolling_window: RollingWindowBounds
     reason: str | None = None
     trends: dict[str, Any] | None = None
+    archetype_distribution: list[ArchetypeItem] = Field(default_factory=list)
+    topic_recurrence: list[TopicRecurrenceItem] = Field(default_factory=list)
+    yoy_topic_changes: list[YoYTopicChangeItem] = Field(default_factory=list)
+    difficulty_distribution: list[DifficultyItem] = Field(default_factory=list)
+    high_yield_intelligence: HighYieldIntelligenceReportSchema | None = None
+    data_quality_safeguards: DataQualitySafeguardsSchema | None = None

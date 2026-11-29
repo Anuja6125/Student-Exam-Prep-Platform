@@ -1,4 +1,4 @@
-"""Pydantic schemas for the MVP Mock Test Engine API (`/api/v1/mock-tests`)."""
+"""Pydantic schemas for the Dynamic Mock Exam & Adaptive Quiz Engine (`/api/v1/mock-tests`)."""
 
 from __future__ import annotations
 
@@ -88,6 +88,8 @@ class MockTestQuestionPublic(BaseModel):
     question_type: str
     subject: str
     chapter: str | None = None
+    section_id: str | None = None
+    section_name: str | None = None
     stem_markdown: str
     has_latex: bool = False
     format_data: dict[str, Any] = Field(default_factory=dict)
@@ -97,27 +99,54 @@ class MockTestQuestionPublic(BaseModel):
     options: list[MockTestOptionPublic] = Field(default_factory=list)
 
 
+class MockTestSectionPublic(BaseModel):
+    """Section specification inside a student-facing mock test session."""
+
+    section_id: str
+    section_name: str
+    subject: str
+    question_count: int
+    positive_marks: float
+    negative_marks: float
+    is_compulsory: bool = True
+    attempt_limit: int | None = None
+
+
 class MockTestSessionResponse(BaseModel):
     """Response payload for `POST /generate` and `GET /{test_id}`."""
 
     test_id: uuid.UUID
     subject: str
     chapter: str | None = None
+    blueprint_id: str | None = None
+    blueprint_name: str | None = None
     requested_question_count: int
     question_count: int
     duration_seconds: int
     started_at: datetime
     submitted: bool = False
     notice: str | None = None
+    coverage_warning: str | None = None
+    sections: list[MockTestSectionPublic] = Field(default_factory=list)
     questions: list[MockTestQuestionPublic] = Field(default_factory=list)
 
 
 class MockTestAnswerInput(BaseModel):
-    """Single student response for one test question."""
+    """Single student response for one test question with optional behavioral telemetry."""
 
     question_id: uuid.UUID
     selected_options: list[str] | None = None
     numerical_answer: float | str | None = None
+
+    # Behavioral Telemetry Fields (Observable)
+    first_selected_answer: str | None = None
+    answer_change_count: int = Field(default=0, ge=0)
+    time_spent_seconds: float = Field(default=0.0, ge=0.0)
+    marked_for_review: bool = False
+    answered_after_review: bool = False
+    opened_at: datetime | None = None
+    first_answered_at: datetime | None = None
+    last_changed_at: datetime | None = None
 
     @field_validator("numerical_answer", mode="before")
     @classmethod
@@ -144,6 +173,9 @@ class MockTestSubmitRequest(BaseModel):
     """Request payload for `POST /api/v1/mock-tests/{test_id}/submit`."""
 
     responses: list[MockTestAnswerInput] = Field(default_factory=list)
+    student_id: str | None = None
+    started_at: datetime | None = None
+    total_duration_seconds: float | None = None
 
 
 class QuestionResultFeedback(BaseModel):
@@ -154,6 +186,7 @@ class QuestionResultFeedback(BaseModel):
     question_type: str
     subject: str
     chapter: str | None = None
+    section_id: str | None = None
     stem_markdown: str
     options: list[MockTestOptionPublic] = Field(default_factory=list)
     status: Literal["correct", "incorrect", "unanswered"]
@@ -166,12 +199,28 @@ class QuestionResultFeedback(BaseModel):
     explanation_provenance: str | None = None
 
 
+class SectionResultFeedback(BaseModel):
+    """Section-wise score and accuracy breakdown after submission."""
+
+    section_id: str
+    section_name: str
+    subject: str
+    total_questions: int
+    attempted_count: int
+    correct_count: int
+    incorrect_count: int
+    score: float
+    max_score: float
+    accuracy_percent: float
+
+
 class MockTestResultResponse(BaseModel):
     """Response payload for `POST /{test_id}/submit` and `GET /{test_id}/results`."""
 
     test_id: uuid.UUID
     subject: str
     chapter: str | None = None
+    blueprint_id: str | None = None
     submitted_at: datetime
     already_submitted: bool = False
     total_questions: int
@@ -182,4 +231,65 @@ class MockTestResultResponse(BaseModel):
     score: float
     max_score: float
     accuracy_percent: float
+    section_feedback: list[SectionResultFeedback] = Field(default_factory=list)
     question_feedback: list[QuestionResultFeedback] = Field(default_factory=list)
+
+
+# --- Phase 2 Step 3 Additions ---
+
+
+class BlueprintListResponse(BaseModel):
+    """Response payload for `GET /api/v1/mock-tests/blueprints`."""
+
+    total_blueprints: int
+    blueprints: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class MockTestGenerateBlueprintRequest(BaseModel):
+    """Request payload for `POST /api/v1/mock-tests/generate-blueprint`."""
+
+    blueprint_id: str
+    subject: str | None = None
+    chapter: str | None = None
+    randomize_order: bool = True
+
+
+class SyntheticTwinGenerateRequest(BaseModel):
+    """Request payload for generating a synthetic twin question."""
+
+    original_question_id: uuid.UUID | None = None
+    stem: str
+    concept_name: str
+    subject: str = "Physics"
+    question_type: str = "mcq_single"
+    options: list[dict[str, str]] = Field(default_factory=list)
+    original_answer: str | None = None
+    deliberately_corrupt_answer: bool = False
+
+
+class SyntheticTwinResponse(BaseModel):
+    """Response payload for synthetic twin generation and Critic gate."""
+
+    is_verified: bool
+    status: str  # "verified", "rejected_by_critic", "generation_failed"
+    rejection_reason: str | None = None
+    synthetic_question: dict[str, Any] | None = None
+    critic_confidence: float | None = None
+
+
+class AdaptiveQuizGenerateRequest(BaseModel):
+    """Request payload for adaptive quiz generation."""
+
+    subject: str = "Physics"
+    weak_concept_names: list[str] = Field(default_factory=list)
+    weak_chapter_names: list[str] = Field(default_factory=list)
+    remediation_mode: bool = False
+    question_count: int = Field(default=5, ge=1, le=25)
+    duration_minutes: int | None = None
+
+
+class AdaptiveQuizResponse(BaseModel):
+    """Response payload for adaptive quiz session."""
+
+    session: MockTestSessionResponse
+    adaptive_plan: dict[str, Any]

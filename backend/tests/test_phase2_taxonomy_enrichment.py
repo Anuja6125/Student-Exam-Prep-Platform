@@ -239,9 +239,16 @@ def test_idempotency_and_duplicate_prevention(pg_taxonomy_session: Session) -> N
 
 def test_verified_records_are_never_overwritten(pg_taxonomy_session: Session) -> None:
     subj, sf = _create_base_fixtures(pg_taxonomy_session)
-    custom_ch = Chapter(subject_id=subj.subject_id, name="Thermodynamics")
-    pg_taxonomy_session.add(custom_ch)
-    pg_taxonomy_session.flush()
+    custom_ch = pg_taxonomy_session.execute(
+        select(Chapter).where(
+            Chapter.subject_id == subj.subject_id,
+            func.lower(func.trim(Chapter.name)) == "thermodynamics",
+        )
+    ).scalars().first()
+    if custom_ch is None:
+        custom_ch = Chapter(subject_id=subj.subject_id, name="Thermodynamics")
+        pg_taxonomy_session.add(custom_ch)
+        pg_taxonomy_session.flush()
 
     # Even though text mentions radio waves, this question is already human-verified under Thermodynamics
     q = Question(
