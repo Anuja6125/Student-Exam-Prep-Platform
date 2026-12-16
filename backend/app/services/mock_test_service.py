@@ -112,6 +112,7 @@ class MockTestSessionState:
     blueprint_name: str | None = None
     coverage_warning: str | None = None
     sections: tuple[MockTestSectionPublic, ...] = ()
+    owner_student_id: str | None = None
     submitted_at: datetime | None = None
     result: MockTestResultResponse | None = None
 
@@ -839,11 +840,24 @@ class MockTestService:
         test_id: uuid.UUID,
         payload: MockTestSubmitRequest,
         session: Session | None = None,
+        authenticated_student_id: str | None = None,
     ) -> MockTestResultResponse:
         """Evaluate student responses idempotently; repeat submissions return frozen first result."""
         state = self.store.get(test_id)
         if state is None:
             raise MockTestError(404, f"Mock test '{test_id}' not found.")
+
+        if authenticated_student_id:
+            if payload.student_id and payload.student_id.strip() != authenticated_student_id:
+                raise MockTestError(
+                    403,
+                    "Forbidden: Cannot submit mock test on behalf of another student.",
+                )
+            if state.owner_student_id is not None and state.owner_student_id != authenticated_student_id:
+                raise MockTestError(
+                    403,
+                    "Forbidden: Cannot access or overwrite another student's mock test.",
+                )
 
         if state.result is not None:
             return state.result.model_copy(update={"already_submitted": True})
@@ -964,12 +978,15 @@ class MockTestService:
             section_feedback=sec_feedbacks,
             question_feedback=feedback_items,
         )
+        if authenticated_student_id and state.owner_student_id is None:
+            state.owner_student_id = authenticated_student_id
         state.submitted_at = now_utc
         state.result = result
         self.store.save(state)
 
-        # Record student telemetry and longitudinal memory if student_id and session provided
-        if payload.student_id and session is not None:
+        # Record student telemetry and longitudinal memory using verified student identity
+        effective_student_id = authenticated_student_id or payload.student_id
+        if effective_student_id and session is not None:
             try:
                 from app.services.telemetry_service import TelemetryService
                 eval_telemetry = []
@@ -1003,7 +1020,7 @@ class MockTestService:
                     )
                 TelemetryService().record_test_submission(
                     db=session,
-                    student_id=payload.student_id,
+                    student_id=effective_student_id,
                     test_id=state.test_id,
                     subject=state.subject,
                     chapter=state.chapter,

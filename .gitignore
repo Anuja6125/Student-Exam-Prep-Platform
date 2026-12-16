@@ -38,6 +38,11 @@ Thumbs.db
 
 # Large data downloads & archives
 backend/sample_data/crawler_downloads/
+backend/sample_data/neet_ocr_cache/
 backend/data_lake/
 *.zip
+
+# Android signing keys
+*.jks
+*.keystore
 

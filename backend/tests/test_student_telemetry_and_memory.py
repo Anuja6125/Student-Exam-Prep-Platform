@@ -632,41 +632,75 @@ def test_knowledge_graph_prerequisite_remediation(isolated_db_session: Session):
 # --- Test 6: Student Data Isolation & Privacy ---
 
 
-def test_student_data_isolation(client: TestClient, isolated_db_session: Session):
-    """Verify strict student data isolation; cross-student data access returns 403 Forbidden."""
+def _make_test_jwt(student_id: str, secret: str = "test-hs256-secret-key-for-ci") -> str:
+    from datetime import datetime, timedelta, timezone
+    import jwt
+
+    now = datetime.now(timezone.utc)
+    return jwt.encode(
+        {
+            "sub": student_id,
+            "aud": "authenticated",
+            "exp": int((now + timedelta(hours=1)).timestamp()),
+        },
+        secret,
+        algorithm="HS256",
+    )
+
+
+def test_student_data_isolation(
+    client: TestClient, isolated_db_session: Session, monkeypatch: pytest.MonkeyPatch
+):
+    """Verify strict student data isolation via verified JWT; cross-student access returns 403."""
+    from app.core.config import get_settings
+
+    monkeypatch.setenv("SUPABASE_JWT_SECRET", "test-hs256-secret-key-for-ci")
+    monkeypatch.setenv("SUPABASE_JWT_AUDIENCE", "authenticated")
+    get_settings.cache_clear()
+
     db = isolated_db_session
     student_a = f"student_a_{uuid.uuid4().hex[:6]}"
     student_b = f"student_b_{uuid.uuid4().hex[:6]}"
 
-    # Seed profile for student A
     db.add(StudentProfile(student_id=student_a, display_name="Student Alpha"))
     db.commit()
 
-    # Student A accesses own profile -> 200 OK
+    token_a = _make_test_jwt(student_a)
+    token_b = _make_test_jwt(student_b)
+
     res_a = client.get(
         f"/api/v1/students/{student_a}/profile",
-        headers={"X-Student-Id": student_a},
+        headers={"Authorization": f"Bearer {token_a}"},
     )
     assert res_a.status_code == 200
     assert res_a.json()["student_id"] == student_a
 
-    # Student B attempts to access Student A's profile -> 403 Forbidden
     res_b = client.get(
         f"/api/v1/students/{student_a}/profile",
-        headers={"X-Student-Id": student_b},
+        headers={"Authorization": f"Bearer {token_b}"},
     )
     assert res_b.status_code == 403
     assert "Forbidden: Cross-student data access is prohibited" in res_b.json()["detail"]
+    get_settings.cache_clear()
 
 
 # --- Test 7: Idempotency & Deduplication ---
 
 
-def test_idempotent_test_submission(client: TestClient, isolated_db_session: Session):
+def test_idempotent_test_submission(
+    client: TestClient, isolated_db_session: Session, monkeypatch: pytest.MonkeyPatch
+):
     """Verify duplicate submission requests return frozen first result without inflating counters."""
+    from app.core.config import get_settings
+
+    monkeypatch.setenv("SUPABASE_JWT_SECRET", "test-hs256-secret-key-for-ci")
+    monkeypatch.setenv("SUPABASE_JWT_AUDIENCE", "authenticated")
+    get_settings.cache_clear()
+
     db = isolated_db_session
     q = _seed_test_question(db)
     student_id = f"student_idemp_{uuid.uuid4().hex[:6]}"
+    token = _make_test_jwt(student_id)
     test_id = str(uuid.uuid4())
     now = datetime.now(timezone.utc).isoformat()
 
@@ -691,7 +725,7 @@ def test_idempotent_test_submission(client: TestClient, isolated_db_session: Ses
     res1 = client.post(
         f"/api/v1/students/{student_id}/telemetry",
         json=payload,
-        headers={"X-Student-Id": student_id},
+        headers={"Authorization": f"Bearer {token}"},
     )
     assert res1.status_code == 200
     data1 = res1.json()
@@ -701,7 +735,7 @@ def test_idempotent_test_submission(client: TestClient, isolated_db_session: Ses
     res2 = client.post(
         f"/api/v1/students/{student_id}/telemetry",
         json=payload,
-        headers={"X-Student-Id": student_id},
+        headers={"Authorization": f"Bearer {token}"},
     )
     assert res2.status_code == 200
     data2 = res2.json()
@@ -711,7 +745,8 @@ def test_idempotent_test_submission(client: TestClient, isolated_db_session: Ses
     # Verify overall_attempts_count is exactly 1
     prof_res = client.get(
         f"/api/v1/students/{student_id}/profile",
-        headers={"X-Student-Id": student_id},
+        headers={"Authorization": f"Bearer {token}"},
     )
     assert prof_res.status_code == 200
     assert prof_res.json()["overall_attempts_count"] == 1
+    get_settings.cache_clear()

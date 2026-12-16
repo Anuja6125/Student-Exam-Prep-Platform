@@ -6,9 +6,11 @@ import uuid
 
 from sqlalchemy import (
     Boolean,
+    CheckConstraint,
     Date,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     Numeric,
     SmallInteger,
@@ -18,7 +20,7 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.models.storage import STORAGE_SCHEMA
@@ -524,3 +526,83 @@ class TopicRelationship(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
+
+
+class QuestionAsset(Base):
+    """Visual asset (diagram, figure, plot, circuit) linked to a question, option, or explanation."""
+
+    __tablename__ = "question_assets"
+    __table_args__ = (
+        CheckConstraint(
+            "role IN ('stem', 'option', 'explanation')",
+            name="chk_question_assets_role",
+        ),
+        CheckConstraint(
+            "extraction_method IN ('embedded_raster', 'page_crop')",
+            name="chk_question_assets_extraction_method",
+        ),
+        CheckConstraint(
+            "verification_status IN ('needs_review', 'verified', 'rejected')",
+            name="chk_question_assets_verification_status",
+        ),
+        CheckConstraint("display_order > 0", name="chk_question_assets_display_order_pos"),
+        CheckConstraint("source_page_number > 0", name="chk_question_assets_page_pos"),
+        CheckConstraint(
+            "(role = 'option' AND option_id IS NOT NULL) OR (role <> 'option' AND option_id IS NULL)",
+            name="chk_question_assets_option_role",
+        ),
+        CheckConstraint(
+            "bbox IS NULL OR ("
+            "(bbox ? 'x0') AND (bbox ? 'y0') AND (bbox ? 'x1') AND (bbox ? 'y1') AND (bbox ? 'dpi') "
+            "AND ((bbox->>'x1')::float > (bbox->>'x0')::float) "
+            "AND ((bbox->>'y1')::float > (bbox->>'y0')::float) "
+            "AND ((bbox->>'dpi')::float > 0)"
+            ")",
+            name="chk_question_assets_bbox_valid",
+        ),
+        Index("ix_question_assets_question_id", "question_id"),
+        Index("ix_question_assets_stored_file_id", "stored_file_id"),
+        Index("ix_question_assets_verification_status", "verification_status"),
+        Index("ix_question_assets_question_order", "question_id", "display_order"),
+        {"schema": EXAM_DATA_SCHEMA},
+    )
+
+    asset_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    question_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey(f"{EXAM_DATA_SCHEMA}.questions.question_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    stored_file_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey(f"{STORAGE_SCHEMA}.stored_files.file_id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    role: Mapped[str] = mapped_column(String(24), nullable=False)
+    option_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey(f"{EXAM_DATA_SCHEMA}.question_options.option_id", ondelete="CASCADE"),
+        nullable=True,
+    )
+    display_order: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=1)
+    source_page_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    bbox: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    extraction_method: Mapped[str] = mapped_column(String(32), nullable=False)
+    verification_status: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="needs_review"
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
+
+    question: Mapped["Question"] = relationship("Question", backref="assets")
+    option: Mapped["QuestionOption | None"] = relationship("QuestionOption", backref="assets")
+    stored_file: Mapped["StoredFile"] = relationship("StoredFile", backref="question_assets")

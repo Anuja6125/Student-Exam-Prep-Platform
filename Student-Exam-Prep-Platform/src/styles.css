@@ -31,7 +31,10 @@ body {
 .page {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 24px 20px 40px;
+  padding: calc(24px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))
+    calc(20px + var(--safe-area-inset-right, env(safe-area-inset-right, 0px)))
+    calc(40px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))
+    calc(20px + var(--safe-area-inset-left, env(safe-area-inset-left, 0px)));
 }
 
 .header {

@@ -7,7 +7,7 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_db, require_admin_api_key
+from app.api.deps import get_current_student_id, get_db, require_admin_api_key
 from app.schemas.mock_test import (
     AdaptiveQuizGenerateRequest,
     AdaptiveQuizResponse,
@@ -177,10 +177,16 @@ def submit_mock_test(
     test_id: uuid.UUID,
     payload: MockTestSubmitRequest,
     db: Session = Depends(get_db),
+    current_student_id: str = Depends(get_current_student_id),
 ) -> MockTestResultResponse:
     """Grade student responses idempotently and return score and question-wise feedback."""
     try:
-        return _service.submit_test(test_id, payload, session=db)
+        return _service.submit_test(
+            test_id,
+            payload,
+            session=db,
+            authenticated_student_id=current_student_id,
+        )
     except MockTestError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
 

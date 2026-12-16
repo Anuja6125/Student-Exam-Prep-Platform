@@ -56,15 +56,13 @@ def test_admin_endpoints_enforce_x_admin_key(monkeypatch: pytest.MonkeyPatch):
 def test_student_endpoints_reject_missing_header_and_fail_closed_in_production(
     monkeypatch: pytest.MonkeyPatch,
 ):
-    """Missing X-Student-Id must return 401; production mode must fail closed (401)."""
+    """Missing Authorization header must return 401; X-Student-Id never authenticates."""
     client = TestClient(app)
 
-    # Non-production: missing X-Student-Id must NOT bypass auth
     monkeypatch.setenv("APP_ENV", "development")
     get_settings.cache_clear()
     assert client.get("/api/v1/students/student_123/diagnostics").status_code == 401
 
-    # Production: unverified X-Student-Id is never accepted as proof of identity
     monkeypatch.setenv("APP_ENV", "production")
     get_settings.cache_clear()
     resp = client.get(
@@ -72,7 +70,6 @@ def test_student_endpoints_reject_missing_header_and_fail_closed_in_production(
         headers={"X-Student-Id": "student_123"},
     )
     assert resp.status_code == 401
-    assert "Supabase JWT" in resp.json()["detail"]
 
 
 def test_cors_origin_regex_supports_vercel_deployments(monkeypatch: pytest.MonkeyPatch):

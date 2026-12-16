@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { API_BASE_URL, analyticsApi } from './api/analyticsClient'
 import MockTestView from './components/MockTestView'
 import type {
@@ -9,12 +9,97 @@ import type {
   SubjectsDistributionResponse,
 } from './types/analytics'
 
+type TabId = 'analytics' | 'mock-test'
+
+interface CapacitorListenerHandle {
+  remove: () => Promise<void> | void
+}
+
+interface CapacitorGlobal {
+  Plugins?: {
+    App?: {
+      addListener?: (
+        eventName: 'backButton',
+        listenerFunc: (data: { canGoBack: boolean }) => void,
+      ) => Promise<CapacitorListenerHandle> | CapacitorListenerHandle
+      exitApp?: () => Promise<void> | void
+    }
+  }
+}
+
+declare global {
+  interface Window {
+    Capacitor?: CapacitorGlobal
+  }
+}
+
 function pct(share: number): string {
   return `${Math.round(share * 1000) / 10}%`
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'analytics' | 'mock-test'>('analytics')
+  const [activeTab, setActiveTab] = useState<TabId>('analytics')
+  const activeTabRef = useRef<TabId>(activeTab)
+  activeTabRef.current = activeTab
+
+  const switchTab = useCallback((nextTab: TabId) => {
+    setActiveTab((prev) => {
+      if (prev === nextTab) return prev
+      if (nextTab === 'mock-test') {
+        window.history.pushState({ tab: 'mock-test' }, '', '#mock-test')
+      } else if (window.location.hash === '#mock-test') {
+        window.history.replaceState({ tab: 'analytics' }, '', window.location.pathname + window.location.search)
+      }
+      return nextTab
+    })
+  }, [])
+
+  useEffect(() => {
+    window.history.replaceState({ tab: 'analytics' }, '', window.location.pathname + window.location.search)
+
+    const onPopState = (event: PopStateEvent) => {
+      const stateTab = (event.state as { tab?: TabId } | null)?.tab
+      if (stateTab === 'mock-test') {
+        setActiveTab('mock-test')
+      } else {
+        setActiveTab('analytics')
+      }
+    }
+    window.addEventListener('popstate', onPopState)
+
+    // Capacitor-compatible Android hardware Back button interception
+    let capHandle: CapacitorListenerHandle | null = null
+    const capApp = window.Capacitor?.Plugins?.App
+    if (capApp?.addListener) {
+      Promise.resolve(
+        capApp.addListener('backButton', () => {
+          if (activeTabRef.current === 'mock-test') {
+            setActiveTab('analytics')
+            if (window.location.hash === '#mock-test') {
+              window.history.replaceState(
+                { tab: 'analytics' },
+                '',
+                window.location.pathname + window.location.search,
+              )
+            }
+          } else {
+            capApp.exitApp?.()
+          }
+        }),
+      )
+        .then((handle) => {
+          capHandle = handle
+        })
+        .catch(() => {
+          // Ignore if Capacitor bridge is not active in browser
+        })
+    }
+
+    return () => {
+      window.removeEventListener('popstate', onPopState)
+      void capHandle?.remove?.()
+    }
+  }, [])
   const [overview, setOverview] = useState<AnalyticsOverviewResponse | null>(null)
   const [subjectsData, setSubjectsData] = useState<SubjectsDistributionResponse | null>(null)
   const [chaptersData, setChaptersData] = useState<ChaptersDistributionResponse | null>(null)
@@ -106,8 +191,8 @@ export default function App() {
           <p className="subtitle">
             {activeTab === 'analytics'
               ? 'Historical question breakdown & syllabus distribution'
-              : 'Verified question practice & automated grading'}{' '}
-            ({API_BASE_URL})
+              : 'Verified question practice & automated grading'}
+            {import.meta.env.DEV ? ` (${API_BASE_URL})` : ''}
           </p>
         </div>
         <div className="header-controls">
@@ -117,7 +202,7 @@ export default function App() {
               role="tab"
               aria-selected={activeTab === 'analytics'}
               className={`tab-btn ${activeTab === 'analytics' ? 'active' : ''}`}
-              onClick={() => setActiveTab('analytics')}
+              onClick={() => switchTab('analytics')}
             >
               Trend Analytics
             </button>
@@ -126,7 +211,7 @@ export default function App() {
               role="tab"
               aria-selected={activeTab === 'mock-test'}
               className={`tab-btn ${activeTab === 'mock-test' ? 'active' : ''}`}
-              onClick={() => setActiveTab('mock-test')}
+              onClick={() => switchTab('mock-test')}
             >
               Mock Test
             </button>

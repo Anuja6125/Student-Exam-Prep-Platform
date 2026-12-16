@@ -8,8 +8,41 @@ from typing import Annotated
 from fastapi import Header, HTTPException, status
 
 from app.core.config import get_settings
+from app.core.security import JWTVerificationError, get_jwt_verifier
 from app.db.session import get_db
 from app.storage.s3 import get_s3_client
+
+
+def get_current_student_id(
+    authorization: Annotated[str | None, Header(alias="Authorization")] = None,
+) -> str:
+    """Authenticate a student via `Authorization: Bearer <supabase_jwt>` and return `sub`."""
+    if not authorization or not authorization.strip():
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Missing Authorization header.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    parts = authorization.strip().split(" ", 1)
+    if len(parts) != 2 or parts[0].lower() != "bearer" or not parts[1].strip():
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid Authorization header format. Expected 'Bearer <token>'.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    token = parts[1].strip()
+    try:
+        claims = get_jwt_verifier().verify_token(token)
+    except JWTVerificationError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=str(exc),
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from exc
+
+    return str(claims["sub"]).strip()
 
 
 def require_admin_api_key(
@@ -39,4 +72,4 @@ def require_admin_api_key(
         )
 
 
-__all__ = ["get_db", "get_s3_client", "require_admin_api_key"]
+__all__ = ["get_current_student_id", "get_db", "get_s3_client", "require_admin_api_key"]

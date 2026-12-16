@@ -5,11 +5,11 @@ from __future__ import annotations
 from typing import Annotated
 import uuid
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import desc, select
 from sqlalchemy.orm import Session
 
-from app.core.config import get_settings
+from app.api.deps import get_current_student_id
 from app.db.session import get_db
 from app.models.exam_data import Question, QuestionOption
 from app.models.student_memory import StudentProfile, StudentTestAttempt
@@ -28,34 +28,15 @@ _telemetry_service = TelemetryService()
 
 def verify_student_authorization(
     student_id: str,
-    x_student_id: Annotated[str | None, Header(alias="X-Student-Id")] = None,
-) -> None:
-    """Enforce student authorization without treating an unverified header as proof of identity.
-
-    - In production (`APP_ENV=production`), student-specific endpoints fail closed (401)
-      until cryptographic identity verification (e.g., Supabase Auth JWT) is integrated.
-    - In non-production environments, `X-Student-Id` is mandatory (missing header returns 401)
-      and must match the requested `student_id` (mismatch returns 403).
-    """
-    settings = get_settings()
-    if settings.app_env.strip().lower() == "production":
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail=(
-                "Student-specific endpoints require verified authentication (e.g., Supabase JWT). "
-                "Unverified X-Student-Id headers are not accepted in production."
-            ),
-        )
-    if not x_student_id or not x_student_id.strip():
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Missing X-Student-Id header.",
-        )
-    if x_student_id.strip() != student_id.strip():
+    current_student_id: str = Depends(get_current_student_id),
+) -> str:
+    """Ensure the authenticated Supabase JWT `sub` matches the requested `student_id`."""
+    if current_student_id != student_id.strip():
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail=f"Forbidden: Cross-student data access is prohibited. Authenticated student is '{x_student_id}' but requested '{student_id}'.",
+            detail="Forbidden: Cross-student data access is prohibited.",
         )
+    return current_student_id
 
 
 @router.get(
@@ -66,10 +47,9 @@ def verify_student_authorization(
 def get_student_profile(
     student_id: str,
     db: Session = Depends(get_db),
-    x_student_id: Annotated[str | None, Header(alias="X-Student-Id")] = None,
+    _auth_student_id: str = Depends(verify_student_authorization),
 ) -> StudentProfileResponse:
     """Fetch persistent student profile with strong/weak concepts and decay alerts."""
-    verify_student_authorization(student_id, x_student_id)
     profile = _telemetry_service.get_student_profile(db, student_id)
     if not profile:
         raise HTTPException(
@@ -87,10 +67,9 @@ def get_student_profile(
 def get_student_diagnostics(
     student_id: str,
     db: Session = Depends(get_db),
-    x_student_id: Annotated[str | None, Header(alias="X-Student-Id")] = None,
+    _auth_student_id: str = Depends(verify_student_authorization),
 ) -> StudentDiagnosticsResponse:
     """Fetch observable performance diagnostics, guesswork metrics, time-pressure degradation, and error classifications."""
-    verify_student_authorization(student_id, x_student_id)
     return _telemetry_service.get_student_diagnostics(db, student_id)
 
 
@@ -102,10 +81,9 @@ def get_student_diagnostics(
 def get_student_recommendations(
     student_id: str,
     db: Session = Depends(get_db),
-    x_student_id: Annotated[str | None, Header(alias="X-Student-Id")] = None,
+    _auth_student_id: str = Depends(verify_student_authorization),
 ) -> StudentRecommendationsResponse:
     """Generate targeted quizzes, prerequisite remediation, and decay alerts based on telemetry."""
-    verify_student_authorization(student_id, x_student_id)
     return _telemetry_service.get_student_recommendations(db, student_id)
 
 
@@ -118,10 +96,9 @@ def get_student_history(
     student_id: str,
     limit: int = Query(default=20, ge=1, le=100),
     db: Session = Depends(get_db),
-    x_student_id: Annotated[str | None, Header(alias="X-Student-Id")] = None,
+    _auth_student_id: str = Depends(verify_student_authorization),
 ) -> list[TestAttemptSummary]:
     """Retrieve immutable history of completed test attempts for a student."""
-    verify_student_authorization(student_id, x_student_id)
     attempts = (
         db.execute(
             select(StudentTestAttempt)
@@ -169,7 +146,7 @@ def record_student_telemetry(
     student_id: str,
     payload: TestTelemetrySubmissionInput,
     db: Session = Depends(get_db),
-    x_student_id: Annotated[str | None, Header(alias="X-Student-Id")] = None,
+    _auth_student_id: str = Depends(verify_student_authorization),
 ) -> TestAttemptSummary:
     """Directly ingest evaluated or un-evaluated question attempt telemetry for a student."""
     if payload.student_id != student_id:
@@ -177,7 +154,6 @@ def record_student_telemetry(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Mismatch: URL student_id '{student_id}' does not match body student_id '{payload.student_id}'.",
         )
-    verify_student_authorization(student_id, x_student_id)
 
     # Resolve questions and options from DB to check correctness and stems
     q_ids = [q.question_id for q in payload.questions]

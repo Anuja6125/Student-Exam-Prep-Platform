@@ -69,10 +69,15 @@ class Settings(BaseSettings):
     # Admin API Authorization (must be set via environment variable in production)
     admin_api_key: str | None = None
 
-    # Supabase PostgreSQL
+    # Supabase PostgreSQL & Auth
     supabase_db_uri: str | None = None
     supabase_url: str | None = None
     supabase_key: str | None = None
+    supabase_jwt_secret: str | None = None
+    supabase_jwt_audience: str = "authenticated"
+    supabase_jwt_issuer: str | None = None
+    supabase_jwks_url: str | None = None
+    supabase_jwks_cache_ttl_seconds: int = 3600
 
     # AWS S3 Data Lake
     aws_region: str = "ap-south-1"

@@ -6,8 +6,22 @@ import type {
   SubjectsDistributionResponse,
 } from '../types/analytics'
 
-const RAW_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
-export const API_BASE_URL = RAW_BASE.replace(/\/+$/, '')
+const PROD_API_BASE_URL = 'https://sepp-backend-emo5.onrender.com'
+const DEV_API_BASE_URL = 'http://127.0.0.1:8000'
+
+function resolveApiBaseUrl(): string {
+  const configured = (import.meta.env.VITE_API_BASE_URL || '').trim()
+  if (import.meta.env.PROD) {
+    // Never allow a production build to fall back to 127.0.0.1 or localhost
+    if (!configured || /^(https?:\/\/)?(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(configured)) {
+      return PROD_API_BASE_URL
+    }
+    return configured
+  }
+  return configured || DEV_API_BASE_URL
+}
+
+export const API_BASE_URL = resolveApiBaseUrl().replace(/\/+$/, '')
 
 async function fetchJson<T>(path: string, params?: Record<string, string | undefined>): Promise<T> {
   const url = new URL(`${API_BASE_URL}/api/v1/analytics${path}`)
