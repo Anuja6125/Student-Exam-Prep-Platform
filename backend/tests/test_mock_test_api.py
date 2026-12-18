@@ -419,11 +419,26 @@ def test_eligibility_answer_hiding_scoring_numerical_tolerance_and_idempotency(
             assert "explanation_markdown" not in raw_text
             assert "Snell's law" not in raw_text
 
-            # GET /{test_id} hides answers; GET /{test_id}/results returns 409 before submission
+            # GET /{test_id} hides answers; GET /{test_id}/results requires auth (401)
             fetch_res = client.get(f"/api/v1/mock-tests/{test_id}")
             assert fetch_res.status_code == 200
             assert "is_correct" not in fetch_res.text
-            assert client.get(f"/api/v1/mock-tests/{test_id}/results").status_code == 409
+            assert client.get(f"/api/v1/mock-tests/{test_id}/results").status_code == 401
+
+            # Unauthenticated submit must be rejected with 401
+            unauth_submit = client.post(
+                f"/api/v1/mock-tests/{test_id}/submit",
+                json={"responses": []},
+            )
+            assert unauth_submit.status_code == 401
+
+            from app.api.deps import get_current_student_id
+            from app.models.student_memory import StudentProfile
+            test_sid = "00000000-0000-0000-0000-000000000001"
+            if isolated_db_session.get(StudentProfile, test_sid) is None:
+                isolated_db_session.add(StudentProfile(student_id=test_sid, display_name="Test Student"))
+                isolated_db_session.flush()
+            app.dependency_overrides[get_current_student_id] = lambda: uuid.UUID(test_sid)
 
             # Submit: Q1 correct ("B": +4), Q2 incorrect (["A"]: -1), Q3 omitted -> unanswered (0)
             submit1 = client.post(

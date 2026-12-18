@@ -1,6 +1,9 @@
+import type { Session } from '@supabase/supabase-js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { API_BASE_URL, analyticsApi } from './api/analyticsClient'
+import AuthScreen from './components/AuthScreen'
 import MockTestView from './components/MockTestView'
+import { supabase } from './lib/supabase'
 import type {
   AnalyticsOverviewResponse,
   ChaptersDistributionResponse,
@@ -38,7 +41,11 @@ function pct(share: number): string {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('analytics')
+  const [session, setSession] = useState<Session | null>(null)
+  const [authLoading, setAuthLoading] = useState(true)
+  const [activeTab, setActiveTab] = useState<TabId>(() =>
+    window.location.hash.startsWith('#mock-test') ? 'mock-test' : 'analytics',
+  )
   const activeTabRef = useRef<TabId>(activeTab)
   activeTabRef.current = activeTab
 
@@ -48,14 +55,47 @@ export default function App() {
       if (nextTab === 'mock-test') {
         window.history.pushState({ tab: 'mock-test' }, '', '#mock-test')
       } else if (window.location.hash === '#mock-test') {
-        window.history.replaceState({ tab: 'analytics' }, '', window.location.pathname + window.location.search)
+        if (!window.location.hash.startsWith('#mock-test')) {
+      window.history.replaceState({ tab: 'analytics' }, '', window.location.pathname + window.location.search)
+    }
       }
       return nextTab
     })
   }, [])
 
   useEffect(() => {
-    window.history.replaceState({ tab: 'analytics' }, '', window.location.pathname + window.location.search)
+    let mounted = true
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (mounted) {
+          setSession(data.session ?? null)
+          setAuthLoading(false)
+        }
+      })
+      .catch(() => {
+        if (mounted) setAuthLoading(false)
+      })
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (mounted) {
+        setSession(nextSession)
+        setAuthLoading(false)
+      }
+    })
+
+    return () => {
+      mounted = false
+      subscription.unsubscribe()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!window.location.hash.startsWith('#mock-test')) {
+      window.history.replaceState({ tab: 'analytics' }, '', window.location.pathname + window.location.search)
+    }
 
     const onPopState = (event: PopStateEvent) => {
       const stateTab = (event.state as { tab?: TabId } | null)?.tab
@@ -183,6 +223,18 @@ export default function App() {
     }
   }
 
+  if (authLoading) {
+    return (
+      <main className="page" style={{ maxWidth: 440, margin: '48px auto', textAlign: 'center' }}>
+        <p className="subtitle">Checking session...</p>
+      </main>
+    )
+  }
+
+  if (!session) {
+    return <AuthScreen />
+  }
+
   return (
     <main className="page">
       <header className="header">
@@ -235,6 +287,16 @@ export default function App() {
               {initialLoading ? 'Loading...' : 'Refresh'}
             </button>
           )}
+          <span className="badge" title={session.user.email ?? 'Signed in'}>
+            {session.user.email ?? 'Student'}
+          </span>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => void supabase.auth.signOut()}
+          >
+            Logout
+          </button>
         </div>
       </header>
 

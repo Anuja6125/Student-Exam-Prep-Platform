@@ -2,8 +2,10 @@
 
 import json
 import math
+import random
 import re
-from typing import Any, Literal
+import time
+from typing import Any, Callable, Literal
 
 from pydantic import ValidationError
 
@@ -81,6 +83,28 @@ def _answers_are_equal(
     return norm_ind == extracted_str
 
 
+def _classify_api_error(exc: Exception) -> Literal["rate_limit", "transient", "permanent"]:
+    """Classify an LLM/API exception into rate_limit, transient, or permanent."""
+    msg = f"{exc.__class__.__name__}: {exc}".lower()
+    if "429" in msg or "resource_exhausted" in msg or "rate limit" in msg:
+        return "rate_limit"
+    if any(tok in msg for tok in ("503", "unavailable", "500", "502", "504", "timeout", "temporarily")):
+        return "transient"
+    return "permanent"
+
+
+def _extract_retry_after_seconds(exc: Exception) -> float | None:
+    """Extract retry-after delay in seconds from Gemini error text if present."""
+    msg = str(exc)
+    m = re.search(r"retry\s+(?:in|after)\s+(\d+(?:\.\d+)?)\s*s", msg, re.IGNORECASE)
+    if m:
+        return float(m.group(1))
+    m2 = re.search(r"retryDelay['\"]?\s*[:=]\s*['\"]?(\d+(?:\.\d+)?)s", msg, re.IGNORECASE)
+    if m2:
+        return float(m2.group(1))
+    return None
+
+
 class CriticSolverAgent:
     """Independently solves and verifies questions using deterministic pre-checks and AI reasoning."""
 
@@ -92,6 +116,10 @@ class CriticSolverAgent:
         max_retries: int | None = None,
         min_confidence: float = 0.75,
         provider: Literal["local", "gemini", "disabled"] | None = None,
+        min_request_interval_seconds: float = 4.5,
+        base_backoff_seconds: float = 2.0,
+        sleep_fn: Callable[[float], None] = time.sleep,
+        clock_fn: Callable[[], float] = time.monotonic,
     ) -> None:
         settings = get_settings()
         self._api_key = api_key if api_key is not None else settings.gemini_api_key
@@ -103,6 +131,11 @@ class CriticSolverAgent:
             else max(0, settings.ingestion_max_retries)
         )
         self.min_confidence = min_confidence
+        self.min_request_interval_seconds = max(0.0, float(min_request_interval_seconds))
+        self.base_backoff_seconds = max(0.0, float(base_backoff_seconds))
+        self._sleep_fn = sleep_fn
+        self._clock_fn = clock_fn
+        self._last_request_at: float | None = None
         if provider is not None:
             self.provider = provider
         elif genai_client is not None or api_key is not None:
@@ -151,10 +184,14 @@ class CriticSolverAgent:
             
             # Check for duplicate options
             seen_texts: set[str] = set()
+            if len(options) < 4:
+                issues.append(f"Incomplete MCQ options: expected 4, got {len(options)}.")
+                return True, f"Incomplete MCQ options: expected 4, got {len(options)}.", issues
             for opt in options:
                 opt_txt = re.sub(r"\s+", " ", str(opt.get("text") or "").strip().lower())
                 if opt_txt and opt_txt in seen_texts:
                     issues.append(f"Duplicate option text detected: '{opt_txt}'.")
+                    return True, f"Duplicate option text detected: '{opt_txt}'.", issues
                 seen_texts.add(opt_txt)
 
         # 3. Check for explicitly referenced but missing diagrams
@@ -261,6 +298,9 @@ class CriticSolverAgent:
         self,
         question: dict[str, Any],
         shared_context: dict[str, Any] | None = None,
+        *,
+        image_bytes: bytes | None = None,
+        image_mime_type: str = "image/png",
     ) -> CriticVerificationResult:
         """Independently solve a question and compare against its extracted answer."""
         q_id = str(question.get("question_id") or "unknown")
@@ -314,17 +354,33 @@ class CriticSolverAgent:
                 )
 
         prompt = self._build_blind_prompt(question, shared_context=shared_context)
+        contents: Any = prompt
+        if image_bytes is not None:
+            from google.genai import types
+
+            contents = [
+                f"{prompt}\n\n[MULTIMODAL QUESTION IMAGE ATTACHED: Inspect all diagrams, graphs, tables, and options shown in the image.]",
+                types.Part.from_bytes(data=image_bytes, mime_type=image_mime_type),
+            ]
         last_error: str | None = None
+        last_error_category: str = "permanent"
         attempts = 0
 
         if solve_output is None:
             for attempt in range(1, self.max_retries + 2):
                 attempts = attempt
+                if self.min_request_interval_seconds > 0 and self._last_request_at is not None:
+                    elapsed = self._clock_fn() - self._last_request_at
+                    if elapsed < self.min_request_interval_seconds:
+                        self._sleep_fn(self.min_request_interval_seconds - elapsed)
+                self._last_request_at = self._clock_fn()
                 try:
+                    from app.ingestion.quota_manager import get_quota_manager
+                    get_quota_manager().check_and_consume(1)
                     client = self._get_client()
                     response = client.models.generate_content(
                         model=self.model_name,
-                        contents=prompt,
+                        contents=contents,
                         config={
                             "response_mime_type": "application/json",
                             "response_schema": IndependentSolveOutput,
@@ -334,7 +390,20 @@ class CriticSolverAgent:
                     break
                 except (ValueError, TypeError, ValidationError, Exception) as exc:
                     last_error = f"{exc.__class__.__name__}: {exc}"
-                    logger.warning("Critic attempt %d failed for '%s': %s", attempt, q_id, last_error)
+                    last_error_category = _classify_api_error(exc)
+                    logger.warning(
+                        "Critic attempt %d failed for '%s' (%s): %s",
+                        attempt,
+                        q_id,
+                        last_error_category,
+                        last_error,
+                    )
+                    if last_error_category == "permanent" or attempt > self.max_retries:
+                        break
+                    retry_after = _extract_retry_after_seconds(exc) or 0.0
+                    backoff = max(retry_after, self.base_backoff_seconds * (2 ** (attempt - 1)))
+                    jitter = random.uniform(0.0, 0.5)
+                    self._sleep_fn(backoff + jitter)
 
         if solve_output is None:
             return CriticVerificationResult(
@@ -343,7 +412,11 @@ class CriticSolverAgent:
                 verification_status="error",
                 normalized_status="needs_review",
                 reasoning_summary="Critic failed to produce a valid structured verification.",
-                identified_issues=pre_issues + [f"Failed after {attempts} attempt(s): {last_error}"],
+                identified_issues=pre_issues
+                + [
+                    f"error_category:{last_error_category}",
+                    f"Failed after {attempts} attempt(s): {last_error}",
+                ],
                 requires_human_review=True,
                 attempts=attempts,
                 agent_available=True,

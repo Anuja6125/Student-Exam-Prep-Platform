@@ -1,3 +1,4 @@
+import { supabase } from '../lib/supabase'
 import type {
   AnalyticsOverviewResponse,
   ChaptersDistributionResponse,
@@ -33,8 +34,15 @@ async function fetchJson<T>(path: string, params?: Record<string, string | undef
     }
   }
 
+  const { data } = await supabase.auth.getSession()
+  const token = data.session?.access_token
+  const authHeaders: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {}
+
   const response = await fetch(url.toString(), {
-    headers: { Accept: 'application/json' },
+    headers: {
+      Accept: 'application/json',
+      ...authHeaders,
+    },
   })
   if (!response.ok) {
     const body = await response.text().catch(() => '')

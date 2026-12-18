@@ -160,10 +160,13 @@ def generate_mock_test(
     response_model=MockTestSessionResponse,
     summary="Retrieve test questions without correct answers",
 )
-def get_mock_test(test_id: uuid.UUID) -> MockTestSessionResponse:
+def get_mock_test(
+    test_id: uuid.UUID,
+    db: Session = Depends(get_db),
+) -> MockTestSessionResponse:
     """Retrieve generated mock test questions without exposing answers or explanations."""
     try:
-        return _service.get_test(test_id)
+        return _service.get_test(test_id, db=db)
     except MockTestError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
 
@@ -196,9 +199,13 @@ def submit_mock_test(
     response_model=MockTestResultResponse,
     summary="Retrieve mock test score and feedback after submission",
 )
-def get_mock_test_results(test_id: uuid.UUID) -> MockTestResultResponse:
+def get_mock_test_results(
+    test_id: uuid.UUID,
+    db: Session = Depends(get_db),
+    student_id: uuid.UUID = Depends(get_current_student_id),
+) -> MockTestResultResponse:
     """Return score, correct answers, and explanations only after submission."""
     try:
-        return _service.get_results(test_id)
+        return _service.get_results(test_id, db=db, student_id=str(student_id))
     except MockTestError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc

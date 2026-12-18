@@ -407,6 +407,52 @@ class _LoadedQuestionRow:
     ineligible_reason: str | None
 
 
+def _load_verified_assets_batch(
+    db: Session,
+    question_ids: list[uuid.UUID],
+) -> dict[uuid.UUID, list[MockTestAssetPublic]]:
+    """Batch-load presigned S3 URLs for verified QuestionAssets (avoids N+1 queries)."""
+    if not question_ids:
+        return {}
+    try:
+        from sqlalchemy import text
+        from app.schemas.mock_test import MockTestAssetPublic
+        from app.storage.s3 import get_s3_client
+
+        rows = db.execute(
+            text("""
+                SELECT qa.question_id, qa.asset_id, qa.role, qa.display_order, sf.s3_bucket, sf.s3_key
+                FROM exam_data.question_assets qa
+                JOIN archive_storage.stored_files sf ON sf.file_id = qa.stored_file_id
+                WHERE qa.question_id = ANY(:qids)
+                  AND qa.verification_status = 'verified'
+                ORDER BY qa.question_id, qa.display_order, qa.asset_id
+            """),
+            {"qids": question_ids},
+        ).fetchall()
+        if not rows:
+            return {}
+        s3 = get_s3_client()
+        by_qid: dict[uuid.UUID, list[MockTestAssetPublic]] = {}
+        for r in rows:
+            url = s3.client.generate_presigned_url(
+                "get_object",
+                Params={"Bucket": r.s3_bucket, "Key": r.s3_key},
+                ExpiresIn=3600,
+            )
+            by_qid.setdefault(r.question_id, []).append(
+                MockTestAssetPublic(
+                    asset_id=r.asset_id,
+                    role=r.role,
+                    url=url,
+                    display_order=int(r.display_order or 1),
+                )
+            )
+        return by_qid
+    except Exception:
+        return {}
+
+
 class MockTestService:
     """Generates and grades mock tests strictly from verified, answer-keyed Supabase questions."""
 
@@ -670,7 +716,7 @@ class MockTestService:
             questions=tuple(stored_questions),
         )
         self.store.save(state)
-        return self._to_public_session(state)
+        return self._to_public_session(state, db=session)
 
     def generate_blueprint_test(
         self, session: Session, req: MockTestGenerateBlueprintRequest
@@ -826,14 +872,14 @@ class MockTestService:
             sections=sec_public,
         )
         self.store.save(state)
-        return self._to_public_session(state)
+        return self._to_public_session(state, db=session)
 
-    def get_test(self, test_id: uuid.UUID) -> MockTestSessionResponse:
+    def get_test(self, test_id: uuid.UUID, db: Session | None = None) -> MockTestSessionResponse:
         """Return test questions with answers strictly stripped."""
         state = self.store.get(test_id)
         if state is None:
             raise MockTestError(404, f"Mock test '{test_id}' not found.")
-        return self._to_public_session(state)
+        return self._to_public_session(state, db=db)
 
     def submit_test(
         self,
@@ -1018,37 +1064,94 @@ class MockTestService:
                             "marks_awarded": fb.marks_awarded,
                         }
                     )
-                TelemetryService().record_test_submission(
-                    db=session,
-                    student_id=effective_student_id,
-                    test_id=state.test_id,
-                    subject=state.subject,
-                    chapter=state.chapter,
-                    blueprint_id=state.blueprint_id,
-                    started_at=payload.started_at or state.started_at,
-                    submitted_at=now_utc,
-                    total_duration_seconds=payload.total_duration_seconds or state.duration_seconds,
-                    time_limit_seconds=state.duration_seconds,
-                    evaluated_questions=eval_telemetry,
-                )
+                with session.begin_nested():
+                    session.execute(
+                        text("""
+                            CREATE TABLE IF NOT EXISTS exam_data.mock_test_results (
+                                test_id UUID PRIMARY KEY,
+                                student_id TEXT NOT NULL,
+                                result_payload JSONB NOT NULL,
+                                submitted_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                            )
+                        """)
+                    )
+                    session.execute(
+                        text("""
+                            INSERT INTO exam_data.mock_test_results (test_id, student_id, result_payload, submitted_at)
+                            VALUES (:tid, :sid, CAST(:payload AS jsonb), :sub_at)
+                            ON CONFLICT (test_id) DO NOTHING
+                        """),
+                        {
+                            "tid": state.test_id,
+                            "sid": effective_student_id,
+                            "payload": result.model_dump_json(),
+                            "sub_at": now_utc,
+                        },
+                    )
+                    TelemetryService().record_test_submission(
+                        db=session,
+                        student_id=effective_student_id,
+                        test_id=state.test_id,
+                        subject=state.subject,
+                        chapter=state.chapter,
+                        blueprint_id=state.blueprint_id,
+                        started_at=payload.started_at or state.started_at,
+                        submitted_at=now_utc,
+                        total_duration_seconds=payload.total_duration_seconds or state.duration_seconds,
+                        time_limit_seconds=state.duration_seconds,
+                        evaluated_questions=eval_telemetry,
+                    )
             except Exception:
                 pass
 
         return result
 
-    def get_results(self, test_id: uuid.UUID) -> MockTestResultResponse:
-        """Return evaluated results strictly only after the test has been submitted."""
+    def get_results(
+        self,
+        test_id: uuid.UUID,
+        *,
+        db: Session | None = None,
+        student_id: str | None = None,
+    ) -> MockTestResultResponse:
+        """Return evaluated results strictly only after the test has been submitted, enforcing ownership."""
         state = self.store.get(test_id)
-        if state is None:
-            raise MockTestError(404, f"Mock test '{test_id}' not found.")
-        if state.result is None:
-            raise MockTestError(
-                409,
-                "Mock test has not been submitted yet. Correct answers are hidden until submission.",
-            )
-        return state.result
+        if state is not None:
+            if state.result is None:
+                raise MockTestError(
+                    409,
+                    "Mock test has not been submitted yet. Correct answers are hidden until submission.",
+                )
+            if student_id is not None and getattr(state, "student_id", None) is not None and str(state.student_id) != str(student_id):
+                raise MockTestError(403, "You do not have permission to view these results.")
+            return state.result
 
-    def _to_public_session(self, state: MockTestSessionState) -> MockTestSessionResponse:
+        if db is not None:
+            try:
+                row = db.execute(
+                    text("SELECT student_id, result_payload FROM exam_data.mock_test_results WHERE test_id = :tid"),
+                    {"tid": test_id},
+                ).fetchone()
+                if row is not None:
+                    if student_id is not None and str(row.student_id) != str(student_id):
+                        raise MockTestError(403, "You do not have permission to view these results.")
+                    return MockTestResultResponse.model_validate(row.result_payload)
+            except MockTestError:
+                raise
+            except Exception:
+                pass
+
+        raise MockTestError(404, f"Mock test '{test_id}' not found.")
+
+    def _to_public_session(
+        self,
+        state: MockTestSessionState,
+        db: Session | None = None,
+    ) -> MockTestSessionResponse:
+        assets_by_qid = (
+            _load_verified_assets_batch(db, [q.question_id for q in state.questions])
+            if db is not None
+            else {}
+        )
         return MockTestSessionResponse(
             test_id=state.test_id,
             subject=state.subject,
@@ -1079,6 +1182,7 @@ class MockTestService:
                     positive_marks=q.positive_marks,
                     negative_marks=q.negative_marks,
                     options=list(q.options),
+                    assets=assets_by_qid.get(q.question_id, []),
                 )
                 for q in state.questions
             ],

@@ -80,6 +80,15 @@ class MockTestSharedContextPublic(BaseModel):
     has_latex: bool = False
 
 
+class MockTestAssetPublic(BaseModel):
+    """Student-facing verified visual asset for an image-based question."""
+
+    asset_id: uuid.UUID
+    role: str = "stem"
+    url: str
+    display_order: int = 1
+
+
 class MockTestQuestionPublic(BaseModel):
     """Student-facing test question strictly omitting answer keys and solutions."""
 
@@ -97,6 +106,7 @@ class MockTestQuestionPublic(BaseModel):
     positive_marks: float = 4.0
     negative_marks: float = 0.0
     options: list[MockTestOptionPublic] = Field(default_factory=list)
+    assets: list[MockTestAssetPublic] = Field(default_factory=list)
 
 
 class MockTestSectionPublic(BaseModel):

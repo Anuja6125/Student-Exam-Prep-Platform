@@ -606,3 +606,70 @@ class QuestionAsset(Base):
     question: Mapped["Question"] = relationship("Question", backref="assets")
     option: Mapped["QuestionOption | None"] = relationship("QuestionOption", backref="assets")
     stored_file: Mapped["StoredFile"] = relationship("StoredFile", backref="question_assets")
+
+
+class QuestionMathAsset(Base):
+    """Structured equation image provenance and optional LaTeX for a question."""
+
+    __tablename__ = "question_math_assets"
+    __table_args__ = (
+        CheckConstraint("equation_order > 0", name="chk_math_assets_order_pos"),
+        CheckConstraint("source_page_number > 0", name="chk_math_assets_page_pos"),
+        CheckConstraint(
+            "extraction_method IN ('pymupdf_crop', 'vision_crop', 'ocr_math')",
+            name="chk_math_assets_method",
+        ),
+        CheckConstraint(
+            "latex_verification_status IN ('needs_review', 'verified', 'rejected')",
+            name="chk_math_assets_latex_status",
+        ),
+        CheckConstraint(
+            "verification_status IN ('needs_review', 'verified', 'rejected')",
+            name="chk_math_assets_status",
+        ),
+        {"schema": EXAM_DATA_SCHEMA},
+    )
+
+    math_asset_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    question_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey(f"{EXAM_DATA_SCHEMA}.questions.question_id", ondelete="CASCADE"), nullable=False
+    )
+    raw_file_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey(f"{STORAGE_SCHEMA}.stored_files.file_id", ondelete="RESTRICT"), nullable=False
+    )
+    stored_file_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey(f"{STORAGE_SCHEMA}.stored_files.file_id", ondelete="RESTRICT"), nullable=False
+    )
+    source_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    equation_order: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=1)
+    source_page_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    bbox: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    latex: Mapped[str | None] = mapped_column(Text, nullable=True)
+    extraction_method: Mapped[str] = mapped_column(String(32), nullable=False)
+    latex_verification_status: Mapped[str] = mapped_column(String(32), nullable=False, default="needs_review")
+    verification_status: Mapped[str] = mapped_column(String(32), nullable=False, default="needs_review")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class DocumentProcessingRun(Base):
+    """Durable document-level and stage-level extraction state for crash-safe resume."""
+
+    __tablename__ = "document_processing_runs"
+    __table_args__ = (
+        CheckConstraint("status IN ('pending', 'running', 'completed', 'failed')", name="chk_doc_runs_status"),
+        CheckConstraint("last_completed_page >= 0", name="chk_doc_runs_last_page"),
+        {"schema": EXAM_DATA_SCHEMA},
+    )
+
+    run_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    raw_file_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey(f"{STORAGE_SCHEMA}.stored_files.file_id", ondelete="RESTRICT"), nullable=False
+    )
+    status: Mapped[str] = mapped_column(String(24), nullable=False, default="pending")
+    last_completed_page: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    total_pages: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    stage_status: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
+    error_log: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())

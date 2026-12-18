@@ -35,6 +35,7 @@ export default function MockTestView() {
   const [remainingSeconds, setRemainingSeconds] = useState<number>(0)
   const [submitting, setSubmitting] = useState(false)
   const [result, setResult] = useState<MockTestResultResponse | null>(null)
+  const [failedAssets, setFailedAssets] = useState<Record<string, boolean>>({})
 
   const deadlineMsRef = useRef<number | null>(null)
   const submittedOnceRef = useRef(false)
@@ -59,6 +60,15 @@ export default function MockTestView() {
     } finally {
       setLoadingAvail(false)
     }
+  }, [])
+
+  useEffect(() => {
+    const match = window.location.hash.match(/^#mock-test\/results\/([0-9a-f-]+)$/i)
+    if (!match) return
+    mockTestApi
+      .getResults(match[1])
+      .then((res) => setResult(res))
+      .catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -117,6 +127,9 @@ export default function MockTestView() {
       setCurrentIdx(0)
       setDrafts({})
       setResult(null)
+    if (window.location.hash.startsWith('#mock-test/results/')) {
+      window.history.replaceState({ tab: 'mock-test' }, '', '#mock-test')
+    }
       submittedOnceRef.current = false
       deadlineMsRef.current = Date.now() + activeTest.duration_seconds * 1000
       setRemainingSeconds(activeTest.duration_seconds)
@@ -152,6 +165,7 @@ export default function MockTestView() {
       await mockTestApi.submitTest(session.test_id, payload)
       const fetchedResult = await mockTestApi.getResults(session.test_id)
       setResult(fetchedResult)
+      window.history.replaceState({ tab: 'mock-test' }, '', `#mock-test/results/${fetchedResult.test_id}`)
       deadlineMsRef.current = null
     } catch (err) {
       submittedOnceRef.current = false
@@ -162,6 +176,15 @@ export default function MockTestView() {
   }, [session, drafts])
 
   // Reliable deadline-based countdown timer active only during test-taking
+  useEffect(() => {
+    const match = window.location.hash.match(/^#mock-test\/results\/([0-9a-f-]+)$/i)
+    if (!match) return
+    mockTestApi
+      .getResults(match[1])
+      .then((res) => setResult(res))
+      .catch(() => {})
+  }, [])
+
   useEffect(() => {
     if (!session || result || deadlineMsRef.current === null) return
 
@@ -215,6 +238,9 @@ export default function MockTestView() {
   const handleReset = () => {
     setSession(null)
     setResult(null)
+    if (window.location.hash.startsWith('#mock-test/results/')) {
+      window.history.replaceState({ tab: 'mock-test' }, '', '#mock-test')
+    }
     setDrafts({})
     deadlineMsRef.current = null
     submittedOnceRef.current = false
@@ -404,46 +430,100 @@ export default function MockTestView() {
               </div>
             )}
 
-            <p className="question-stem">{q.stem_markdown}</p>
-
-            {q.question_type === 'numerical' ? (
-              <div className="form-field">
-                <label htmlFor={`num-${q.question_id}`}>Numerical Answer:</label>
-                <input
-                  id={`num-${q.question_id}`}
-                  type="number"
-                  step="any"
-                  className="input"
-                  placeholder="Enter numeric value"
-                  value={draft.numericalInput}
-                  onChange={(e) => updateNumerical(q.question_id, e.target.value)}
-                />
+            {q.assets && q.assets.length > 0 ? (
+              <div style={{ marginBottom: 14 }}>
+                {q.assets.map((asset) =>
+                  failedAssets[asset.asset_id] ? (
+                    <div key={asset.asset_id} className="error-banner" role="alert" style={{ marginBottom: 10 }}>
+                      Question image could not be loaded (the temporary link may have expired). Please refresh or restart the test.
+                    </div>
+                  ) : (
+                    <img
+                      key={asset.asset_id}
+                      src={asset.url}
+                      alt={`Question ${q.question_number}`}
+                      onError={() =>
+                        setFailedAssets((prev) => ({ ...prev, [asset.asset_id]: true }))
+                      }
+                      style={{
+                        maxWidth: '100%',
+                        height: 'auto',
+                        borderRadius: 6,
+                        border: '1px solid #e2e8f0',
+                        marginBottom: 10,
+                      }}
+                    />
+                  ),
+                )}
+                <div className="item-list">
+                  {(q.options.length > 0
+                    ? q.options.map((o) => o.option_label)
+                    : ['A', 'B', 'C', 'D']
+                  ).map((label) => {
+                    const checked = draft.selectedOptions.includes(label)
+                    return (
+                      <label
+                        key={label}
+                        className={`option-row ${checked ? 'selected' : ''}`}
+                      >
+                        <input
+                          type="radio"
+                          name={`q-${q.question_id}`}
+                          checked={checked}
+                          onChange={() => updateOptionSelection(q.question_id, label, false)}
+                        />
+                        <span>
+                          <strong>{label}</strong>
+                        </span>
+                      </label>
+                    )
+                  })}
+                </div>
               </div>
             ) : (
-              <div className="item-list">
-                {q.options.map((opt) => {
-                  const isMultiple = q.question_type === 'mcq_multiple'
-                  const checked = draft.selectedOptions.includes(opt.option_label)
-                  return (
-                    <label
-                      key={opt.option_label}
-                      className={`option-row ${checked ? 'selected' : ''}`}
-                    >
-                      <input
-                        type={isMultiple ? 'checkbox' : 'radio'}
-                        name={`q-${q.question_id}`}
-                        checked={checked}
-                        onChange={() =>
-                          updateOptionSelection(q.question_id, opt.option_label, isMultiple)
-                        }
-                      />
-                      <span>
-                        <strong>{opt.option_label}.</strong> {opt.option_text}
-                      </span>
-                    </label>
-                  )
-                })}
-              </div>
+              <>
+                <p className="question-stem">{q.stem_markdown}</p>
+
+                {q.question_type === 'numerical' ? (
+                  <div className="form-field">
+                    <label htmlFor={`num-${q.question_id}`}>Numerical Answer:</label>
+                    <input
+                      id={`num-${q.question_id}`}
+                      type="number"
+                      step="any"
+                      className="input"
+                      placeholder="Enter numeric value"
+                      value={draft.numericalInput}
+                      onChange={(e) => updateNumerical(q.question_id, e.target.value)}
+                    />
+                  </div>
+                ) : (
+                  <div className="item-list">
+                    {q.options.map((opt) => {
+                      const isMultiple = q.question_type === 'mcq_multiple'
+                      const checked = draft.selectedOptions.includes(opt.option_label)
+                      return (
+                        <label
+                          key={opt.option_label}
+                          className={`option-row ${checked ? 'selected' : ''}`}
+                        >
+                          <input
+                            type={isMultiple ? 'checkbox' : 'radio'}
+                            name={`q-${q.question_id}`}
+                            checked={checked}
+                            onChange={() =>
+                              updateOptionSelection(q.question_id, opt.option_label, isMultiple)
+                            }
+                          />
+                          <span>
+                            <strong>{opt.option_label}.</strong> {opt.option_text}
+                          </span>
+                        </label>
+                      )
+                    })}
+                  </div>
+                )}
+              </>
             )}
 
             <div className="test-nav">

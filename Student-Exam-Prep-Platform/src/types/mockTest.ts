@@ -37,6 +37,13 @@ export interface MockTestSharedContextPublic {
   has_latex: boolean
 }
 
+export interface MockTestAssetPublic {
+  asset_id: string
+  role: string
+  url: string
+  display_order: number
+}
+
 export interface MockTestQuestionPublic {
   question_id: string
   question_number: number
@@ -50,6 +57,7 @@ export interface MockTestQuestionPublic {
   positive_marks: number
   negative_marks: number
   options: MockTestOptionPublic[]
+  assets?: MockTestAssetPublic[]
 }
 
 export interface MockTestSessionResponse {
